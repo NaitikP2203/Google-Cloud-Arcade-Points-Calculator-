@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BadgeOrbit — Google Cloud Arcade Points Calculator</title>
-<meta name="description" content="Calculate Google Cloud Arcade points, track Facilitator milestones, view live 2026 swag tier spots and official Google program drops, and export showcase certificates.">
-<meta property="og:title" content="BadgeOrbit — Google Cloud Arcade Points Calculator">
+<title>Arcade Tally — Google Cloud Arcade Points Calculator</title>
+<meta name="description" content="Calculate Google Cloud Arcade points, track live 2026 swag tier spots, browse incomplete badges, and follow official Google drops in real time.">
+<meta property="og:title" content="Arcade Tally — Google Cloud Arcade Points Calculator">
 <meta property="og:description" content="Calculate Google Cloud Arcade points, track Facilitator milestones, and check live 2026 swag tier spots.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1079,9 +1079,149 @@ textarea.field{resize:vertical;min-height:74px;line-height:1.45;border-radius:va
 .bat-strip{display:flex;align-items:center;gap:14px;margin-bottom:14px}
 .bat-img{width:58px;height:58px;border-radius:16px;object-fit:contain;flex:0 0 auto;background:transparent;border:0;filter:drop-shadow(0 6px 12px rgba(0,0,0,.16));transition:transform .28s var(--spring)}
 .panel:hover .bat-img{transform:translateY(-2px) scale(1.06)}
-.live-status-meta{display:inline-flex;align-items:center;gap:7px}
+.live-status-meta{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
 .live-dot{width:7px;height:7px;border-radius:999px;background:var(--mute);flex:0 0 auto}
 .live-dot.is-live{background:var(--green)}
+.live-clock-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 10px;border-radius:var(--r-pill);
+  background:var(--surface);border:1px solid var(--line);
+  font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--ink-2);
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+
+/* Liquid Glass Skeleton Shimmer */
+@keyframes glassShimmer{
+  0%{background-position:-200% 0}
+  100%{background-position:200% 0}
+}
+.skel{
+  position:relative;overflow:hidden;border-radius:10px;
+  background:linear-gradient(90deg,var(--surface-muted) 25%,var(--surface-strong) 50%,var(--surface-muted) 75%);
+  background-size:200% 100%;
+  animation:glassShimmer 1.35s ease-in-out infinite;
+}
+.skel-card{
+  background:var(--surface);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+  border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;
+  box-shadow:var(--glass-highlight);display:flex;flex-direction:column;
+}
+.skel-media{aspect-ratio:16/9;width:100%;border-radius:0}
+.skel-body{padding:18px;display:flex;flex-direction:column;gap:10px}
+.skel-line{height:12px;border-radius:999px}
+.skel-line.w-30{width:30%}.skel-line.w-50{width:50%}.skel-line.w-70{width:70%}.skel-line.w-90{width:90%}
+.skel-title{height:18px;width:82%;border-radius:999px}
+.skel-btn{height:38px;width:100%;border-radius:999px;margin-top:4px}
+
+/* Incomplete Badges Catalog */
+.cat-controls{display:flex;flex-direction:column;gap:14px}
+.cat-search{
+  display:flex;align-items:center;gap:10px;
+  background:var(--surface);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+  border:1px solid var(--line);border-radius:var(--r-pill);padding:0 18px;height:46px;
+  box-shadow:var(--glass-highlight),var(--shadow-xs);
+  transition:border-color .18s var(--ease),box-shadow .18s var(--ease);
+}
+.cat-search:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft),var(--glass-highlight)}
+.cat-search svg{color:var(--mute);flex:0 0 auto}
+.cat-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:14px;color:var(--ink)}
+.cat-seg{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;
+  background:var(--surface);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+  border:1px solid var(--line);border-radius:var(--r-pill);padding:5px;
+  box-shadow:var(--glass-highlight);
+}
+.cat-seg button{
+  height:40px;border-radius:var(--r-pill);font-size:13px;font-weight:700;color:var(--mute);
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;
+  transition:background .2s var(--spring),color .18s var(--ease),box-shadow .2s var(--ease),transform .14s var(--ease);
+  white-space:nowrap;
+}
+.cat-seg button:hover{color:var(--ink)}
+.cat-seg button.is-active{
+  background:var(--surface-strong);color:var(--ink);
+  box-shadow:0 2px 10px rgba(0,0,0,.08),var(--glass-highlight);
+}
+[data-theme="dark"] .cat-seg button.is-active{
+  background:rgba(255,255,255,.15);color:#FFFFFF;
+  box-shadow:0 4px 16px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.28);
+}
+.cat-seg button .seg-cnt{font-family:var(--font-mono);font-size:11px;opacity:.72}
+.inc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.inc-card{
+  background:var(--surface);background-image:var(--glass-sheen);
+  backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+  border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;
+  display:flex;flex-direction:column;
+  box-shadow:var(--glass-highlight),var(--shadow-sm);
+  transition:transform .28s var(--spring),box-shadow .25s var(--ease),border-color .22s var(--ease);
+}
+.inc-card:hover{transform:translateY(-3px);border-color:var(--line-strong);box-shadow:var(--glass-highlight),var(--shadow-md)}
+.inc-stage{
+  position:relative;aspect-ratio:16/10;width:100%;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:16px 18px 18px;text-align:center;
+}
+.inc-stage.is-skill{
+  background:linear-gradient(155deg,rgba(30,41,59,.92),rgba(15,23,42,.96));
+  color:#FFFFFF;
+}
+.inc-stage.is-skill::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.11) 1px,transparent 1px);
+  background-size:16px 16px;
+}
+.inc-stage.is-game{background:#0F1E35;color:#FFFFFF;padding:0;justify-content:center}
+.inc-stage.is-game img{width:100%;height:100%;object-fit:contain;padding:14px 16px;transition:transform .35s var(--ease)}
+.inc-card:hover .inc-stage.is-game img{transform:scale(1.06)}
+.inc-cloud-mark{
+  position:absolute;width:150px;height:150px;opacity:.08;pointer-events:none;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+}
+.inc-gbrand{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.01em;color:rgba(255,255,255,.94)}
+.inc-stage-title{position:relative;z-index:1;font-family:var(--font-display);font-size:15.5px;font-weight:700;line-height:1.28;letter-spacing:-.015em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.inc-lvl-pill{
+  position:relative;z-index:1;padding:5px 12px;border-radius:var(--r-pill);
+  background:#F5B700;color:#111110;font-family:var(--font-mono);
+  font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+}
+.inc-cat-pill{
+  position:absolute;top:12px;left:12px;z-index:2;
+  padding:4px 10px;border-radius:var(--r-pill);
+  background:rgba(15,23,42,.78);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);
+  font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.05em;color:#F8FAFC;text-transform:uppercase;
+}
+.inc-gbar{display:grid;grid-template-columns:repeat(4,1fr);height:4px;width:100%;flex:0 0 auto}
+.inc-gbar i:nth-child(1){background:#EA4335}
+.inc-gbar i:nth-child(2){background:#4285F4}
+.inc-gbar i:nth-child(3){background:#34A853}
+.inc-gbar i:nth-child(4){background:#FBBC04}
+.inc-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.inc-title{font-size:15px;font-weight:700;line-height:1.35;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+.inc-meta-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+.inc-labs{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.inc-labs-ico{
+  width:28px;height:28px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;
+  background:var(--game-soft);color:var(--game);border:1px solid rgba(30,64,175,.18);flex:0 0 auto;
+}
+[data-theme="dark"] .inc-labs-ico{border-color:rgba(147,197,253,.28)}
+.inc-pts{
+  padding:4px 11px;border-radius:var(--r-pill);
+  background:var(--green-soft);color:var(--green);border:1px solid rgba(22,101,52,.2);
+  font-family:var(--font-mono);font-size:12px;font-weight:700;white-space:nowrap;
+}
+[data-theme="dark"] .inc-pts{border-color:rgba(74,222,128,.24)}
+.inc-cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:40px;width:100%;border-radius:var(--r-pill);
+  background:var(--accent);color:var(--accent-ink);font-size:13.5px;font-weight:700;
+  box-shadow:0 4px 14px rgba(209,56,31,.24),inset 0 1px 0 rgba(255,255,255,.28);
+  transition:transform .2s var(--spring),background .18s var(--ease),box-shadow .2s var(--ease);
+}
+.inc-cta:hover{background:var(--accent-hover);transform:translateY(-1px);box-shadow:0 6px 18px rgba(209,56,31,.32),inset 0 1px 0 rgba(255,255,255,.32)}
+.inc-cta:active{transform:scale(.97)}
+@media (max-width:1080px){.inc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:639px){.inc-grid{grid-template-columns:1fr}.cat-seg{gap:4px;padding:4px}.cat-seg button{font-size:11.5px;gap:4px;padding:0 6px}.cat-seg button .seg-cnt{font-size:10px}}
 .bat-strip strong{display:block;font-size:13.5px}
 .bat-strip p{font-size:12px;color:var(--mute);line-height:1.4}
 .bat-date{
@@ -1374,7 +1514,7 @@ textarea.field{resize:vertical;min-height:74px;line-height:1.45;border-radius:va
       <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
-      <button type="button" class="brand" data-route="Home" aria-label="BadgeOrbit home">
+      <button type="button" class="brand" data-route="Home" aria-label="Arcade Tally home">
         <span class="brand-mark" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
             <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-opacity=".35" stroke-width="2.2"/>
@@ -1382,11 +1522,12 @@ textarea.field{resize:vertical;min-height:74px;line-height:1.45;border-radius:va
             <circle cx="12" cy="12" r="3" fill="#60A5FA"/>
           </svg>
         </span>
-        <span>BadgeOrbit<span class="brand-dot">.</span></span>
+        <span>Arcade Tally<span class="brand-dot">.</span></span>
       </button>
       <nav class="topbar-nav" aria-label="Primary navigation">
         <button type="button" data-route="Home">Overview</button>
         <button type="button" data-route="Dashboard">Dashboard</button>
+        <button type="button" data-route="IncompleteBadges">Badges</button>
         <button type="button" data-route="News">Drops</button>
         <button type="button" data-route="Leaderboard">Leaderboard</button>
         <button type="button" data-route="SwagTiers">Guides</button>
@@ -1396,7 +1537,7 @@ textarea.field{resize:vertical;min-height:74px;line-height:1.45;border-radius:va
     <div class="topbar-right">
       <div class="profile-menu-wrap" id="profileMenuWrap">
         <button type="button" class="profile-btn" id="profilePill" aria-label="Switch saved profile" aria-expanded="false">
-          <span class="pill-avatar" id="pillAvatar">BO</span>
+          <span class="pill-avatar" id="pillAvatar">AT</span>
           <span class="pill-name" id="pillName">Profiles</span>
           <svg class="ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
         </button>
@@ -1437,7 +1578,7 @@ textarea.field{resize:vertical;min-height:74px;line-height:1.45;border-radius:va
           <circle cx="12" cy="12" r="3" fill="#60A5FA"/>
         </svg>
       </span>
-      <span>BadgeOrbit<span class="brand-dot">.</span></span>
+      <span>Arcade Tally<span class="brand-dot">.</span></span>
     </div>
     <button type="button" class="icon-btn" id="drawerClose" aria-label="Close menu">
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -1460,7 +1601,7 @@ textarea.field{resize:vertical;min-height:74px;line-height:1.45;border-radius:va
   <div class="footer-inner">
     <div class="footer-left">
       <button type="button" class="brand" data-route="Home" style="font-size:16px">
-        <span>BadgeOrbit<span class="brand-dot">.</span></span>
+        <span>Arcade Tally<span class="brand-dot">.</span></span>
       </button>
       <div class="footer-links">
         <button type="button" data-route="SwagTiers">Swag Tiers</button>
@@ -1503,7 +1644,7 @@ const RULES={start:'2026-01-01',end:'2026-12-25',fStart:'2026-07-13',fEnd:'2026-
 tiers:[['Trooper',50,6000],['Ranger',75,4000],['Champion',95,3000],['Legend',120,2500]],
 miles:[['Milestone 1',6,18,5],['Milestone 2',8,34,15],['Milestone 3',10,50,25],['Ultimate',12,66,35]]};
 const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let db=[],cur=0,tab='Home',dashTab='progress',homeCard='status',newsFilter='all',lbSort='points',sure=false,badgeFilter='all',hmMonth=null;
+let db=[],cur=0,tab='Home',dashTab='progress',homeCard='status',newsFilter='all',lbSort='points',sure=false,badgeFilter='all',incFilter='all',incQuery='',incLimit=12,hmMonth=null;
 try{db=JSON.parse(localStorage.orbit||'[]')}catch(e){}
 if(db.length)tab='Dashboard';
 const save=()=>{try{localStorage.orbit=JSON.stringify(db)}catch(e){}};
@@ -1545,8 +1686,10 @@ let liveArcade={
     Legend:{remaining:156,total:2500}
   },
   forumTopics:[],
+  catalog:{games:[],skills:[],total:0},
   syncStatus:'baseline',
   syncing:false,
+  loading:true,
   streamConnected:false,
   version:'',
   lastCheckedAt:0,
@@ -1555,6 +1698,8 @@ let liveArcade={
 const seenLiveTopicIds=new Set();
 let liveES=null;
 let livePollTimer=null;
+let liveClockTimer=null;
+let lastAwayAt=0;
 
 function tierSpots(name,fallbackTotal){
   const t=liveArcade.tiers&&liveArcade.tiers[name];
@@ -1564,7 +1709,13 @@ function tierSpots(name,fallbackTotal){
   return {remaining:null,total:fallbackTotal,pct:100};
 }
 
+function formatClockNow(){
+  const d=new Date();
+  return d.toLocaleTimeString('en-US',{hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'})+' live';
+}
+
 function formatLiveMeta(){
+  if(liveArcade.loading)return 'Syncing latest official Google data…';
   const stamp=liveArcade.refreshedAt||'';
   if(liveArcade.syncStatus==='live'){
     const sec=liveArcade.lastCheckedAt?Math.max(0,Math.floor((Date.now()-liveArcade.lastCheckedAt)/1000)):0;
@@ -1576,13 +1727,33 @@ function formatLiveMeta(){
 
 function updateLiveMetaNodes(){
   const txt=formatLiveMeta();
-  const isLive=liveArcade.syncStatus==='live';
-  document.querySelectorAll('[data-live-meta]').forEach(el=>{
-    el.textContent=txt;
-  });
-  document.querySelectorAll('[data-live-dot]').forEach(el=>{
-    el.classList.toggle('is-live',isLive);
-  });
+  const clock=formatClockNow();
+  const isLive=liveArcade.syncStatus==='live'&&!liveArcade.loading;
+  document.querySelectorAll('[data-live-meta]').forEach(el=>{el.textContent=txt});
+  document.querySelectorAll('[data-live-clock]').forEach(el=>{el.textContent=clock});
+  document.querySelectorAll('[data-live-dot]').forEach(el=>{el.classList.toggle('is-live',isLive)});
+}
+
+function startLiveClock(){
+  if(liveClockTimer)return;
+  liveClockTimer=setInterval(()=>{
+    if(!document.hidden)updateLiveMetaNodes();
+  },1000);
+}
+
+function renderSkeletonCards(count=3,cls='drops-grid'){
+  return `<div class="${cls}" aria-busy="true" aria-label="Loading latest details">${Array.from({length:count}).map(()=>`
+    <div class="skel-card">
+      <div class="skel skel-media"></div>
+      <div class="skel-body">
+        <div class="skel skel-line w-30"></div>
+        <div class="skel skel-title"></div>
+        <div class="skel skel-line w-90"></div>
+        <div class="skel skel-line w-70"></div>
+        <div class="skel skel-btn"></div>
+      </div>
+    </div>
+  `).join('')}</div>`;
 }
 
 function applyLivePayload(d,opts={}){
@@ -1603,6 +1774,20 @@ function applyLivePayload(d,opts={}){
     liveArcade.statusNotice=d.statusNotice;
     changed=true;
   }
+  if(d.catalog&&typeof d.catalog==='object'){
+    const nextCat={
+      games:Array.isArray(d.catalog.games)?d.catalog.games:(liveArcade.catalog.games||[]),
+      skills:Array.isArray(d.catalog.skills)?d.catalog.skills:(liveArcade.catalog.skills||[]),
+      total:(Array.isArray(d.catalog.games)?d.catalog.games.length:(liveArcade.catalog.games||[]).length)+(Array.isArray(d.catalog.skills)?d.catalog.skills.length:(liveArcade.catalog.skills||[]).length)
+    };
+    if(nextCat.total!==liveArcade.catalog.total){
+      liveArcade.catalog=nextCat;
+      changed=true;
+    }else if(nextCat.games.length&&!liveArcade.catalog.games.length){
+      liveArcade.catalog=nextCat;
+      changed=true;
+    }
+  }
   if(Array.isArray(d.forumTopics)){
     if(liveArcade.initialized){
       for(const ft of d.forumTopics){
@@ -1619,6 +1804,8 @@ function applyLivePayload(d,opts={}){
     liveArcade.version=d.version;
     changed=true;
   }
+  const wasLoading=liveArcade.loading;
+  liveArcade.loading=false;
   liveArcade.lastCheckedAt=d.fetchedAt?Date.parse(d.fetchedAt)||Date.now():Date.now();
   liveArcade.syncStatus='live';
   liveArcade.initialized=true;
@@ -1626,12 +1813,12 @@ function applyLivePayload(d,opts={}){
   if(newlyAdded.length){
     say(`New official update: ${newlyAdded[0].title}`,'ok');
   }else if(opts.force){
-    say('Synced latest official announcements and tier spots.','ok');
+    say('Synced latest official announcements, tier spots, and badge catalog.','ok');
   }
 
   const activeEl=document.activeElement;
   const isTyping=activeEl&&/INPUT|TEXTAREA/.test(activeEl.tagName);
-  if(opts.force||(changed&&!isTyping)){
+  if(wasLoading||opts.force||(changed&&!isTyping)){
     render();
   }else{
     updateLiveMetaNodes();
@@ -1639,10 +1826,31 @@ function applyLivePayload(d,opts={}){
   return changed;
 }
 
-async function fetchLiveArcade(force=false){
+async function silentRefreshActiveProfile(){
+  const p=db[cur];
+  if(!p||!p.url||!/public_profiles\/[0-9a-f-]{36}/i.test(p.url))return;
+  try{
+    const r=await fetch('api/profile?url='+encodeURIComponent(p.url),{cache:'no-store'});
+    if(!r.ok)return;
+    const d=await r.json();
+    if(!d||!d.text)return;
+    const fresh=parse(d.text);
+    if(!fresh.length)return;
+    fresh.forEach(b=>b.img=(d.images||{})[b.title]);
+    const old=db[cur];
+    fresh.forEach(b=>{const o=old.badges.find(x=>x.title===b.title);if(o)b.type=o.type});
+    const prevLen=old.badges.length;
+    db[cur]={...old,...details(d.text),avatar:d.avatar||old.avatar,name:d.name||old.name,badges:fresh};
+    save();
+    if(fresh.length!==prevLen)render();
+  }catch(_){}
+}
+
+async function fetchLiveArcade(force=false,opts={}){
   if(liveArcade.syncing)return;
   liveArcade.syncing=true;
-  if(force)render();
+  if(opts.skeleton)liveArcade.loading=true;
+  if(force||opts.skeleton)render();
   try{
     const r=await fetch('api/arcade-live'+(force?'?refresh=1':''),{cache:'no-store'});
     if(!r.ok)throw new Error('HTTP '+r.status);
@@ -1650,16 +1858,19 @@ async function fetchLiveArcade(force=false){
     liveArcade.syncing=false;
     applyLivePayload(d,{force});
   }catch(e){
+    const wasLoading=liveArcade.loading;
+    liveArcade.loading=false;
     liveArcade.syncStatus=liveArcade.initialized?'live':'cached';
     liveArcade.syncing=false;
-    if(force){
-      say('Showing latest cached Google Skills Arcade baseline.','');
+    if(force||wasLoading){
+      if(force)say('Showing latest cached Google Skills Arcade baseline.','');
       render();
     }
   }
 }
 
 function startLiveStream(){
+  startLiveClock();
   if(typeof EventSource==='function'&&!liveES){
     try{
       liveES=new EventSource('api/arcade-stream');
@@ -1700,13 +1911,24 @@ function startLiveStream(){
   }
 }
 
+function refreshEverythingOnline(reason='online'){
+  if(!navigator.onLine)return;
+  fetchLiveArcade(true,{skeleton:true});
+  silentRefreshActiveProfile();
+  if(!liveES&&typeof EventSource==='function')startLiveStream();
+  if(reason==='online')say('Back online — refreshing live Arcade Tally details…','ok');
+}
+
 document.addEventListener('visibilitychange',()=>{
-  if(!document.hidden){
+  if(document.hidden){
+    lastAwayAt=Date.now();
+  }else if(!lastAwayAt||Date.now()-lastAwayAt>20000){
+    refreshEverythingOnline('return');
+  }else{
     fetchLiveArcade(false);
-    if(!liveES&&typeof EventSource==='function')startLiveStream();
   }
 });
-window.addEventListener('online',()=>fetchLiveArcade(false));
+window.addEventListener('online',()=>refreshEverythingOnline('online'));
 
 // Official Google Skills Arcade Banners, Emblems & Full Tier Bundles
 const GOOGLE_MEDIA={
@@ -2054,6 +2276,7 @@ function renderChrome(){
   $('drawerNav').innerHTML=`
     <button type="button" class="drawer-link ${tab==='Home'?'is-active':''}" data-route="Home">Overview</button>
     <button type="button" class="drawer-link ${tab==='Dashboard'?'is-active':''}" data-route="Dashboard">Dashboard</button>
+    <button type="button" class="drawer-link ${tab==='IncompleteBadges'?'is-active':''}" data-route="IncompleteBadges">Incomplete Badges</button>
     <button type="button" class="drawer-link ${tab==='News'?'is-active':''}" data-route="News">Drops &amp; News</button>
     <button type="button" class="drawer-link ${tab==='Leaderboard'?'is-active':''}" data-route="Leaderboard">Leaderboard</button>
     <div class="drawer-group-title">Guides &amp; Rules</div>
@@ -2068,7 +2291,7 @@ function renderChrome(){
   }else if(p){
     pa.outerHTML=`<span class="pill-avatar" id="pillAvatar">${esc(initials(p.name))}</span>`;
   }else{
-    pa.outerHTML=`<span class="pill-avatar" id="pillAvatar">BO</span>`;
+    pa.outerHTML=`<span class="pill-avatar" id="pillAvatar">AT</span>`;
   }
   $('pillName').textContent=p?p.name:'Profiles';
 
@@ -2347,7 +2570,7 @@ function renderHomeShowcasePanel(){
           <button type="button" class="btn btn-sm" id="syncLiveBtn">${SVG.refresh(liveArcade.syncing)}${liveArcade.syncing?'Syncing…':'Sync Live'}</button>
         </div>
         <p class="showcase-notice">${esc(liveArcade.statusNotice)}</p>
-        <div class="meta mono live-status-meta"><span class="live-dot ${liveArcade.syncStatus==='live'?'is-live':''}" data-live-dot></span><span data-live-meta>${esc(formatLiveMeta())}</span></div>
+        <div class="meta mono live-status-meta"><span class="live-dot ${liveArcade.syncStatus==='live'&&!liveArcade.loading?'is-live':''}" data-live-dot></span><span data-live-meta>${esc(formatLiveMeta())}</span><span class="live-clock-pill" data-live-clock>${esc(formatClockNow())}</span></div>
       </div>
       <div class="showcase-links">
         <a href="${esc(liveArcade.source)}" target="_blank" rel="noopener noreferrer">Official Arcade</a>
@@ -2432,11 +2655,116 @@ function renderHome(){
         <h2>Latest Drops</h2>
         <button type="button" class="btn btn-sm" data-route="News">All updates</button>
       </div>
-      <div class="drops-grid is-preview">
-        ${getOfficialNewsList().slice(0,3).map(renderDropCard).join('')}
-      </div>
+      ${liveArcade.loading?renderSkeletonCards(3,'drops-grid is-preview'):`<div class="drops-grid is-preview">${getOfficialNewsList().slice(0,3).map(renderDropCard).join('')}</div>`}
     </section>
   `;
+}
+
+/* Incomplete Badges Catalog */
+const normBadge=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const GOOGLE_G_SVG=`<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.4H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1C3.3 21.3 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.3 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3V6.6H1.3C.5 8.2 0 10 0 12s.5 3.8 1.3 5.4l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C17.9 1.2 15.2 0 12 0 7.3 0 3.3 2.7 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg>`;
+const CLOUD_WM_SVG=`<svg class="inc-cloud-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>`;
+const FLASK_SVG=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.31L4.6 18.2A2 2 0 0 0 6.3 21h11.4a2 2 0 0 0 1.7-2.8L14 9.31V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>`;
+const GAME_SVG=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="6"/></svg>`;
+
+function getIncompleteCatalog(){
+  const games=Array.isArray(liveArcade.catalog&&liveArcade.catalog.games)?liveArcade.catalog.games:[];
+  const skills=Array.isArray(liveArcade.catalog&&liveArcade.catalog.skills)?liveArcade.catalog.skills:[];
+  const p=db[cur];
+  const earnedSet=new Set(p?p.badges.map(b=>normBadge(b.title)):[]);
+  const notDone=b=>!earnedSet.has(normBadge(b.title));
+  const remGames=games.filter(notDone);
+  const remSkills=skills.filter(notDone);
+  return {
+    all:[...remSkills,...remGames],
+    games:remGames,
+    skills:remSkills,
+    totalCatalog:games.length+skills.length,
+    earnedMatched:(games.length+skills.length)-(remGames.length+remSkills.length)
+  };
+}
+
+function renderIncompleteCard(b){
+  const isSkill=b.kind==='skill';
+  const ptsTxt=`+${b.pts===0.5?'0.5':b.pts} ${b.pts===1?'Pt':'Pts'}`;
+  const stage=isSkill
+    ?`<div class="inc-stage is-skill">
+        ${CLOUD_WM_SVG}
+        <span class="inc-gbrand">${GOOGLE_G_SVG} Google Cloud</span>
+        <div class="inc-stage-title">${esc(b.title)}</div>
+        <span class="inc-lvl-pill">SKILL BADGE · ${esc((b.level||'Introductory').toUpperCase())}</span>
+      </div>`
+    :`<div class="inc-stage is-game">
+        <span class="inc-cat-pill">${esc(b.category||'ARCADE GAME')}</span>
+        ${imgTag(b.img,b.title,'',false)}
+      </div>`;
+  const metaLeft=isSkill
+    ?`<span class="inc-labs"><span class="inc-labs-ico">${FLASK_SVG}</span>${b.labs||4} ${(b.labs||4)===1?'Lab':'Labs'}</span>`
+    :`<span class="inc-labs"><span class="inc-labs-ico">${GAME_SVG}</span>${esc((b.category||'Game').replace(/\b\w/g,c=>c.toUpperCase()).replace(/Wmp/,'WMP'))}</span>`;
+  return `
+    <article class="inc-card">
+      ${stage}
+      <div class="inc-gbar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="inc-body">
+        <h3 class="inc-title">${esc(b.title)}</h3>
+        <div class="inc-meta-row">
+          ${metaLeft}
+          <span class="inc-pts">${esc(ptsTxt)}</span>
+        </div>
+        <a class="inc-cta" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">Start Challenge <svg class="ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
+      </div>
+    </article>
+  `;
+}
+
+function renderIncompleteBadgesBlock(standalone=false){
+  const cat=getIncompleteCatalog();
+  const base=incFilter==='game'?cat.games:incFilter==='skill'?cat.skills:cat.all;
+  const q=incQuery.toLowerCase().trim();
+  const filtered=q?base.filter(b=>b.title.toLowerCase().includes(q)||(b.category||'').toLowerCase().includes(q)||(b.level||'').toLowerCase().includes(q)):base;
+  const visible=filtered.slice(0,incLimit);
+  const head=standalone
+    ?`<div class="page-head">
+        <div class="page-head-row">
+          <div>
+            <h1>Incomplete Badges</h1>
+            <p class="meta" style="margin-top:4px">${liveArcade.loading?'Checking official Google catalog…':`${filtered.length} remaining${db[cur]?` · ${cat.earnedMatched} earned`:''}`}</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="live-clock-pill"><span class="live-dot ${liveArcade.syncStatus==='live'&&!liveArcade.loading?'is-live':''}" data-live-dot></span><span data-live-clock>${esc(formatClockNow())}</span></span>
+            <button type="button" class="btn btn-sm" id="syncLiveBtn">${SVG.refresh(liveArcade.syncing)}${liveArcade.syncing?'Syncing…':'Sync Live'}</button>
+          </div>
+        </div>
+      </div>`
+    :`<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <span class="meta">${liveArcade.loading?'Loading catalog…':`${filtered.length} remaining${db[cur]?` · ${cat.earnedMatched} completed`:''}`}</span>
+        <span class="live-clock-pill"><span class="live-dot ${liveArcade.syncStatus==='live'&&!liveArcade.loading?'is-live':''}" data-live-dot></span><span data-live-clock>${esc(formatClockNow())}</span></span>
+      </div>`;
+
+  return `
+    ${head}
+    <div class="cat-controls">
+      <div class="cat-search">
+        ${SVG.search}
+        <input id="incSearch" type="search" value="${esc(incQuery)}" placeholder="Search incomplete badge..." autocomplete="off">
+      </div>
+      <div class="cat-seg" role="tablist" aria-label="Filter incomplete badges">
+        <button type="button" role="tab" aria-selected="${incFilter==='all'}" class="${incFilter==='all'?'is-active':''}" data-incfilter="all">All Badges <span class="seg-cnt">${cat.all.length}</span></button>
+        <button type="button" role="tab" aria-selected="${incFilter==='game'}" class="${incFilter==='game'?'is-active':''}" data-incfilter="game">Game Badges <span class="seg-cnt">${cat.games.length}</span></button>
+        <button type="button" role="tab" aria-selected="${incFilter==='skill'}" class="${incFilter==='skill'?'is-active':''}" data-incfilter="skill">Skill Badges <span class="seg-cnt">${cat.skills.length}</span></button>
+      </div>
+    </div>
+    ${liveArcade.loading
+      ?renderSkeletonCards(6,'inc-grid')
+      :visible.length
+        ?`<div class="inc-grid" id="incGrid">${visible.map(renderIncompleteCard).join('')}</div>
+          ${filtered.length>incLimit?`<div style="display:flex;justify-content:center;padding-top:6px"><button type="button" class="btn" id="incMoreBtn">Show more (${filtered.length-incLimit} left)</button></div>`:''}`
+        :`<section class="panel" style="text-align:center;padding:34px"><p class="meta">${cat.totalCatalog?'No incomplete badges match your search.':'Connect to sync the live Google Cloud catalog.'}</p></section>`}
+  `;
+}
+
+function renderIncompleteBadges(){
+  return renderIncompleteBadgesBlock(true);
 }
 
 /* Drops & News */
@@ -2450,19 +2778,16 @@ function renderNews(){
     if(newsFilter==='forum')return isForum(n);
     return true;
   });
-  const counts={
-    all:allNotes.length,
-    swag:allNotes.filter(isSwag).length,
-    updates:allNotes.filter(n=>!isForum(n)&&!isSwag(n)).length,
-    forum:allNotes.filter(isForum).length
-  };
   return `
     <div class="page-head">
       <div class="page-head-row">
         <div>
           <h1>Swag Drops</h1>
         </div>
-        <button type="button" class="btn btn-sm" id="syncLiveBtn">${SVG.refresh(liveArcade.syncing)}${liveArcade.syncing?'Syncing…':'Sync Live'}</button>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="live-clock-pill"><span class="live-dot ${liveArcade.syncStatus==='live'&&!liveArcade.loading?'is-live':''}" data-live-dot></span><span data-live-clock>${esc(formatClockNow())}</span></span>
+          <button type="button" class="btn btn-sm" id="syncLiveBtn">${SVG.refresh(liveArcade.syncing)}${liveArcade.syncing?'Syncing…':'Sync Live'}</button>
+        </div>
       </div>
       <div class="utabs" role="tablist" aria-label="Filter announcements">
         <button type="button" role="tab" class="${newsFilter==='all'?'is-active':''}" data-nfilter="all">All</button>
@@ -2471,7 +2796,7 @@ function renderNews(){
         <button type="button" role="tab" class="${newsFilter==='forum'?'is-active':''}" data-nfilter="forum">Forum</button>
       </div>
     </div>
-    ${filtered.length?`<div class="drops-grid">${filtered.map(renderDropCard).join('')}</div>`:`<section class="panel" style="text-align:center;padding:34px"><p class="meta">No announcements match this filter yet. Click Sync Live to fetch recent forum posts.</p></section>`}
+    ${liveArcade.loading?renderSkeletonCards(6,'drops-grid'):filtered.length?`<div class="drops-grid">${filtered.map(renderDropCard).join('')}</div>`:`<section class="panel" style="text-align:center;padding:34px"><p class="meta">No announcements match this filter yet. Click Sync Live to fetch recent forum posts.</p></section>`}
   `;
 }
 
@@ -2720,6 +3045,8 @@ function renderDashboard(){
         }).join('')}
       </div>
     `;
+  }else if(dashTab==='incomplete'){
+    panelHTML=renderIncompleteBadgesBlock(false);
   }
 
   return `
@@ -2756,7 +3083,8 @@ function renderDashboard(){
           <button type="button" role="tab" aria-selected="${dashTab==='progress'}" class="${dashTab==='progress'?'is-active':''}" data-dtab="progress">Progress</button>
           <button type="button" role="tab" aria-selected="${dashTab==='analytics'}" class="${dashTab==='analytics'?'is-active':''}" data-dtab="analytics">Analytics</button>
           <button type="button" role="tab" aria-selected="${dashTab==='badges'}" class="${dashTab==='badges'?'is-active':''}" data-dtab="badges">Badges (${all.length})</button>
-          <button type="button" role="tab" aria-selected="${dashTab==='swag'}" class="${dashTab==='swag'?'is-active':''}" data-dtab="swag">Swag Tiers</button>
+          <button type="button" role="tab" aria-selected="${dashTab==='incomplete'}" class="${dashTab==='incomplete'?'is-active':''}" data-dtab="incomplete">Incomplete</button>
+          <button type="button" role="tab" aria-selected="${dashTab==='swag'}" class="${dashTab==='swag'?'is-active':''}" data-dtab="swag">Swag</button>
         </nav>
       </div>
 
@@ -2867,7 +3195,7 @@ function renderPointsSystem(){
     ${renderResNav()}
     <div class="page-head">
       <h1>Arcade Points System</h1>
-      <p>Exact scoring rules applied by BadgeOrbit for the 2026 Google Cloud Arcade season.</p>
+      <p>Exact scoring rules applied by Arcade Tally for the 2026 Google Cloud Arcade season.</p>
     </div>
     <div class="grid-2">
       <section class="panel">
@@ -2942,7 +3270,7 @@ function renderProgramDates(){
     ${renderResNav()}
     <div class="page-head">
       <h1>2026 Program Dates</h1>
-      <p>Official date windows validated by BadgeOrbit when calculating season and milestone points.</p>
+      <p>Official date windows validated by Arcade Tally when calculating season and milestone points.</p>
     </div>
     <div class="grid-2">
       <div class="panel">
@@ -2981,7 +3309,7 @@ function renderWhatsChanging(){
     ${renderResNav()}
     <div class="page-head">
       <h1>What's Changing in 2026</h1>
-      <p>Key program updates reflected inside BadgeOrbit's scoring engine.</p>
+      <p>Key program updates reflected inside Arcade Tally's scoring engine.</p>
     </div>
     <div class="grid-2">
       <div class="panel"><span class="meta mono">01</span><h3 style="margin:6px 0;font-size:18px">Build-a-thon Tier Upgrade</h3><p class="meta" style="font-size:13px">Points held prior to your Build-a-thon verification date determine upgrades: 18–49 pts upgrades to Trooper; 55–74 upgrades to Ranger.</p></div>
@@ -3001,6 +3329,7 @@ function render(){
   const map={
     Home:renderHome,
     Dashboard:renderDashboard,
+    IncompleteBadges:renderIncompleteBadges,
     News:renderNews,
     Leaderboard:renderLeaderboard,
     PrizeRedemption:renderPrizeRedemption,
@@ -3026,7 +3355,17 @@ function render(){
 }
 
 function wireViewHandlers(){
-  if($('syncLiveBtn'))$('syncLiveBtn').onclick=()=>fetchLiveArcade(true);
+  if($('syncLiveBtn'))$('syncLiveBtn').onclick=()=>fetchLiveArcade(true,{skeleton:true});
+  if($('incMoreBtn'))$('incMoreBtn').onclick=()=>{incLimit+=18;render()};
+  if($('incSearch')){
+    $('incSearch').oninput=e=>{
+      incQuery=e.target.value;
+      const pos=e.target.selectionStart;
+      render();
+      const inp=$('incSearch');
+      if(inp){inp.focus();try{inp.setSelectionRange(pos,pos)}catch(_){}}
+    };
+  }
   if($('pasteUrl')){
     $('pasteUrl').onclick=async()=>{
       const btn=$('pasteUrl');
@@ -3154,8 +3493,8 @@ function drawCertificate(){
   ctx.strokeStyle='#C2C2BA';ctx.lineWidth=2;ctx.stroke();
 
   ctx.fillStyle='#111110';ctx.font='800 32px "Bricolage Grotesque","DM Sans",sans-serif';
-  ctx.fillText('BadgeOrbit',84,112);
-  ctx.fillStyle='#D1381F';ctx.fillText('.',84+ctx.measureText('BadgeOrbit').width+1,112);
+  ctx.fillText('Arcade Tally',84,112);
+  ctx.fillStyle='#D1381F';ctx.fillText('.',84+ctx.measureText('Arcade Tally').width+1,112);
   ctx.fillStyle='#62625B';ctx.font='600 14px "IBM Plex Mono",monospace';
   ctx.fillText('GOOGLE CLOUD ARCADE · 2026 ACHIEVEMENT LEDGER',84,146);
 
@@ -3189,7 +3528,7 @@ function drawCertificate(){
   const range=dates.length?`${dates[0]} to ${dates[dates.length-1]}`:`${RULES.start} to ${RULES.end}`;
   ctx.fillStyle='#62625B';ctx.font='500 14px "IBM Plex Mono",monospace';
   ctx.fillText(`Activity range: ${range}`,84,598);
-  ctx.textAlign='right';ctx.fillText('Generated locally in BadgeOrbit',W-84,598);ctx.textAlign='left';
+  ctx.textAlign='right';ctx.fillText('Generated locally in Arcade Tally',W-84,598);ctx.textAlign='left';
 }
 function openCertificate(){
   $('certStatus').textContent='';
@@ -3209,7 +3548,7 @@ $('downloadCert').onclick=()=>{
 $('copyCaption').onclick=async()=>{
   const p=db[cur];if(!p)return;
   const c=calc(p),b=$('copyCaption');
-  const txt=`My Google Cloud Arcade 2026 progress: ${fmtPts(c.total)} pts, ${c.counted} counted badges, eligible for ${currentTier(c)}! Tracked with BadgeOrbit.`;
+  const txt=`My Google Cloud Arcade 2026 progress: ${fmtPts(c.total)} pts, ${c.counted} counted badges, eligible for ${currentTier(c)}! Tracked with Arcade Tally.`;
   try{
     await navigator.clipboard.writeText(txt);
     $('certStatus').textContent='Caption copied to clipboard.';
@@ -3310,6 +3649,8 @@ $('view').addEventListener('click',e=>{
   if(dt){dashTab=dt.dataset.dtab;render();return}
   const nf=e.target.closest('[data-nfilter]');
   if(nf){newsFilter=nf.dataset.nfilter;render();return}
+  const incf=e.target.closest('[data-incfilter]');
+  if(incf){incFilter=incf.dataset.incfilter;incLimit=12;render();return}
   const ls=e.target.closest('[data-lbsort]');
   if(ls){lbSort=ls.dataset.lbsort;render();return}
   const fb=e.target.closest('[data-bfilter]');
@@ -3390,7 +3731,8 @@ function animateCount(el){
 }
 
 render();
-fetchLiveArcade(false);
+fetchLiveArcade(true,{skeleton:true});
+silentRefreshActiveProfile();
 startLiveStream();
 </script>
 </body>

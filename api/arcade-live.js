@@ -1,7 +1,55 @@
 // Real-time multi-source sync from go.skills.google/arcade & discuss.google.dev
 const crypto = require('crypto');
+const fs = require('fs');
+const path = require('path');
 
 const ARCADE_URL = 'https://go.skills.google/arcade?utm_source=qwiklabs&utm_medium=lp&utm_campaign=old-site';
+let cachedSkillBadges = null;
+function loadSkillBadges() {
+  if (cachedSkillBadges) return cachedSkillBadges;
+  try {
+    const file = path.join(__dirname, 'skill-badges.json');
+    const raw = fs.readFileSync(file, 'utf8');
+    const arr = JSON.parse(raw);
+    cachedSkillBadges = Array.isArray(arr) ? arr : [];
+  } catch (_) {
+    cachedSkillBadges = [];
+  }
+  return cachedSkillBadges;
+}
+function parseOfficialGameBadges(unesc) {
+  const games = [];
+  const seen = new Set();
+  const re = /<img[^>]+src="(https:\/\/services\.google\.com\/fh\/files\/misc\/[^"]+)"[^>]*id="game-over-image"[^>]*>[\s\S]{0,220}?<p[^>]*>([^<]+)<\/p>(?:[\s\S]{0,60}?<br\s*\/?>)?[\s\S]{0,120}?Arcade\s*points:\s*([\d.]+)/gi;
+  let m;
+  while ((m = re.exec(unesc)) !== null) {
+    const img = m[1];
+    const title = stripTags(m[2]).replace(/\s+/g, ' ').trim();
+    const pts = parseFloat(m[3]);
+    if (!title || seen.has(title.toLowerCase())) continue;
+    seen.add(title.toLowerCase());
+    let category = 'ARCADE GAME';
+    if (/trivia/i.test(title)) category = 'TRIVIA GAME';
+    else if (/base\s*camp/i.test(title)) category = 'BASE CAMP';
+    else if (/certification/i.test(title)) category = 'CERTIFICATION ZONE';
+    else if (/simulator/i.test(title)) category = 'SIMULATOR';
+    else if (/adventure/i.test(title)) category = 'ADVENTURE';
+    else if (/voyage/i.test(title)) category = 'VOYAGE';
+    else if (/trail/i.test(title)) category = 'TRAIL';
+    else if (/level\s*\d/i.test(title)) category = 'LEVEL GAME';
+    else if (/work|wmp/i.test(title)) category = 'WORK MEETS PLAY';
+    games.push({
+      id: 'game-' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+      title,
+      kind: 'game',
+      category,
+      img,
+      pts: Number.isFinite(pts) ? pts : 1,
+      url: ARCADE_URL
+    });
+  }
+  return games.reverse();
+}
 const FORUM_FEEDS = [
   'https://discuss.google.dev/tag/learning/l/latest.json',
   'https://discuss.google.dev/search.json?q=%40Yugali%20arcade%20order%3Alatest',
@@ -74,11 +122,12 @@ function extractFirstContentImage(cooked, fallbackImageUrl) {
   return '';
 }
 
-function computeVersion(tiers, refreshedAt, statusNotice, forumTopics) {
+function computeVersion(tiers, refreshedAt, statusNotice, forumTopics, gameCount) {
   const sig = JSON.stringify({
     tiers,
     refreshedAt,
     statusNotice,
+    gameCount: gameCount || 0,
     topics: forumTopics.map(t => [t.id, t.createdAt, t.title, t.img || '', (t.excerpt || '').slice(0, 60)])
   });
   return crypto.createHash('sha1').update(sig).digest('hex').slice(0, 16);
@@ -165,6 +214,7 @@ async function runFetch() {
   let refreshedAt = '';
   let statusNotice = '';
   let arcadePortalOk = false;
+  let gameBadges = [];
 
   if (arcadeRes.status === 'fulfilled' && arcadeRes.value.ok) {
     arcadePortalOk = true;
@@ -188,6 +238,8 @@ async function runFetch() {
     const wrapMatch = unesc.match(/GG,\s*everyone![\s\S]{0,900}?invit(?:e|ation)\.?/i)
       || unesc.match(/Fade\s+to\s+Black[\s\S]{0,600}?\./i);
     if (wrapMatch) statusNotice = stripTags(wrapMatch[0]);
+
+    gameBadges = parseOfficialGameBadges(unesc);
   }
 
   // Merge candidates from all official Google Developer forum feeds
@@ -227,7 +279,13 @@ async function runFetch() {
 
   forumTopics.sort((a, b) => String(b.createdAt || b.date || '').localeCompare(String(a.createdAt || a.date || '')));
 
-  const version = computeVersion(tiers, refreshedAt, statusNotice, forumTopics);
+  const skillBadges = loadSkillBadges();
+  const catalog = {
+    games: gameBadges,
+    skills: skillBadges,
+    total: gameBadges.length + skillBadges.length
+  };
+  const version = computeVersion(tiers, refreshedAt, statusNotice, forumTopics, gameBadges.length);
   const payload = {
     source: ARCADE_URL,
     fetchedAt: new Date().toISOString(),
@@ -235,6 +293,7 @@ async function runFetch() {
     statusNotice,
     tiers,
     forumTopics,
+    catalog,
     version,
     sources: {
       arcadePortal: arcadePortalOk,
