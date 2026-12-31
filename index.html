@@ -1,0 +1,3397 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BadgeOrbit — Google Cloud Arcade Points Calculator</title>
+<meta name="description" content="Calculate Google Cloud Arcade points, track Facilitator milestones, view live 2026 swag tier spots and official Google program drops, and export showcase certificates.">
+<meta property="og:title" content="BadgeOrbit — Google Cloud Arcade Points Calculator">
+<meta property="og:description" content="Calculate Google Cloud Arcade points, track Facilitator milestones, and check live 2026 swag tier spots.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root,
+:root[data-theme="light"]{
+  color-scheme:light;
+  /* Liquid Glass — Light Crystal */
+  --bg:#EFECE6;
+  --bg-nav:rgba(255,255,255,.52);
+  --surface:rgba(255,255,255,.46);
+  --surface-strong:rgba(255,255,255,.76);
+  --tray:rgba(255,255,255,.32);
+  --stage:rgba(255,255,255,.38);
+  --hover:rgba(255,255,255,.72);
+  --ink:#121210;
+  --ink-2:#2E2E2A;
+  --mute:#595952;
+  --line:rgba(18,18,16,.09);
+  --line-strong:rgba(18,18,16,.16);
+  /* Liquid Glass Optics */
+  --glass-blur:blur(30px) saturate(210%);
+  --glass-blur-sm:blur(18px) saturate(185%);
+  --glass-border:rgba(255,255,255,.88);
+  --glass-sheen:linear-gradient(145deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.12) 44%,rgba(255,255,255,.02) 100%);
+  --glass-highlight:inset 0 1.5px 0 rgba(255,255,255,.98),inset 0 0 0 .5px rgba(255,255,255,.7),inset 0 -1px 1px rgba(18,18,16,.06);
+  --glass-shadow:0 18px 42px -18px rgba(18,18,16,.16),0 4px 12px -4px rgba(18,18,16,.06);
+  --glass-shadow-hover:0 26px 56px -18px rgba(18,18,16,.22),0 8px 20px -6px rgba(18,18,16,.08);
+  /* Primary Accent: Signal Vermilion */
+  --accent:#D1381F;
+  --accent-hover:#B82E18;
+  --accent-ink:#FFFFFF;
+  --accent-soft:rgba(209,56,31,.11);
+  --accent-ring:rgba(209,56,31,.28);
+  /* Data Contrast: Vermilion (Skill) vs Royal Ultramarine (Game) */
+  --skill:#D1381F;
+  --skill-soft:rgba(209,56,31,.11);
+  --game:#1E40AF;
+  --game-soft:rgba(30,64,175,.11);
+  /* Semantic Status */
+  --green:#166534;
+  --green-fill:#16A34A;
+  --green-soft:rgba(22,163,74,.13);
+  --amber:#9A4C07;
+  --amber-fill:#D97706;
+  --amber-soft:rgba(217,119,6,.14);
+  --red:#B91C1C;
+  --red-soft:rgba(185,28,28,.12);
+  /* Heatmap Ramp */
+  --heat-0:rgba(18,18,16,.07);
+  --heat-1:#F5B0A0;
+  --heat-2:#E5664B;
+  --heat-3:#C93118;
+  /* Liquid Ambient Light Pool */
+  --orb-1:rgba(235,96,64,.36);
+  --orb-2:rgba(52,118,246,.30);
+  --orb-3:rgba(245,166,35,.26);
+  --orb-4:rgba(24,184,166,.22);
+  /* Typography */
+  --font-display:'Bricolage Grotesque','DM Sans',system-ui,sans-serif;
+  --font-sans:'DM Sans',system-ui,-apple-system,sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,monospace;
+  /* Rounded Liquid Geometry */
+  --topbar-h:64px;
+  --r-lg:26px;
+  --r-md:22px;
+  --r-sm:14px;
+  --r-xs:10px;
+  --r-pill:999px;
+  --shadow-btn:0 10px 26px -8px rgba(209,56,31,.52),inset 0 1px 0 rgba(255,255,255,.45);
+  --shadow-pop:0 32px 68px -18px rgba(18,18,16,.24),0 6px 18px -6px rgba(18,18,16,.08),inset 0 1.5px 0 rgba(255,255,255,.95);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --spring:cubic-bezier(.34,1.36,.64,1);
+  --scroll-prog:0;
+}
+
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  /* Liquid Glass — Obsidian Crystal */
+  --bg:#090910;
+  --bg-nav:rgba(255,255,255,.065);
+  --surface:rgba(255,255,255,.06);
+  --surface-strong:rgba(22,22,34,.76);
+  --tray:rgba(255,255,255,.05);
+  --stage:rgba(255,255,255,.04);
+  --hover:rgba(255,255,255,.11);
+  --ink:#F7F7F4;
+  --ink-2:#DADAD4;
+  --mute:#A4A49E;
+  --line:rgba(255,255,255,.10);
+  --line-strong:rgba(255,255,255,.20);
+  /* Liquid Glass Optics */
+  --glass-blur:blur(32px) saturate(200%);
+  --glass-blur-sm:blur(18px) saturate(180%);
+  --glass-border:rgba(255,255,255,.20);
+  --glass-sheen:linear-gradient(145deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.03) 44%,rgba(255,255,255,0) 100%);
+  --glass-highlight:inset 0 1px 0 rgba(255,255,255,.32),inset 0 0 0 .5px rgba(255,255,255,.14),inset 0 -1px 1px rgba(0,0,0,.38);
+  --glass-shadow:0 20px 48px -16px rgba(0,0,0,.64),0 6px 14px -6px rgba(0,0,0,.36);
+  --glass-shadow-hover:0 28px 60px -14px rgba(0,0,0,.78),0 10px 24px -6px rgba(0,0,0,.46);
+  /* Primary Accent */
+  --accent:#F45B41;
+  --accent-hover:#FF755E;
+  --accent-ink:#140704;
+  --accent-soft:rgba(244,91,65,.20);
+  --accent-ring:rgba(244,91,65,.40);
+  --skill:#F45B41;
+  --skill-soft:rgba(244,91,65,.18);
+  --game:#60A5FA;
+  --game-soft:rgba(96,165,250,.18);
+  --green:#4ADE80;
+  --green-fill:#22C55E;
+  --green-soft:rgba(74,222,128,.16);
+  --amber:#FBBF24;
+  --amber-fill:#F59E0B;
+  --amber-soft:rgba(251,191,36,.16);
+  --red:#F87171;
+  --red-soft:rgba(248,113,113,.16);
+  --heat-0:rgba(255,255,255,.08);
+  --heat-1:#843728;
+  --heat-2:#C44932;
+  --heat-3:#F45B41;
+  /* Liquid Ambient Light Pool */
+  --orb-1:rgba(244,91,65,.42);
+  --orb-2:rgba(59,130,246,.38);
+  --orb-3:rgba(168,85,247,.28);
+  --orb-4:rgba(20,184,166,.24);
+  --shadow-btn:0 10px 28px -8px rgba(244,91,65,.56),inset 0 1px 0 rgba(255,255,255,.42);
+  --shadow-pop:0 34px 72px -18px rgba(0,0,0,.86),0 0 0 1px var(--glass-border),inset 0 1px 0 rgba(255,255,255,.26);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%}
+html{scroll-behavior:smooth;overflow-x:clip;background:var(--bg)}
+body{
+  position:relative;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-sans);
+  font-size:14.5px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:clip;
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+}
+/* Sculpted gentle-drifting ambient light pool behind Liquid Glass */
+body::before{
+  content:'';
+  position:fixed;
+  inset:-12%;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(580px 480px at 24% 22%, var(--orb-1), transparent 62%),
+    radial-gradient(640px 520px at 78% 28%, var(--orb-2), transparent 60%),
+    radial-gradient(580px 500px at 56% 74%, var(--orb-3), transparent 62%),
+    radial-gradient(540px 460px at 18% 82%, var(--orb-4), transparent 64%);
+  animation:liquidDrift 24s ease-in-out infinite alternate;
+  will-change:transform;
+}
+@keyframes liquidDrift{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  100%{transform:translate3d(2.5%,-2%,0) scale(1.04)}
+}
+img{display:block;max-width:100%}
+h1,h2,h3,h4{
+  margin:0;
+  font-family:var(--font-display);
+  letter-spacing:-.03em;
+  line-height:1.06;
+  color:var(--ink);
+}
+p{margin:0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+button,input,textarea,select{font:inherit;color:inherit;background:none;border:0}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
+code,.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.num{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+
+/* Icons */
+.ico{width:18px;height:18px;display:block;flex:0 0 auto}
+.ico-sm{width:15px;height:15px;display:block;flex:0 0 auto}
+.ico-xs{width:13px;height:13px;display:block;flex:0 0 auto}
+.is-spinning{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ================= HEADER (CLEAN EDITORIAL, ZERO PILL SOUP) ================= */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:50;
+  height:var(--topbar-h);
+  background:var(--bg-nav);
+  backdrop-filter:var(--glass-blur);
+  -webkit-backdrop-filter:var(--glass-blur);
+  border-bottom:1px solid var(--glass-border);
+  box-shadow:var(--glass-highlight);
+  transition:border-color .2s var(--ease),background .2s var(--ease),box-shadow .2s var(--ease);
+}
+.topbar.is-scrolled{background:var(--surface-strong);box-shadow:var(--glass-shadow),var(--glass-highlight)}
+.topbar-inner{
+  max-width:1240px;
+  height:100%;
+  margin:0 auto;
+  padding:0 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.scroll-progress{
+  position:absolute;
+  left:0;right:0;bottom:-1px;
+  height:2px;
+  background:var(--accent);
+  transform-origin:0 50%;
+  transform:scaleX(var(--scroll-prog));
+  pointer-events:none;
+}
+.topbar-left,.topbar-right{display:flex;align-items:center;gap:10px;min-width:0}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:19px;
+  letter-spacing:-.04em;
+  color:var(--ink);
+  white-space:nowrap;
+  flex:0 0 auto;
+  padding:4px 0;
+}
+.brand-mark{
+  width:28px;height:28px;
+  border-radius:7px;
+  background:var(--ink);
+  color:var(--bg);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+}
+.brand-dot{color:var(--accent)}
+
+/* Clean Underline Primary Nav */
+.topbar-nav{
+  display:flex;
+  align-items:stretch;
+  gap:4px;
+  height:var(--topbar-h);
+  margin-left:18px;
+}
+.topbar-nav button{
+  position:relative;
+  padding:0 12px;
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--mute);
+  white-space:nowrap;
+  flex:0 0 auto;
+  transition:color .16s var(--ease);
+}
+.topbar-nav button::after{
+  content:'';
+  position:absolute;
+  left:12px;right:12px;bottom:0;
+  height:2px;
+  background:var(--accent);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .22s var(--ease);
+}
+.topbar-nav button:hover{color:var(--ink)}
+.topbar-nav button.is-active{color:var(--ink)}
+.topbar-nav button.is-active::after{transform:scaleX(1)}
+
+.icon-btn{
+  position:relative;
+  width:38px;height:38px;
+  border-radius:var(--r-pill);
+  background:var(--surface);
+  background-image:var(--glass-sheen);
+  backdrop-filter:var(--glass-blur-sm);
+  -webkit-backdrop-filter:var(--glass-blur-sm);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--glass-highlight);
+  display:inline-flex;align-items:center;justify-content:center;
+  color:var(--ink-2);
+  flex:0 0 auto;
+  transition:background .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease),transform .24s var(--spring);
+}
+.icon-btn:hover{background:var(--hover);border-color:var(--line-strong);color:var(--ink);transform:translateY(-1px) scale(1.04)}
+.icon-btn:active{transform:scale(.94)}
+.menu-btn{display:none}
+.notif-count{
+  position:absolute;
+  top:-3px;right:-3px;
+  min-width:17px;height:17px;
+  padding:0 4px;
+  border-radius:var(--r-pill);
+  background:var(--accent);
+  color:var(--accent-ink);
+  font-family:var(--font-mono);
+  font-size:10px;
+  font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 8px rgba(209,56,31,.45),0 0 0 2px var(--bg);
+}
+
+.profile-menu-wrap{position:relative}
+.profile-btn{
+  height:38px;
+  padding:0 12px 0 6px;
+  border-radius:var(--r-pill);
+  background:var(--surface);
+  background-image:var(--glass-sheen);
+  backdrop-filter:var(--glass-blur-sm);
+  -webkit-backdrop-filter:var(--glass-blur-sm);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--glass-highlight);
+  display:inline-flex;align-items:center;gap:8px;
+  max-width:190px;
+  font-size:13px;
+  font-weight:600;
+  color:var(--ink);
+  flex:0 0 auto;
+  transition:background .18s var(--ease),border-color .18s var(--ease),transform .24s var(--spring);
+}
+.profile-btn:hover{background:var(--hover);border-color:var(--line-strong);transform:translateY(-1px)}
+.profile-btn:active{transform:scale(.97)}
+.pill-avatar{
+  width:26px;height:26px;
+  border-radius:var(--r-pill);
+  object-fit:cover;
+  background:var(--ink);
+  color:var(--bg);
+  font-family:var(--font-display);
+  font-size:10.5px;
+  font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center;
+  flex:0 0 auto;
+}
+.pill-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Dropdown & Notification Panel */
+.dropdown-menu{
+  position:absolute;
+  top:calc(100% + 8px);right:0;
+  width:258px;
+  padding:8px;
+  border-radius:var(--r-md);
+  background:var(--surface-strong);
+  backdrop-filter:var(--glass-blur);
+  -webkit-backdrop-filter:var(--glass-blur);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--shadow-pop);
+  z-index:60;
+  animation:popIn .16s var(--ease);
+}
+@keyframes popIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.dropdown-label{
+  padding:4px 8px 6px;
+  font-family:var(--font-mono);
+  font-size:10.5px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:var(--mute);
+}
+.dropdown-item{
+  width:100%;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 9px;
+  border-radius:var(--r-xs);
+  font-size:13px;
+  font-weight:600;
+  color:var(--ink-2);
+  text-align:left;
+}
+.dropdown-item:hover{background:var(--tray);color:var(--ink)}
+.dropdown-item.is-active{background:var(--accent-soft);color:var(--accent)}
+.dropdown-item.danger{color:var(--red)}
+.dropdown-item.danger:hover{background:var(--red-soft)}
+.dropdown-item-meta{font-family:var(--font-mono);font-size:11.5px;color:var(--mute);white-space:nowrap}
+.dropdown-sep{height:1px;background:var(--line);margin:6px 4px}
+
+.notif-panel{
+  position:fixed;
+  top:calc(var(--topbar-h) + 8px);right:20px;
+  width:min(410px,calc(100vw - 24px));
+  max-height:min(76vh,620px);
+  display:flex;flex-direction:column;
+  background:var(--surface-strong);
+  backdrop-filter:var(--glass-blur);
+  -webkit-backdrop-filter:var(--glass-blur);
+  border:1px solid var(--glass-border);
+  border-radius:var(--r-md);
+  box-shadow:var(--shadow-pop);
+  z-index:70;
+  overflow:hidden;
+  animation:popIn .18s var(--ease);
+}
+.notif-head{
+  padding:12px 14px;
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.notif-head strong{font-family:var(--font-display);font-size:14.5px}
+.notif-head-actions{display:flex;align-items:center;gap:12px}
+.notif-list{overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:4px}
+.notif-item{
+  display:flex;gap:10px;
+  padding:8px;
+  border-radius:var(--r-xs);
+  border-bottom:1px solid var(--line);
+}
+.notif-item:last-child{border-bottom:0}
+.notif-item:hover{background:var(--tray)}
+.notif-thumb{
+  width:56px;height:56px;
+  border-radius:var(--r-xs);
+  overflow:hidden;
+  flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;
+}
+.notif-thumb img{width:100%;height:100%;object-fit:cover}
+.notif-thumb.is-contain img{object-fit:contain;padding:6px}
+.notif-copy{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+.notif-copy strong{font-size:13px;line-height:1.25}
+.notif-copy p{font-size:12px;color:var(--mute);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.notif-meta{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--mute);margin-top:2px}
+
+/* Mobile Drawer */
+.backdrop{
+  position:fixed;inset:0;
+  background:rgba(12,12,14,.48);
+  z-index:80;
+  opacity:0;pointer-events:none;
+  transition:opacity .2s var(--ease);
+}
+.backdrop.open{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;top:0;left:0;bottom:0;
+  width:min(300px,84vw);
+  background:var(--surface-strong);
+  backdrop-filter:var(--glass-blur);
+  -webkit-backdrop-filter:var(--glass-blur);
+  border-right:1px solid var(--glass-border);
+  box-shadow:var(--shadow-pop);
+  z-index:90;
+  display:flex;flex-direction:column;
+  transform:translateX(-100%);
+  transition:transform .24s var(--ease);
+}
+.drawer.open{transform:translateX(0)}
+.drawer-top{
+  height:var(--topbar-h);
+  padding:0 14px;
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.drawer-scroll{padding:12px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:2px}
+.drawer-link,.drawer-sub button{
+  width:100%;text-align:left;
+  padding:10px 12px;
+  border-radius:var(--r-xs);
+  font-size:14px;font-weight:600;color:var(--ink-2);
+}
+.drawer-link:hover,.drawer-sub button:hover{background:var(--tray);color:var(--ink)}
+.drawer-link.is-active,.drawer-sub button.is-active{background:var(--accent-soft);color:var(--accent)}
+.drawer-group-title{
+  margin:14px 12px 4px;
+  font-family:var(--font-mono);
+  font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);
+}
+.drawer-sub{display:flex;flex-direction:column;gap:2px}
+.drawer-foot{padding:12px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+
+/* Main Container */
+.main-wrap{
+  max-width:1240px;
+  width:100%;
+  margin:0 auto;
+  padding:28px 22px 40px;
+  flex:1;
+}
+#msg{font-size:13px;font-weight:600;color:var(--ink-2)}
+#msg:not(:empty){
+  padding:11px 16px;
+  margin-bottom:18px;
+  border-radius:var(--r-sm);
+  background:var(--surface);
+  background-image:var(--glass-sheen);
+  backdrop-filter:var(--glass-blur-sm);
+  -webkit-backdrop-filter:var(--glass-blur-sm);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--glass-highlight);
+}
+#msg[data-tone="ok"]{background:var(--green-soft);border-color:var(--green-fill);color:var(--green)}
+#msg[data-tone="err"]{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+
+#view{
+  display:flex;
+  flex-direction:column;
+  gap:28px;
+  animation:viewIn .32s var(--ease);
+}
+@keyframes viewIn{from{opacity:0;transform:translateY(10px) scale(.992)}to{opacity:1;transform:none}}
+
+/* Liquid Glass Capsule Buttons & Inputs */
+.btn{
+  position:relative;
+  overflow:hidden;
+  height:40px;
+  padding:0 18px;
+  border-radius:var(--r-pill);
+  background:var(--surface);
+  background-image:var(--glass-sheen);
+  backdrop-filter:var(--glass-blur-sm);
+  -webkit-backdrop-filter:var(--glass-blur-sm);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--glass-highlight);
+  color:var(--ink);
+  font-size:13.5px;
+  font-weight:600;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  white-space:nowrap;
+  flex:0 0 auto;
+  transition:background .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease),transform .26s var(--spring),box-shadow .22s var(--ease);
+}
+.btn:hover{background:var(--hover);border-color:var(--line-strong);transform:translateY(-1.5px);box-shadow:var(--glass-shadow),var(--glass-highlight)}
+.btn:active{transform:scale(.96)}
+.btn-sm{height:34px;padding:0 14px;font-size:12.5px}
+.btn-primary{
+  background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 92%,#fff 12%) 0%,var(--accent) 100%);
+  border-color:rgba(255,255,255,.32);
+  color:var(--accent-ink);
+  box-shadow:var(--shadow-btn);
+}
+.btn-primary::after{
+  content:'';
+  position:absolute;
+  top:0;left:-120%;width:60%;height:100%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.36),transparent);
+  transition:left .55s var(--ease);
+  pointer-events:none;
+}
+.btn-primary:hover::after{left:140%}
+.btn-primary:hover{background:var(--accent-hover);border-color:rgba(255,255,255,.42)}
+.btn-primary:active{transform:scale(.96);box-shadow:none}
+.btn-ghost{background:transparent;background-image:none;border-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--ink-2)}
+.btn-ghost:hover{background:var(--tray);border-color:transparent;box-shadow:none;color:var(--ink)}
+.btn-link{font-size:12.5px;font-weight:700;color:var(--accent);padding:0;white-space:nowrap;flex:0 0 auto;transition:opacity .16s}
+.btn-link:hover{text-decoration:underline;text-underline-offset:3px;opacity:.85}
+.is-confirmed{background:var(--green-soft)!important;border-color:var(--green-fill)!important;color:var(--green)!important}
+
+.field{
+  width:100%;min-width:0;
+  padding:10px 14px;
+  border-radius:var(--r-sm);
+  background:var(--stage);
+  backdrop-filter:var(--glass-blur-sm);
+  -webkit-backdrop-filter:var(--glass-blur-sm);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--glass-highlight);
+  font-size:13.5px;color:var(--ink);
+  transition:border-color .18s var(--ease),background .18s var(--ease),box-shadow .18s var(--ease);
+}
+.field:focus{outline:none;border-color:var(--accent);background:var(--surface-strong);box-shadow:0 0 0 3px var(--accent-ring),var(--glass-highlight)}
+textarea.field{resize:vertical;min-height:74px;line-height:1.45;border-radius:var(--r-sm)}
+
+/* Smooth Liquid Progress Bar */
+.prog-bar{
+  width:100%;
+  height:7px;
+  border-radius:var(--r-pill);
+  background:var(--line);
+  overflow:hidden;
+}
+.prog-bar > i{
+  display:block;height:100%;
+  border-radius:var(--r-pill);
+  background:var(--accent);
+  transition:width .65s var(--ease);
+}
+.prog-bar.green > i{background:var(--green-fill)}
+.prog-bar.amber > i{background:var(--amber-fill)}
+.prog-bar.game > i{background:var(--game)}
+
+/* Liquid Switch Toggle */
+.switch-wrap{position:relative;display:inline-flex;align-items:center;width:44px;height:25px;flex:0 0 auto}
+.switch-wrap input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
+.switch-track{position:relative;width:44px;height:25px;border-radius:var(--r-pill);background:var(--line-strong);transition:background .22s var(--ease)}
+.switch-track::after{
+  content:'';position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:var(--r-pill);
+  background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.22);transition:transform .28s var(--spring);
+}
+.switch-wrap input:checked + .switch-track{background:var(--accent)}
+.switch-wrap.switch-amber input:checked + .switch-track{background:var(--amber-fill)}
+.switch-wrap input:checked + .switch-track::after{transform:translateX(19px)}
+.switch-wrap input:focus-visible + .switch-track{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Liquid Glass Surface Panel */
+.panel{
+  background:var(--surface);
+  background-image:var(--glass-sheen);
+  backdrop-filter:var(--glass-blur);
+  -webkit-backdrop-filter:var(--glass-blur);
+  border:1px solid var(--glass-border);
+  border-radius:var(--r-md);
+  box-shadow:var(--glass-shadow),var(--glass-highlight);
+  padding:22px 24px;
+  transition:box-shadow .24s var(--ease),border-color .24s var(--ease);
+}
+.panel-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding-bottom:13px;
+  margin-bottom:16px;
+  border-bottom:1px solid var(--line);
+  flex-wrap:wrap;
+}
+.panel-title{
+  font-family:var(--font-display);
+  font-size:15.5px;
+  font-weight:700;
+  color:var(--ink);
+  letter-spacing:-.02em;
+}
+.meta{font-size:12px;color:var(--mute)}
+.meta b{color:var(--ink)}
+
+/* Underline Tab Bar (Used Everywhere Instead of Pill Bars) */
+.utabs{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  border-bottom:1px solid var(--line);
+  overflow-x:auto;
+  scrollbar-width:none;
+  scroll-padding-inline:8px;
+}
+.utabs::-webkit-scrollbar{display:none}
+.utabs button{
+  position:relative;
+  flex:0 0 auto;
+  white-space:nowrap;
+  padding:9px 14px;
+  font-size:13px;
+  font-weight:700;
+  color:var(--mute);
+  transition:color .15s;
+}
+.utabs button::after{
+  content:'';
+  position:absolute;
+  left:0;right:0;bottom:-1px;
+  height:2px;
+  background:var(--accent);
+  transform:scaleX(0);
+  transition:transform .2s var(--ease);
+}
+.utabs button:hover{color:var(--ink)}
+.utabs button.is-active{color:var(--ink)}
+.utabs button.is-active::after{transform:scaleX(1)}
+
+/* ================= HOME — EDITORIAL OPEN CANVAS (NO HERO BOX!) ================= */
+.home-split{
+  display:grid;
+  grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr);
+  gap:36px;
+  align-items:start;
+  padding-top:6px;
+}
+.home-left{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  min-width:0;
+}
+.home-season{
+  font-family:var(--font-mono);
+  font-size:11.5px;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--accent);
+}
+.home-left h1{
+  font-size:clamp(36px,4.8vw,58px);
+  font-weight:800;
+  line-height:1.0;
+  letter-spacing:-.045em;
+  max-width:13ch;
+}
+.home-lead{
+  font-size:15.5px;
+  color:var(--ink-2);
+  max-width:50ch;
+  line-height:1.52;
+}
+
+/* Tactile Command Input */
+.cmd-block{
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  margin-top:4px;
+}
+.url-row{display:flex;gap:8px;align-items:stretch}
+.url-box{
+  flex:1;min-width:0;
+  display:flex;align-items:center;
+  background:var(--surface);
+  background-image:var(--glass-sheen);
+  backdrop-filter:var(--glass-blur);
+  -webkit-backdrop-filter:var(--glass-blur);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--glass-shadow),var(--glass-highlight);
+  border-radius:var(--r-pill);
+  padding:4px 5px 4px 18px;
+  transition:border-color .18s var(--ease),background .18s var(--ease),box-shadow .18s var(--ease);
+}
+.url-box:focus-within{border-color:var(--accent);background:var(--surface-strong);box-shadow:0 0 0 4px var(--accent-ring),var(--glass-highlight)}
+.url-box input{flex:1;min-width:0;height:38px;font-size:14px;color:var(--ink)}
+.url-box input:focus{outline:none}
+.paste-btn{
+  height:32px;padding:0 14px;
+  border-radius:var(--r-pill);
+  background:var(--tray);
+  border:1px solid var(--glass-border);
+  font-size:12px;font-weight:700;color:var(--ink-2);
+  flex:0 0 auto;white-space:nowrap;
+  transition:background .16s,color .16s,transform .22s var(--spring);
+}
+.paste-btn:hover{background:var(--hover);color:var(--ink);transform:scale(1.03)}
+.paste-btn:active{transform:scale(.96)}
+.cmd-row-go{height:48px;padding:0 24px;font-size:14px}
+.cmd-meta{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  font-size:12px;color:var(--mute);padding:0 6px;
+}
+.alt-drawer{
+  border-top:1px solid var(--line);
+  padding-top:12px;
+}
+.alt-drawer summary{
+  list-style:none;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:13px;font-weight:600;color:var(--ink-2);cursor:pointer;
+  transition:color .16s;
+}
+.alt-drawer summary::-webkit-details-marker{display:none}
+.alt-drawer summary:hover{color:var(--accent)}
+.alt-drawer .chev{transition:transform .24s var(--spring);display:inline-flex}
+.alt-drawer[open] .chev{transform:rotate(180deg)}
+.alt-fields{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.alt-btns{display:flex;flex-wrap:wrap;gap:8px}
+.manual-grid{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
+
+/* Liquid Glass Live Tier Strip */
+.ledger-strip{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  background:var(--surface);
+  background-image:var(--glass-sheen);
+  backdrop-filter:var(--glass-blur);
+  -webkit-backdrop-filter:var(--glass-blur);
+  border:1px solid var(--glass-border);
+  border-radius:var(--r-md);
+  box-shadow:var(--glass-shadow),var(--glass-highlight);
+  overflow:hidden;
+  margin-top:6px;
+}
+.ledger-cell{
+  text-align:left;
+  padding:14px 16px;
+  border-right:1px solid var(--line);
+  display:flex;flex-direction:column;gap:3px;
+  min-width:0;
+  transition:background .18s var(--ease),transform .24s var(--spring);
+}
+.ledger-cell:not(:first-child){padding-left:16px}
+.ledger-cell:last-child{border-right:0}
+.ledger-cell:hover{background:var(--hover)}
+.ledger-cell:active{transform:scale(.98)}
+.ledger-cell.is-selected{background:var(--accent-soft)}
+.ledger-lbl{
+  font-family:var(--font-mono);
+  font-size:10.5px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.06em;
+  color:var(--mute);
+}
+.ledger-cell.is-selected .ledger-lbl{color:var(--accent)}
+.ledger-val{
+  font-family:var(--font-display);
+  font-size:25px;font-weight:800;
+  line-height:1.1;color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+.ledger-val.low{color:var(--accent)}
+.ledger-sub{font-family:var(--font-mono);font-size:11px;color:var(--mute)}
+
+/* Right Liquid Glass Showcase Sheet */
+.showcase-sheet{
+  background:var(--surface);
+  background-image:var(--glass-sheen);
+  backdrop-filter:var(--glass-blur);
+  -webkit-backdrop-filter:var(--glass-blur);
+  border:1px solid var(--glass-border);
+  border-radius:var(--r-lg);
+  box-shadow:var(--glass-shadow),var(--glass-highlight);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+.showcase-sheet .utabs{
+  padding:0 14px;
+  background:var(--tray);
+}
+.showcase-sheet .utabs button{padding:11px 10px;font-size:12.5px}
+.showcase-body{
+  padding:20px;
+  display:flex;flex-direction:column;gap:16px;
+}
+.official-banner-frame{
+  border-radius:var(--r-sm);
+  overflow:hidden;
+  background:#111;
+  aspect-ratio:16/6.4;
+}
+.official-banner-frame img{width:100%;height:100%;object-fit:cover}
+.official-sync-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.official-sync-row strong{font-family:var(--font-display);font-size:16px}
+.showcase-notice{
+  font-size:13px;color:var(--ink-2);line-height:1.52;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+.showcase-links{
+  display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;
+  padding-top:12px;
+  border-top:1px solid var(--line);
+  font-size:12.5px;font-weight:700;
+}
+.tier-stage{
+  position:relative;
+  height:186px;
+  border-radius:var(--r-sm);
+  background:var(--stage);
+  display:flex;align-items:center;justify-content:center;
+  padding:14px;
+}
+.tier-stage-emblem{position:absolute;top:12px;left:12px;width:36px;height:36px;object-fit:contain}
+.tier-stage-bag{max-height:158px;max-width:88%;object-fit:contain;transition:transform .35s var(--spring)}
+.tier-stage:hover .tier-stage-bag{transform:scale(1.04) translateY(-2px)}
+
+/* Editorial Section Divider */
+.section-band{
+  padding-top:24px;
+  border-top:1px solid var(--line);
+  display:flex;flex-direction:column;gap:18px;
+}
+.band-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.band-head h2{font-size:22px;font-weight:800}
+.band-head p{font-size:13.5px;color:var(--mute)}
+
+/* Liquid Glass Drops Grid */
+.drops-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+}
+.drops-grid.is-preview .drop-media{height:138px}
+.drop-card{
+  background:var(--surface);
+  background-image:var(--glass-sheen);
+  backdrop-filter:var(--glass-blur);
+  -webkit-backdrop-filter:var(--glass-blur);
+  border:1px solid var(--glass-border);
+  border-radius:var(--r-md);
+  box-shadow:var(--glass-shadow),var(--glass-highlight);
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  transition:border-color .22s var(--ease),transform .32s var(--spring),box-shadow .26s var(--ease),background .22s var(--ease);
+}
+.drop-card:hover{background:var(--hover);border-color:var(--line-strong);box-shadow:var(--glass-shadow-hover),var(--glass-highlight);transform:translateY(-4px) scale(1.008)}
+.drop-media{
+  height:156px;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  background:#0F1E35;
+}
+.drop-media img{transition:transform .42s var(--ease)}
+.drop-card:hover .drop-media img{transform:scale(1.04)}
+.drop-media.pad img{width:100%;height:100%;object-fit:contain;padding:10px}
+.drop-media.cover img{width:100%;height:100%;object-fit:cover}
+.drop-media.dual{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:6px}
+.drop-media.dual img{width:100%;height:100%;object-fit:contain}
+.drop-body{padding:16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.drop-kicker{
+  font-family:var(--font-mono);
+  font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;
+  color:var(--accent);
+}
+.drop-body h3{font-size:15.5px;font-weight:700;line-height:1.22}
+.drop-body p{
+  font-size:12.5px;color:var(--mute);line-height:1.45;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1;
+}
+.drop-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding-top:9px;margin-top:4px;border-top:1px solid var(--line);
+  font-size:11.5px;color:var(--mute);
+}
+.drop-foot a{font-weight:700;white-space:nowrap}
+@media (min-width:960px){
+  .drops-grid:not(.is-preview) > .drop-card:last-child:nth-child(3n+1){
+    grid-column:1 / -1;
+    display:grid;grid-template-columns:280px 1fr;
+  }
+  .drops-grid:not(.is-preview) > .drop-card:last-child:nth-child(3n+1) .drop-media{height:100%;min-height:164px}
+}
+
+/* ================= DASHBOARD — ARCHITECTURAL SCOREBOARD (NO CARD SOUP) ================= */
+.dash-shell{display:flex;flex-direction:column;gap:22px}
+
+.dash-scoreboard{
+  display:grid;
+  grid-template-columns:minmax(210px,.9fr) minmax(280px,1.2fr) auto;
+  gap:28px;
+  align-items:center;
+  padding:22px 24px;
+  background:var(--surface);
+  background-image:var(--glass-sheen);
+  backdrop-filter:var(--glass-blur);
+  -webkit-backdrop-filter:var(--glass-blur);
+  border:1px solid var(--glass-border);
+  border-radius:var(--r-lg);
+  box-shadow:var(--glass-shadow),var(--glass-highlight);
+}
+.dash-id{display:flex;align-items:center;gap:14px;min-width:0}
+.avatar-lg{
+  width:56px;height:56px;
+  border-radius:var(--r-pill);
+  object-fit:cover;
+  background:var(--ink);
+  color:var(--bg);
+  font-family:var(--font-display);
+  font-size:20px;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  box-shadow:0 4px 12px rgba(0,0,0,.15);
+}
+.dash-id-meta{min-width:0}
+.dash-id-meta h1{font-size:24px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dash-id-sub{font-size:13px;color:var(--mute);margin-top:3px}
+.dash-id-sub b{color:var(--ink)}
+
+.dash-score{display:flex;flex-direction:column;gap:8px;min-width:0}
+.dash-score-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.score-big-wrap{display:flex;align-items:baseline;gap:6px}
+.points-big{
+  font-family:var(--font-display);
+  font-size:clamp(42px,4.8vw,54px);
+  font-weight:800;
+  color:var(--accent);
+  line-height:.9;
+  letter-spacing:-.045em;
+}
+.points-unit{font-family:var(--font-mono);font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase}
+.dash-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+
+.dash-nav-row{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  border-bottom:1px solid var(--line);
+}
+.dash-nav-row .utabs{border-bottom:0}
+
+/* 4-Column Liquid Glass Metric Row */
+.metric-ledger{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  background:var(--surface);
+  background-image:var(--glass-sheen);
+  backdrop-filter:var(--glass-blur);
+  -webkit-backdrop-filter:var(--glass-blur);
+  border:1px solid var(--glass-border);
+  border-radius:var(--r-md);
+  box-shadow:var(--glass-shadow),var(--glass-highlight);
+  overflow:hidden;
+}
+.metric-ledger > div{
+  padding:16px 20px;
+  border-right:1px solid var(--line);
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  transition:background .18s var(--ease);
+}
+.metric-ledger > div:hover{background:var(--hover)}
+.metric-ledger > div:last-child{border-right:0}
+.metric-lbl{font-size:13px;font-weight:600;color:var(--mute)}
+.metric-val{font-family:var(--font-display);font-size:28px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.metric-val.game{color:var(--game)}
+.metric-val.skill{color:var(--skill)}
+.metric-val.green{color:var(--green)}
+
+.dash-two-col{
+  display:grid;
+  grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);
+  gap:20px;
+  align-items:start;
+}
+.dash-stack{display:flex;flex-direction:column;gap:20px}
+
+/* Tier Rows */
+.tier-list{display:flex;flex-direction:column;gap:14px}
+.tier-row{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:center}
+.tier-node{
+  width:30px;height:30px;border-radius:var(--r-pill);
+  background:var(--tray);border:1px solid var(--glass-border);color:var(--mute);
+  display:flex;align-items:center;justify-content:center;
+}
+.tier-node.done{background:var(--green-soft);border-color:var(--green-fill);color:var(--green)}
+.tier-node.up{background:var(--amber-soft);border-color:var(--amber-fill);color:var(--amber)}
+.tier-body{display:flex;flex-direction:column;gap:5px;min-width:0}
+.tier-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tier-name{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-display);font-weight:700;font-size:15px}
+.tier-name img{width:20px;height:20px;object-fit:contain}
+.tier-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--mute)}
+.tier-meta > span:first-child{white-space:nowrap;flex:0 0 auto;font-weight:700}
+.tier-meta > span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Facilitator Matrix (Hairline 2x2 Grid, No Nested Boxes) */
+.toggle-pair{
+  display:grid;grid-template-columns:1fr 1fr;gap:16px;
+  padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line);
+}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
+.toggle-row strong{display:block;font-size:13px;color:var(--ink)}
+.toggle-row small{display:block;font-size:11.5px;color:var(--mute)}
+.mile-matrix{
+  display:grid;grid-template-columns:1fr 1fr;
+  border-top:1px solid var(--line);border-left:1px solid var(--line);
+}
+.mile-cell{
+  padding:11px 12px;
+  border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  display:flex;flex-direction:column;gap:7px;
+}
+.mile-cell.is-done{background:var(--green-soft)}
+.mile-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.mile-head strong{font-size:12.5px}
+.mile-head span{font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent)}
+.mile-cell.is-done .mile-head span{color:var(--green)}
+.mile-stat{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-bottom:3px}
+.mile-stat b.ok{color:var(--green)}
+
+/* Build-a-thon Compact */
+.bat-strip{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.bat-img{width:58px;height:58px;border-radius:16px;object-fit:contain;flex:0 0 auto;background:transparent;border:0;filter:drop-shadow(0 6px 12px rgba(0,0,0,.16));transition:transform .28s var(--spring)}
+.panel:hover .bat-img{transform:translateY(-2px) scale(1.06)}
+.live-status-meta{display:inline-flex;align-items:center;gap:7px}
+.live-dot{width:7px;height:7px;border-radius:999px;background:var(--mute);flex:0 0 auto}
+.live-dot.is-live{background:var(--green)}
+.bat-strip strong{display:block;font-size:13.5px}
+.bat-strip p{font-size:12px;color:var(--mute);line-height:1.4}
+.bat-date{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding-top:10px;margin-top:10px;border-top:1px solid var(--line);
+  font-size:12px;color:var(--mute);
+}
+.bat-date .field{width:170px;padding:6px 10px;font-size:12.5px}
+.upgrade-note{
+  margin-top:10px;padding:8px 10px;border-radius:var(--r-xs);
+  background:var(--amber-soft);color:var(--amber);font-size:12px;font-weight:600;
+}
+
+/* Analytics 2x2 */
+.analytics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.gauge-wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.gauge-svg-box{position:relative;width:100%;max-width:256px}
+.gauge-svg-box svg{width:100%;height:auto;display:block}
+.gauge-center{position:absolute;left:0;right:0;bottom:4px;text-align:center}
+.gauge-total{font-family:var(--font-display);font-size:36px;font-weight:800;line-height:1}
+.gauge-sub{font-size:11.5px;font-weight:600;color:var(--mute);margin-top:3px}
+.gauge-legend{
+  width:100%;
+  display:grid;grid-template-columns:1fr 1fr;
+  border-top:1px solid var(--line);
+  padding-top:12px;
+}
+.gleg-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 12px;
+}
+.gleg-item:first-child{border-right:1px solid var(--line);padding-left:0}
+.gleg-item:last-child{padding-right:0}
+.gleg-lbl{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.swatch{width:10px;height:10px;border-radius:2px;flex:0 0 auto}
+.swatch.skill{background:var(--skill)}
+.swatch.game{background:var(--game)}
+.gleg-num{font-family:var(--font-display);font-size:22px;font-weight:800}
+
+/* Heatmap */
+.hm-controls{display:flex;align-items:center;gap:6px}
+.hm-nav-btn{
+  width:26px;height:26px;border-radius:var(--r-xs);
+  border:1px solid var(--line-strong);background:var(--surface);
+  display:inline-flex;align-items:center;justify-content:center;font-weight:700;
+}
+.hm-nav-btn:hover:not(:disabled){background:var(--hover);border-color:var(--ink)}
+.hm-month-lbl{font-size:12px;font-weight:700;min-width:68px;text-align:center}
+.hm-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:10px}
+.hm-days-val{font-family:var(--font-display);font-size:32px;font-weight:800;line-height:1}
+.hm-cal-wrap{width:100%;max-width:252px;margin:0 auto}
+.hm-dow,.hm-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.hm-dow{text-align:center;font-family:var(--font-mono);font-size:10px;font-weight:600;color:var(--mute);margin-bottom:4px}
+.hm-cell{aspect-ratio:1/1;width:100%;border-radius:4px;background:var(--heat-0);transition:transform .12s}
+.hm-cell.empty{background:transparent}
+.hm-cell.lv1{background:var(--heat-1)}
+.hm-cell.lv2{background:var(--heat-2)}
+.hm-cell.lv3{background:var(--heat-3)}
+.hm-cell:not(.empty):hover{transform:scale(1.12)}
+.hm-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;font-size:11.5px;color:var(--mute)}
+.hm-legend{display:flex;align-items:center;gap:4px}
+.hm-legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+
+/* Timeline Chart */
+.chart-box{position:relative;width:100%}
+.chart-box svg{width:100%;height:auto;display:block}
+.chart-tooltip{
+  position:absolute;transform:translate(-50%,-115%);
+  padding:6px 10px;border-radius:var(--r-xs);
+  background:var(--ink);color:var(--bg);
+  font-size:11.5px;pointer-events:none;white-space:nowrap;
+  box-shadow:var(--shadow-pop);display:flex;flex-direction:column;gap:1px;z-index:5;
+}
+
+/* Badges Gallery */
+.gallery-toolbar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line);
+}
+.search-wrap{position:relative;flex:1;min-width:200px;max-width:340px}
+.search-wrap svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--mute);pointer-events:none}
+.search-wrap .field{padding-left:34px;height:36px}
+.seg-bar{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.seg-bar::-webkit-scrollbar{display:none}
+.seg-btn{
+  flex:0 0 auto;white-space:nowrap;
+  height:32px;padding:0 14px;border-radius:var(--r-pill);
+  border:1px solid var(--glass-border);background:var(--stage);
+  font-size:12px;font-weight:700;color:var(--ink-2);
+  transition:background .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease),transform .24s var(--spring);
+}
+.seg-btn:hover{background:var(--hover);color:var(--ink);transform:translateY(-1px)}
+.seg-btn:active{transform:scale(.95)}
+.seg-btn.is-active{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.badge-grid{
+  list-style:none;padding:0;margin:0;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+}
+.badge-card{
+  display:flex;align-items:center;gap:11px;
+  padding:11px 12px;border-radius:var(--r-sm);
+  border:1px solid var(--glass-border);background:var(--stage);
+  box-shadow:var(--glass-highlight);min-width:0;
+  transition:background .18s var(--ease),border-color .18s var(--ease),transform .26s var(--spring);
+}
+.badge-card:hover{background:var(--hover);border-color:var(--line-strong);transform:translateY(-2px)}
+.badge-art{
+  width:42px;height:42px;border-radius:var(--r-xs);
+  background:var(--surface);border:1px solid var(--line);
+  overflow:hidden;display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.badge-art img{width:100%;height:100%;object-fit:contain;padding:2px}
+.badge-fallback{font-family:var(--font-display);font-size:12px;font-weight:800;color:var(--accent)}
+.badge-info{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+.badge-title{font-size:12.5px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.badge-date{font-size:11px;color:var(--mute)}
+.type-btn{
+  flex:0 0 auto;height:26px;padding:0 10px;border-radius:var(--r-pill);
+  border:1px solid var(--line-strong);background:var(--surface);
+  font-size:11px;font-weight:700;white-space:nowrap;color:var(--ink-2);
+  transition:transform .2s var(--spring);
+}
+.type-btn:active{transform:scale(.94)}
+.type-btn[data-type="game"]{color:var(--game);border-color:var(--game);background:var(--game-soft)}
+.type-btn[data-type="skill"]{color:var(--skill);border-color:var(--skill);background:var(--skill-soft)}
+.type-btn[data-type="wmp"]{color:var(--amber);border-color:var(--amber-fill);background:var(--amber-soft)}
+
+/* Swag Tier Strip */
+.tier-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.swag-card{
+  background:var(--surface);
+  background-image:var(--glass-sheen);
+  backdrop-filter:var(--glass-blur);
+  -webkit-backdrop-filter:var(--glass-blur);
+  border:1px solid var(--glass-border);
+  border-radius:var(--r-md);
+  box-shadow:var(--glass-shadow),var(--glass-highlight);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:border-color .22s var(--ease),transform .32s var(--spring),box-shadow .26s var(--ease);
+}
+.swag-card:hover{border-color:var(--line-strong);box-shadow:var(--glass-shadow-hover),var(--glass-highlight);transform:translateY(-4px) scale(1.01)}
+.swag-card.is-unlocked{border-color:var(--green-fill)}
+.swag-art{
+  position:relative;height:166px;background:var(--stage);
+  display:flex;align-items:center;justify-content:center;padding:12px;
+}
+.swag-emblem{position:absolute;top:12px;left:12px;width:32px;height:32px;object-fit:contain}
+.swag-check{
+  position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:var(--r-pill);
+  background:var(--green-fill);color:#fff;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 10px rgba(22,163,74,.38);
+}
+.swag-bag{max-height:140px;max-width:86%;object-fit:contain}
+.swag-body{padding:13px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.swag-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.swag-top h3{font-size:18px;font-weight:800}
+.swag-pts{font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--accent)}
+.swag-spots{display:flex;flex-direction:column;gap:4px}
+.swag-spots-row{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute)}
+.swag-spots-row b{font-family:var(--font-mono);color:var(--ink)}
+.swag-items{font-size:12px;color:var(--mute);line-height:1.45}
+
+/* Tables */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{
+  text-align:left;font-family:var(--font-mono);font-size:10.5px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.06em;color:var(--mute);
+  padding:8px 10px;border-bottom:1px solid var(--line-strong);white-space:nowrap;
+}
+.tbl td{padding:10px;border-bottom:1px solid var(--line);color:var(--ink-2)}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover{background:var(--tray)}
+.tbl tbody tr.is-cur{background:var(--accent-soft)}
+.tbl .r{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl .total-row td{font-weight:800;color:var(--ink);border-top:1.5px solid var(--ink)}
+.tbl .total-row td.pts{color:var(--accent);font-size:15.5px}
+
+/* Guides & Subpages */
+.page-head{display:flex;flex-direction:column;gap:8px}
+.page-head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.page-head h1{font-size:clamp(28px,3.2vw,38px);font-weight:800}
+.page-head p{font-size:14.5px;color:var(--mute);max-width:60ch}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+
+/* Slim Frosted Glass Footer */
+.footer{
+  margin-top:auto;
+  border-top:1px solid var(--glass-border);
+  background:var(--bg-nav);
+  backdrop-filter:var(--glass-blur);
+  -webkit-backdrop-filter:var(--glass-blur);
+}
+.footer-inner{
+  max-width:1240px;margin:0 auto;padding:16px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+.footer-left,.footer-right{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.footer-links{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:12.5px;font-weight:600}
+.footer-links button,.footer-links a{color:var(--mute)}
+.footer-links button:hover,.footer-links a:hover{color:var(--ink);text-decoration:none}
+.star-row{display:inline-flex;align-items:center;gap:2px}
+.star-btn{font-size:16px;color:var(--line-strong);padding:2px;line-height:1}
+.star-btn:hover,.star-btn.on{color:var(--accent)}
+.footer-note{font-size:12px;color:var(--mute)}
+
+/* Scroll Top */
+.to-top-btn{
+  position:fixed;right:20px;bottom:20px;width:38px;height:38px;border-radius:var(--r-sm);
+  background:var(--surface-strong);
+  backdrop-filter:var(--glass-blur-sm);
+  -webkit-backdrop-filter:var(--glass-blur-sm);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--glass-shadow),var(--glass-highlight);
+  display:flex;align-items:center;justify-content:center;color:var(--ink);
+  opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .18s,transform .18s;z-index:45;
+}
+.to-top-btn.is-shown{opacity:1;pointer-events:auto;transform:none}
+
+/* Certificate Modal */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(12,12,18,.48);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  display:flex;align-items:center;justify-content:center;padding:16px;z-index:100;
+}
+.modal-box{
+  width:min(760px,100%);
+  background:var(--surface-strong);
+  backdrop-filter:var(--glass-blur);
+  -webkit-backdrop-filter:var(--glass-blur);
+  border:1px solid var(--glass-border);
+  border-radius:var(--r-lg);box-shadow:var(--shadow-pop);padding:18px;
+  display:flex;flex-direction:column;gap:12px;
+}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cert-canvas-wrap{border-radius:var(--r-xs);overflow:hidden;border:1px solid var(--line);background:var(--bg)}
+.cert-canvas-wrap canvas{width:100%;height:auto;display:block}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+
+/* Responsive Breakpoints */
+@media (max-width:1080px){
+  .dash-scoreboard{grid-template-columns:1fr;gap:14px}
+  .dash-actions{justify-content:flex-start}
+  .tier-strip,.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .badge-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .topbar-nav{display:none}
+  .menu-btn{display:inline-flex}
+  .home-split,.dash-two-col,.analytics-grid,.grid-2,.grid-3,.drops-grid{grid-template-columns:1fr}
+  .home-split{gap:22px}
+  .metric-ledger{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metric-ledger > div:nth-child(2){border-right:0}
+  .metric-ledger > div:nth-child(1),.metric-ledger > div:nth-child(2){border-bottom:1px solid var(--line)}
+  .dash-nav-row{flex-direction:column;align-items:stretch;gap:8px}
+}
+@media (max-width:639px){
+  .main-wrap{padding:14px 14px 26px}
+  .topbar-inner{padding:0 12px;gap:6px}
+  .brand{font-size:17px;gap:7px}
+  .brand-mark{width:25px;height:25px}
+  .profile-btn{width:38px;height:38px;padding:0;justify-content:center}
+  .profile-btn .pill-name,.profile-btn .ico-xs{display:none}
+  .url-row{flex-direction:column}
+  .manual-grid,.toggle-pair,.mile-matrix,.badge-grid,.tier-strip,.grid-4{grid-template-columns:1fr}
+  .mile-cell{border-right:0}
+  .bat-date{flex-direction:column;align-items:stretch}
+  .bat-date .field{width:100%}
+  .ledger-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ledger-cell:nth-child(2){border-right:0}
+  .ledger-cell:nth-child(1),.ledger-cell:nth-child(2){border-bottom:1px solid var(--line)}
+  .ledger-cell:nth-child(3){padding-left:0}
+  .showcase-sheet .utabs button{padding:9px 7px;font-size:11.5px}
+  .dash-nav-row .utabs{gap:14px}
+  .dash-nav-row .utabs button{padding:10px 0;font-size:12.5px}
+  .footer-inner{flex-direction:column;align-items:flex-start;gap:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <button type="button" class="brand" data-route="Home" aria-label="BadgeOrbit home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-opacity=".35" stroke-width="2.2"/>
+            <path d="M12 4a8 8 0 0 1 8 8" stroke="#F45B41" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="3" fill="#60A5FA"/>
+          </svg>
+        </span>
+        <span>BadgeOrbit<span class="brand-dot">.</span></span>
+      </button>
+      <nav class="topbar-nav" aria-label="Primary navigation">
+        <button type="button" data-route="Home">Overview</button>
+        <button type="button" data-route="Dashboard">Dashboard</button>
+        <button type="button" data-route="News">Drops</button>
+        <button type="button" data-route="Leaderboard">Leaderboard</button>
+        <button type="button" data-route="SwagTiers">Guides</button>
+      </nav>
+    </div>
+
+    <div class="topbar-right">
+      <div class="profile-menu-wrap" id="profileMenuWrap">
+        <button type="button" class="profile-btn" id="profilePill" aria-label="Switch saved profile" aria-expanded="false">
+          <span class="pill-avatar" id="pillAvatar">BO</span>
+          <span class="pill-name" id="pillName">Profiles</span>
+          <svg class="ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="dropdown-menu" id="profileDropdown" hidden></div>
+      </div>
+
+      <button type="button" class="icon-btn" id="notifBtn" aria-label="Program notifications and drops" aria-expanded="false">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="notif-count" id="notifCount" hidden></span>
+      </button>
+
+      <button type="button" class="icon-btn" id="theme" aria-label="Toggle color theme" title="Toggle color theme">
+        <svg class="ico" id="themeIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+      </button>
+    </div>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+</header>
+
+<div class="notif-panel" id="notifPanel" hidden role="dialog" aria-label="Notifications and Program News">
+  <div class="notif-head">
+    <strong id="notifHeadTitle">Official Drops &amp; News</strong>
+    <div class="notif-head-actions">
+      <button type="button" class="btn-link" data-route="News">All updates</button>
+      <button type="button" class="btn-link" id="notifClose">Close</button>
+    </div>
+  </div>
+  <div class="notif-list" id="notifList"></div>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer" aria-label="Navigation drawer">
+  <div class="drawer-top">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M12 4a8 8 0 0 1 8 8" stroke="#F45B41" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="12" cy="12" r="3" fill="#60A5FA"/>
+        </svg>
+      </span>
+      <span>BadgeOrbit<span class="brand-dot">.</span></span>
+    </div>
+    <button type="button" class="icon-btn" id="drawerClose" aria-label="Close menu">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="drawer-scroll" id="drawerNav"></div>
+  <div class="drawer-foot">Profiles stay locally in your browser.</div>
+</aside>
+
+<div class="main-wrap">
+  <div id="msg" role="status"></div>
+  <main id="view"></main>
+</div>
+
+<button type="button" class="to-top-btn" id="toTopBtn" aria-label="Scroll back to top" title="Back to top">
+  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+</button>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <button type="button" class="brand" data-route="Home" style="font-size:16px">
+        <span>BadgeOrbit<span class="brand-dot">.</span></span>
+      </button>
+      <div class="footer-links">
+        <button type="button" data-route="SwagTiers">Swag Tiers</button>
+        <button type="button" data-route="PointsSystem">Points System</button>
+        <button type="button" data-route="FindUrl">Find URL</button>
+        <a href="https://go.skills.google/arcade?utm_source=qwiklabs&utm_medium=lp&utm_campaign=old-site" target="_blank" rel="noopener noreferrer">Official Arcade</a>
+        <a href="https://discuss.google.dev/tag/learning" target="_blank" rel="noopener noreferrer">Forum</a>
+      </div>
+    </div>
+    <div class="footer-right">
+      <div class="star-row" id="starRow" aria-label="Rate this calculator"></div>
+      <span class="footer-note" id="starThanks"></span>
+      <span class="footer-note mono">Season 2026-01-01 to 2026-12-25</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="certModal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="certTitle">
+    <div class="modal-head">
+      <h2 id="certTitle" style="font-size:20px">Showcase Certificate</h2>
+      <button type="button" class="icon-btn" id="certClose" aria-label="Close certificate preview">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="cert-canvas-wrap">
+      <canvas id="certCanvas" width="1200" height="675"></canvas>
+    </div>
+    <p id="certStatus" style="font-size:12.5px;color:var(--green);min-height:18px"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn" id="copyCaption">Copy Caption</button>
+      <button type="button" class="btn btn-primary" id="downloadCert">Download PNG</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Core Rules & Scoring Engine: preserved intact
+const RULES={start:'2026-01-01',end:'2026-12-25',fStart:'2026-07-13',fEnd:'2026-09-14',
+tiers:[['Trooper',50,6000],['Ranger',75,4000],['Champion',95,3000],['Legend',120,2500]],
+miles:[['Milestone 1',6,18,5],['Milestone 2',8,34,15],['Milestone 3',10,50,25],['Ultimate',12,66,35]]};
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let db=[],cur=0,tab='Home',dashTab='progress',homeCard='status',newsFilter='all',lbSort='points',sure=false,badgeFilter='all',hmMonth=null;
+try{db=JSON.parse(localStorage.orbit||'[]')}catch(e){}
+if(db.length)tab='Dashboard';
+const save=()=>{try{localStorage.orbit=JSON.stringify(db)}catch(e){}};
+const SPECIAL=/^(diwali in the cloud|trick-or-metric|pitch perfect|logic log|spans and plans|safe spaces|skill up summer|dialogue design)$/i;
+const COURSE=/^(\[deprecated\]|gemini in |google cloud database migrations|gen ai[: ]|introduction to|ai infrastructure|responsible ai|machine learning operations|build a certification)|with google cloud( artificial intelligence| operations)?$/i;
+const BAT=/build-?a-?thon/i;
+const guess=t=>BAT.test(t)?'none':/works? meets? play/i.test(t)?'wmp':SPECIAL.test(t)||/level \d|trivia|base ?camp|arcade/i.test(t)?'game':COURSE.test(t)?'none':'skill';
+const NEXT={skill:'game',game:'wmp',wmp:'none',none:'skill'}, LABEL={skill:'Skill 0.5',game:'Game 1',wmp:'Work Meets Play 1',none:'Not counted'};
+function parse(t){const re=/^[ \t]*(\S.*?)\s+Earned\s+([A-Z][a-z]{2})[a-z]*\.?\s+(\d{1,2}),\s*(\d{4})/gm;
+ return [...t.replace(/\r/g,'').matchAll(re)].map(m=>{const mo='JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(m[2])/3+1;
+ return{title:m[1],date:`${m[4]}-${String(mo).padStart(2,'0')}-${m[3].padStart(2,'0')}`,type:guess(m[1])}})}
+function calc(p){
+ const inR=(b,a,z)=>!b.date||(b.date>=a&&b.date<=z), n=(l,k)=>l.filter(b=>b.type===k).length;
+ const s=p.badges.filter(b=>!BAT.test(b.title)&&inR(b,RULES.start,RULES.end)), f=s.filter(b=>inR(b,RULES.fStart,RULES.fEnd));
+ const fg=n(f,'game'),fs=n(f,'skill'),game=n(s,'game'),skill=n(s,'skill'),w=n(s,'wmp');
+ let mile=0;if(p.fac)RULES.miles.forEach(m=>{if(fg>=m[1]&&fs>=m[2])mile=m[3]});
+ const bonus=mile+(p.fac&&p.task?10:0)+(w>=6?1:0);
+ const core=game+skill*.5+w+bonus, bpts=(p.bat?6:0)+(p.bat&&p.bats?1:0);
+ let base=core;if(p.bat&&p.bdate){const old=calc({...p,bat:false,badges:p.badges.filter(b=>!b.date||b.date<=p.bdate)});base=old.core}
+ const up=!p.bat?'':base>=18&&base<50?'Trooper':base>=55&&base<75?'Ranger':'';
+ return{fg,fs,game,skill,w,bonus,mile,bpts,core,base,up,counted:s.filter(b=>b.type!=='none').length,total:core+bpts};
+}
+const details=t=>({since:(t.match(/Member since\s+(\d{4})/i)||[])[1],league:(t.match(/([A-Z][a-z]+ League)/)||[])[1],gpoints:(t.match(/^\s*([\d,]+) points\s*$/m)||[])[1]});
+
+const initials=s=>String(s||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'?';
+const fmtPts=n=>Number.isInteger(n)?n:Number(n.toFixed(1));
+const currentTier=c=>{let label='No tier yet';RULES.tiers.forEach(t=>{if(c.total>=t[1]||c.up===t[0])label=t[0]});return label};
+const say=(t,tone='')=>{const m=$('msg');m.textContent=t;if(tone)m.dataset.tone=tone;else delete m.dataset.tone};
+
+// Real-time State synced with go.skills.google/arcade & discuss.google.dev via SSE + /api/arcade-live
+let liveArcade={
+  source:'https://go.skills.google/arcade?utm_source=qwiklabs&utm_medium=lp&utm_campaign=old-site',
+  refreshedAt:'Dec 21, 2026 at 8:08 AM UTC',
+  statusNotice:"GG, everyone! That's a wrap on the Google Skills Arcade 2026 games and challenges. We hope you had as much fun earning badges as we did cheering you on. Don't log off just yet, though — Arcade Prize Counter 2026 is up next! Keep an eye on your inbox: we'll be sending out your final points tally in a couple of weeks, followed shortly by your Arcade Prize Counter invite.",
+  tiers:{
+    Trooper:{remaining:3153,total:6000},
+    Ranger:{remaining:1804,total:4000},
+    Champion:{remaining:529,total:3000},
+    Legend:{remaining:156,total:2500}
+  },
+  forumTopics:[],
+  syncStatus:'baseline',
+  syncing:false,
+  streamConnected:false,
+  version:'',
+  lastCheckedAt:0,
+  initialized:false
+};
+const seenLiveTopicIds=new Set();
+let liveES=null;
+let livePollTimer=null;
+
+function tierSpots(name,fallbackTotal){
+  const t=liveArcade.tiers&&liveArcade.tiers[name];
+  if(t&&typeof t.remaining==='number'&&typeof t.total==='number'){
+    return {remaining:t.remaining,total:t.total,pct:Math.max(4,Math.min(100,Math.round((t.remaining/t.total)*100)))};
+  }
+  return {remaining:null,total:fallbackTotal,pct:100};
+}
+
+function formatLiveMeta(){
+  const stamp=liveArcade.refreshedAt||'';
+  if(liveArcade.syncStatus==='live'){
+    const sec=liveArcade.lastCheckedAt?Math.max(0,Math.floor((Date.now()-liveArcade.lastCheckedAt)/1000)):0;
+    const age=sec<5?'Just now':sec<60?`${sec}s ago`:`${Math.floor(sec/60)}m ago`;
+    return `${stamp} · Live · ${age}`;
+  }
+  return `${stamp} · Snapshot`;
+}
+
+function updateLiveMetaNodes(){
+  const txt=formatLiveMeta();
+  const isLive=liveArcade.syncStatus==='live';
+  document.querySelectorAll('[data-live-meta]').forEach(el=>{
+    el.textContent=txt;
+  });
+  document.querySelectorAll('[data-live-dot]').forEach(el=>{
+    el.classList.toggle('is-live',isLive);
+  });
+}
+
+function applyLivePayload(d,opts={}){
+  if(!d||typeof d!=='object')return false;
+  let changed=false;
+  const newlyAdded=[];
+
+  if(d.tiers&&Object.keys(d.tiers).length){
+    const prevTiers=JSON.stringify(liveArcade.tiers);
+    liveArcade.tiers={...liveArcade.tiers,...d.tiers};
+    if(JSON.stringify(liveArcade.tiers)!==prevTiers)changed=true;
+  }
+  if(d.refreshedAt&&d.refreshedAt!==liveArcade.refreshedAt){
+    liveArcade.refreshedAt=d.refreshedAt;
+    changed=true;
+  }
+  if(d.statusNotice&&d.statusNotice!==liveArcade.statusNotice){
+    liveArcade.statusNotice=d.statusNotice;
+    changed=true;
+  }
+  if(Array.isArray(d.forumTopics)){
+    if(liveArcade.initialized){
+      for(const ft of d.forumTopics){
+        if(ft&&ft.id&&!seenLiveTopicIds.has(ft.id))newlyAdded.push(ft);
+      }
+    }
+    const prevTopics=JSON.stringify(liveArcade.forumTopics.map(t=>[t.id,t.updatedAt,t.img,t.title]));
+    liveArcade.forumTopics=d.forumTopics;
+    d.forumTopics.forEach(ft=>{if(ft&&ft.id)seenLiveTopicIds.add(ft.id)});
+    const nextTopics=JSON.stringify(liveArcade.forumTopics.map(t=>[t.id,t.updatedAt,t.img,t.title]));
+    if(nextTopics!==prevTopics)changed=true;
+  }
+  if(d.version&&d.version!==liveArcade.version){
+    liveArcade.version=d.version;
+    changed=true;
+  }
+  liveArcade.lastCheckedAt=d.fetchedAt?Date.parse(d.fetchedAt)||Date.now():Date.now();
+  liveArcade.syncStatus='live';
+  liveArcade.initialized=true;
+
+  if(newlyAdded.length){
+    say(`New official update: ${newlyAdded[0].title}`,'ok');
+  }else if(opts.force){
+    say('Synced latest official announcements and tier spots.','ok');
+  }
+
+  const activeEl=document.activeElement;
+  const isTyping=activeEl&&/INPUT|TEXTAREA/.test(activeEl.tagName);
+  if(opts.force||(changed&&!isTyping)){
+    render();
+  }else{
+    updateLiveMetaNodes();
+  }
+  return changed;
+}
+
+async function fetchLiveArcade(force=false){
+  if(liveArcade.syncing)return;
+  liveArcade.syncing=true;
+  if(force)render();
+  try{
+    const r=await fetch('api/arcade-live'+(force?'?refresh=1':''),{cache:'no-store'});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const d=await r.json();
+    liveArcade.syncing=false;
+    applyLivePayload(d,{force});
+  }catch(e){
+    liveArcade.syncStatus=liveArcade.initialized?'live':'cached';
+    liveArcade.syncing=false;
+    if(force){
+      say('Showing latest cached Google Skills Arcade baseline.','');
+      render();
+    }
+  }
+}
+
+function startLiveStream(){
+  if(typeof EventSource==='function'&&!liveES){
+    try{
+      liveES=new EventSource('api/arcade-stream');
+      const handleMsg=ev=>{
+        try{
+          const d=JSON.parse(ev.data);
+          liveArcade.streamConnected=true;
+          liveArcade.syncing=false;
+          applyLivePayload(d,{force:false});
+        }catch(_){}
+      };
+      liveES.addEventListener('snapshot',handleMsg);
+      liveES.addEventListener('update',handleMsg);
+      liveES.addEventListener('heartbeat',ev=>{
+        try{
+          const hb=JSON.parse(ev.data);
+          liveArcade.streamConnected=true;
+          liveArcade.lastCheckedAt=hb.fetchedAt?Date.parse(hb.fetchedAt)||Date.now():Date.now();
+          updateLiveMetaNodes();
+        }catch(_){}
+      });
+      liveES.onerror=()=>{
+        liveArcade.streamConnected=false;
+      };
+    }catch(_){
+      liveES=null;
+    }
+  }
+  if(!livePollTimer){
+    livePollTimer=setInterval(()=>{
+      if(document.hidden)return;
+      if(!liveArcade.streamConnected){
+        fetchLiveArcade(false);
+      }else{
+        updateLiveMetaNodes();
+      }
+    },12000);
+  }
+}
+
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden){
+    fetchLiveArcade(false);
+    if(!liveES&&typeof EventSource==='function')startLiveStream();
+  }
+});
+window.addEventListener('online',()=>fetchLiveArcade(false));
+
+// Official Google Skills Arcade Banners, Emblems & Full Tier Bundles
+const GOOGLE_MEDIA={
+  bannerDesktop:'https://services.google.com/fh/files/misc/headerdec.png',
+  bannerMobile:'https://services.google.com/fh/files/misc/headermob.png',
+  tiers:{
+    Trooper:{
+      emblem:'https://services.google.com/fh/files/misc/arcade-trooper.svg',
+      swag:'https://services.google.com/fh/files/misc/arcadetrooper_dec1726_no_bg.png',
+      items:'Sticker Pack, Polo T-Shirt, Magic Mug, Travel Bottle'
+    },
+    Ranger:{
+      emblem:'https://services.google.com/fh/files/misc/arcade-ranger.svg',
+      swag:'https://services.google.com/fh/files/misc/arcaderanger_dec1726_no_bg.png',
+      items:'Arcade Backpack, Polo T-Shirt, Magic Mug, Travel Bottle, Sticker Pack'
+    },
+    Champion:{
+      emblem:'https://services.google.com/fh/files/misc/arcade-champion.svg',
+      swag:'https://services.google.com/fh/files/misc/arcadechampion_dec1726_no_bg.png',
+      items:'TechPack 21L, Weather-Shield Jacket, Vacuum Tumbler, LumiSnap Light, PopUp Pro, Stickers'
+    },
+    Legend:{
+      emblem:'https://services.google.com/fh/files/misc/arcade-legend.svg',
+      swag:'https://services.google.com/fh/files/misc/arcadelegend_dec1726_no_bg.png',
+      items:'45W Smart GaN Charger, Arcade Pen Set, TechPack 21L, Jacket, Tumbler, LumiSnap, PopUp Pro'
+    }
+  },
+  badges:{
+    decSpecial:'https://services.google.com/fh/files/misc/arcadespe-dec.png',
+    decAdventure:'https://services.google.com/fh/files/misc/advdecember.png',
+    wmp:'https://services.google.com/fh/files/misc/arcade-wmp-26.png'
+  }
+};
+
+// Exact Product-Matched Official Google Developer Media
+const OFFICIAL_NEWS=[
+  {
+    id:'swag-sticker-packs',
+    topicId:425114,
+    kicker:'Swag Drop · Stickers',
+    img:'/assets/swag/stickers-trooper.png',
+    img2:'/assets/swag/stickers-legend.png',
+    mediaBg:'#0F1E35',
+    title:'Arcade Sticker Packs (Trooper–Legend)',
+    body:'New collectible Arcade Sticker Packs dropped for Trooper & Ranger and Champion & Legend tiers, celebrating your 2026 Google Cloud journey.',
+    date:'Dec 21, 2026',
+    link:'https://discuss.google.dev/t/google-skills-arcade-2026-new-swag-drop-stickers-pen-set/425114',
+    linkLabel:'Google Dev Post'
+  },
+  {
+    id:'swag-pen-set',
+    topicId:425114,
+    kicker:'Legend Swag Drop · Pens',
+    img:'/assets/swag/pen-set.png',
+    mediaBg:'#0F1E35',
+    title:'Legend Tier Arcade Pen Set (4-Pen Collection)',
+    body:'Exclusive to Legend Tier (120+ pts): the 4-pen Google Cloud Arcade Pen Set paired alongside the Champion & Legend Sticker Pack.',
+    date:'Dec 21, 2026',
+    link:'https://discuss.google.dev/t/google-skills-arcade-2026-new-swag-drop-stickers-pen-set/425114',
+    linkLabel:'Google Dev Post'
+  },
+  {
+    id:'swag-gan-charger',
+    topicId:421866,
+    kicker:'Legend Swag Drop · Hardware',
+    img:'/assets/swag/gan-charger.png',
+    mediaBg:'#0F1E35',
+    title:'Arcade Smart GaN Charger (45W TFT Display)',
+    body:'Legend Tier members unlock the 45W USB-C Smart GaN Charger featuring real-time TFT wattage and thermal readouts for your desk setup.',
+    date:'Dec 10, 2026',
+    link:'https://discuss.google.dev/t/google-skills-arcade-2026-new-swag-drop-arcade-smart-gan-charger/421866',
+    linkLabel:'Google Dev Post'
+  },
+  {
+    id:'swag-polo-tshirt',
+    topicId:417386,
+    kicker:'Trooper & Ranger · Apparel',
+    img:'/assets/swag/polo-tshirt.png',
+    mediaBg:'#0F1E35',
+    title:'Arcade Polo T-Shirt Drop',
+    body:'Trooper (50+ pts) and Ranger (75+ pts) members can redeem the official black Google Cloud Arcade Polo T-Shirt.',
+    date:'Nov 26, 2026',
+    link:'https://discuss.google.dev/t/google-skills-arcade-2026-new-swag-drop-arcade-polo-t-shirt/417386',
+    linkLabel:'Google Dev Post'
+  },
+  {
+    id:'buildathon-7pts',
+    topicId:416349,
+    kicker:'Bonus Event · +7 Pts',
+    img:'https://d2yds90mtvelsl.cloudfront.net/original/4X/a/0/0/a003d08addca650cc39c75d492428ebe5090c4f6.png',
+    mediaBg:'#F4F6FA',
+    mediaFit:'cover',
+    title:'Build-a-thon: Deploy Your AI Agent',
+    body:'Earn +6 bonus pts upon verification (+1 social share). Pre-verification scores of 18–49 upgrade to Trooper; 55–74 upgrade to Ranger.',
+    date:'Nov 23, 2026',
+    link:'https://discuss.google.dev/t/arcade-build-a-thon-deploy-your-ai-agent-and-get-a-chance-to-win-7-arcade-points/416349',
+    linkLabel:'Event Thread'
+  },
+  {
+    id:'prize-counter-2026',
+    topicId:347189,
+    kicker:'Official Program Update',
+    img:'/assets/swag/prize-counter.png',
+    mediaBg:'#0047AB',
+    mediaFit:'cover',
+    title:'Prize Counter 2026 & Final Points Tally',
+    body:'2026 games and challenges concluded on Dec 25. Keep your public profile active and watch your email for your final tally and Prize Counter invitation.',
+    date:'Dec 2026',
+    link:'https://discuss.google.dev/t/google-skills-arcade-2026-prize-counter-update/347189',
+    linkLabel:'Prize Counter Thread'
+  },
+  {
+    id:'swag-vacuum-tumbler',
+    topicId:413540,
+    kicker:'Champion & Legend · Drinkware',
+    img:'/assets/swag/vacuum-tumbler.png',
+    mediaBg:'#0F1E35',
+    title:'Arcade Vacuum Tumbler (680ml Stainless)',
+    body:'Double-wall insulated 680ml Vacuum Tumbler unlocked for Champion (95+ pts) and Legend (120+ pts) tiers.',
+    date:'Nov 13, 2026',
+    link:'https://discuss.google.dev/t/google-skills-arcade-2026-new-swag-drop-arcade-vacuum-tumbler/413540',
+    linkLabel:'Google Dev Post'
+  },
+  {
+    id:'swag-techpack',
+    topicId:411969,
+    kicker:'Champion & Legend · Carry',
+    img:'/assets/swag/techpack.png',
+    mediaBg:'#0F1E35',
+    title:'Arcade TechPack 21L Backpack',
+    body:'Weather-resistant 21L TechPack commuter backpack with padded laptop compartment for Champion and Legend tier qualifiers.',
+    date:'Nov 8, 2026',
+    link:'https://discuss.google.dev/t/google-skills-arcade-2026-new-swag-drop-arcade-techpack/411969',
+    linkLabel:'Google Dev Post'
+  },
+  {
+    id:'swag-lumisnap',
+    topicId:410531,
+    kicker:'Champion & Legend · Desk Gear',
+    img:'/assets/swag/lumisnap.png',
+    mediaBg:'#0F1E35',
+    title:'LumiSnap Magnetic Fill Light',
+    body:'Rechargeable MagSafe-compatible LumiSnap Fill Light with 3 color temperatures for Creator & Developer desks.',
+    date:'Nov 3, 2026',
+    link:'https://discuss.google.dev/t/google-skills-arcade-2026-new-swag-drop-lumisnap-magnetic-fill-light/410531',
+    linkLabel:'Google Dev Post'
+  },
+  {
+    id:'swag-magic-mug',
+    topicId:407455,
+    kicker:'Trooper & Ranger · Drinkware',
+    img:'/assets/swag/magic-mug.png',
+    mediaBg:'#0F1E35',
+    title:'Arcade Heat-Reveal Magic Mug',
+    body:'Color-changing heat-activated Arcade Magic Mug included in Trooper and Ranger prize bundles.',
+    date:'Oct 23, 2026',
+    link:'https://discuss.google.dev/t/google-skills-arcade-2026-new-swag-drop-arcade-magic-mug/407455',
+    linkLabel:'Google Dev Post'
+  },
+  {
+    id:'swag-popup-pro',
+    topicId:403522,
+    kicker:'Champion & Legend · Pocket Kit',
+    img:'/assets/swag/popup-pro.png',
+    mediaBg:'#0F1E35',
+    title:'Arcade PopUp Pro USB-C & Stand Kit',
+    body:'Compact cable organizer, adapters, and phone stand toolkit unlocked at Champion and Legend tiers.',
+    date:'Oct 12, 2026',
+    link:'https://discuss.google.dev/t/google-skills-arcade-2026-new-swag-drop-arcade-popup-pro/403522',
+    linkLabel:'Google Dev Post'
+  },
+  {
+    id:'swag-ranger-backpack',
+    topicId:399232,
+    kicker:'Ranger Tier · Carry',
+    img:'/assets/swag/backpack.png',
+    mediaBg:'#0F1E35',
+    title:'Ranger Tier Arcade Backpack',
+    body:'Everyday water-resistant Arcade Backpack reserved for Ranger Tier qualifiers (75+ pts, 4,000 spots).',
+    date:'Sep 24, 2026',
+    link:'https://discuss.google.dev/t/google-skills-arcade-2026-new-swag-drop-arcade-backpack/399232',
+    linkLabel:'Google Dev Post'
+  },
+  {
+    id:'swag-weather-jacket',
+    topicId:397353,
+    kicker:'Champion & Legend · Outerwear',
+    img:'/assets/swag/weather-jacket.png',
+    mediaBg:'#0F1E35',
+    title:'Arcade Weather-Shield Jacket',
+    body:'Lightweight Weather-Shield Jacket with zippered pockets and Google Cloud sleeve emblem for Champion & Legend members.',
+    date:'Sep 15, 2026',
+    link:'https://discuss.google.dev/t/google-skills-arcade-2026-new-swag-drop-weather-shield-jacket/397353',
+    linkLabel:'Google Dev Post'
+  },
+  {
+    id:'waterfall-tiers-guide',
+    topicId:402709,
+    kicker:'System Rules · Waterfall',
+    img:'https://d2yds90mtvelsl.cloudfront.net/optimized/4X/e/a/0/ea0c724a9754df5a4c55bb67d0ef9982261c1b4f_2_690x376.jpeg',
+    mediaBg:'#E8EEF7',
+    mediaFit:'cover',
+    title:'Riding the Waterfall: Tier Capacity Rules',
+    body:'How first-come spot limits cascade down from Legend (2,500) to Champion (3,000), Ranger (4,000), and Trooper (6,000).',
+    date:'Official Guide',
+    link:'https://discuss.google.dev/t/riding-the-waterfall-in-the-cloud/402709',
+    linkLabel:'Waterfall Guide'
+  }
+];
+
+function imgTag(src,alt,cls='',eager=true){
+  return `<img ${cls?`class="${cls}"`:''} src="${esc(src)}" alt="${esc(alt)}" ${eager?'':'loading="lazy" '}referrerpolicy="no-referrer" onerror="this.style.opacity='0.25'">`;
+}
+const avatarHTML=(p,cls='avatar-lg')=>/^https:\/\//.test(p.avatar||'')
+  ?`<img class="${cls}" src="${esc(p.avatar)}" alt="${esc(p.name)}" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;${cls}&quot; aria-hidden=&quot;true&quot;>${esc(initials(p.name))}</div>'">`
+  :`<div class="${cls}" aria-hidden="true">${esc(initials(p.name))}</div>`;
+
+const SVG={
+  check:`<svg class="ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg>`,
+  lock:`<svg class="ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`,
+  up:`<svg class="ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg>`,
+  search:`<svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
+  refresh:spin=>`<svg class="ico-xs ${spin?'is-spinning':''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>`,
+  chev:`<svg class="ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`,
+  sun:`<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>`,
+  moon:`<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`
+};
+
+const ROUTES_RESOURCES=[
+  ['SwagTiers','Swag Tiers'],
+  ['PointsSystem','Points System'],
+  ['PrizeRedemption','Prize Redemption'],
+  ['ProgramDates','Program Dates'],
+  ['FindUrl','Find Profile URL'],
+  ['WhatsChanging',"What's Changing"]
+];
+
+function updateThemeIcon(){
+  const isDark=(document.documentElement.dataset.theme||'light')==='dark';
+  $('themeIco').innerHTML=isDark?SVG.sun:SVG.moon;
+}
+
+function parseNewsTs(item){
+  if(item.sortTs)return item.sortTs;
+  const raw=item.createdAt||item.date||'';
+  const parsed=Date.parse(raw);
+  return Number.isNaN(parsed)?0:parsed;
+}
+
+function formatNewsDate(raw){
+  if(!raw)return 'Live';
+  const d=new Date(raw);
+  if(Number.isNaN(d.getTime()))return String(raw);
+  const ageMin=Math.floor((Date.now()-d.getTime())/60000);
+  if(ageMin>=0&&ageMin<2)return 'Just now';
+  if(ageMin>=2&&ageMin<60)return `${ageMin}m ago`;
+  return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+}
+
+function getOfficialNewsList(){
+  const knownIds=new Set(OFFICIAL_NEWS.map(n=>n.topicId).filter(Boolean));
+  const liveMap=new Map();
+  if(Array.isArray(liveArcade.forumTopics)){
+    liveArcade.forumTopics.forEach(ft=>{if(ft&&ft.id)liveMap.set(ft.id,ft)});
+  }
+
+  const merged=OFFICIAL_NEWS.map(n=>{
+    const liveMatch=n.topicId?liveMap.get(n.topicId):null;
+    return {
+      ...n,
+      sortTs:liveMatch&&liveMatch.createdAt?Date.parse(liveMatch.createdAt)||parseNewsTs(n):parseNewsTs(n)
+    };
+  });
+
+  liveMap.forEach((ft,id)=>{
+    if(knownIds.has(id))return;
+    const isBat=/build-a-thon/i.test(ft.title||'');
+    const hasImg=Boolean(ft.img&&/^https:\/\//i.test(ft.img));
+    merged.push({
+      id:'live-forum-'+id,
+      topicId:id,
+      fromLive:true,
+      kicker:ft.kicker||'Official Update',
+      img:hasImg?ft.img:(isBat?'https://d2yds90mtvelsl.cloudfront.net/original/4X/a/0/0/a003d08addca650cc39c75d492428ebe5090c4f6.png':GOOGLE_MEDIA.bannerDesktop),
+      mediaBg:'#0F1E35',
+      mediaFit:'cover',
+      title:ft.title,
+      body:ft.excerpt||'Official announcement from the Google Skills Arcade developer forum.',
+      date:formatNewsDate(ft.createdAt||ft.date),
+      createdAt:ft.createdAt||ft.date||'',
+      sortTs:parseNewsTs({createdAt:ft.createdAt,date:ft.date}),
+      link:ft.url,
+      linkLabel:'Google Dev Post'
+    });
+  });
+
+  return merged.sort((a,b)=>(b.sortTs||0)-(a.sortTs||0));
+}
+
+function buildNotifications(){
+  const list=getOfficialNewsList();
+  const p=db[cur];
+  if(p){
+    const c=calc(p);
+    const nx=RULES.tiers.find(t=>c.total<t[1]&&t[0]!==c.up);
+    if(nx){
+      const tInfo=GOOGLE_MEDIA.tiers[nx[0]];
+      const sp=tierSpots(nx[0],nx[2]);
+      list.unshift({
+        id:'personal-next',
+        kicker:'Personal Milestone',
+        img:tInfo?tInfo.swag:GOOGLE_MEDIA.badges.decAdventure,
+        mediaBg:'var(--stage)',
+        mediaFit:'pad',
+        title:`${p.name}: ${fmtPts(nx[1]-c.total)} pts to ${nx[0]} Tier`,
+        body:`Score ${fmtPts(c.total)} pts (${c.counted} counted badges). ${sp.remaining!==null?sp.remaining.toLocaleString()+' of '+sp.total.toLocaleString()+' spots left.':''}`,
+        date:'Your Profile',
+        link:'',
+        linkLabel:''
+      });
+    }else{
+      list.unshift({
+        id:'personal-legend',
+        kicker:'Personal Milestone',
+        img:GOOGLE_MEDIA.tiers.Legend.swag,
+        mediaBg:'var(--stage)',
+        mediaFit:'pad',
+        title:`${p.name}: Legend Tier Unlocked (${fmtPts(c.total)} pts)`,
+        body:'You have crossed all 2026 Arcade point thresholds. Keep your public profile active until the Prize Counter invitation arrives.',
+        date:'Your Profile',
+        link:'',
+        linkLabel:''
+      });
+    }
+  }
+  return list;
+}
+
+function renderChrome(){
+  document.querySelectorAll('.topbar-nav button').forEach(btn=>{
+    const r=btn.dataset.route;
+    const isRes=r==='SwagTiers'&&ROUTES_RESOURCES.some(x=>x[0]===tab);
+    btn.classList.toggle('is-active',r===tab||isRes);
+  });
+  $('drawerNav').innerHTML=`
+    <button type="button" class="drawer-link ${tab==='Home'?'is-active':''}" data-route="Home">Overview</button>
+    <button type="button" class="drawer-link ${tab==='Dashboard'?'is-active':''}" data-route="Dashboard">Dashboard</button>
+    <button type="button" class="drawer-link ${tab==='News'?'is-active':''}" data-route="News">Drops &amp; News</button>
+    <button type="button" class="drawer-link ${tab==='Leaderboard'?'is-active':''}" data-route="Leaderboard">Leaderboard</button>
+    <div class="drawer-group-title">Guides &amp; Rules</div>
+    <div class="drawer-sub">
+      ${ROUTES_RESOURCES.map(([k,lbl])=>`<button type="button" class="${tab===k?'is-active':''}" data-route="${k}">${esc(lbl)}</button>`).join('')}
+    </div>
+  `;
+  const p=db[cur];
+  const pa=$('pillAvatar');
+  if(p&&/^https:\/\//.test(p.avatar||'')){
+    pa.outerHTML=`<img class="pill-avatar" id="pillAvatar" src="${esc(p.avatar)}" alt="${esc(p.name)}" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=&quot;pill-avatar&quot; id=&quot;pillAvatar&quot;>${esc(initials(p.name))}</span>'">`;
+  }else if(p){
+    pa.outerHTML=`<span class="pill-avatar" id="pillAvatar">${esc(initials(p.name))}</span>`;
+  }else{
+    pa.outerHTML=`<span class="pill-avatar" id="pillAvatar">BO</span>`;
+  }
+  $('pillName').textContent=p?p.name:'Profiles';
+
+  $('profileDropdown').innerHTML=`
+    <div class="dropdown-label">Saved profiles (${db.length})</div>
+    ${db.length?db.map((x,i)=>{
+      const xc=calc(x);
+      return `<button type="button" class="dropdown-item ${i===cur?'is-active':''}" data-switch="${i}">
+        <span>${esc(x.name)}</span>
+        <span class="dropdown-item-meta">${fmtPts(xc.total)} pts</span>
+      </button>`;
+    }).join(''):`<div style="padding:8px 10px;font-size:12.5px;color:var(--mute)">No profiles loaded yet.</div>`}
+    <div class="dropdown-sep"></div>
+    <button type="button" class="dropdown-item" data-route="Home">+ Add or Update Profile</button>
+    ${p?`<button type="button" class="dropdown-item danger" id="delProfileBtn">${sure?'Confirm Remove Profile':'Remove Active Profile'}</button>`:''}
+  `;
+
+  const notes=buildNotifications();
+  const sig=notes.map(n=>n.id+':'+n.title).join('|');
+  let seenKey='';try{seenKey=localStorage.orbitNotifSeen||''}catch(e){}
+  const nc=$('notifCount');
+  if(seenKey===sig){nc.hidden=true}else{nc.hidden=false;nc.textContent=notes.length>9?'9+':String(notes.length)}
+  $('notifHeadTitle').textContent=`Official Drops & News (${notes.length})`;
+  $('notifList').innerHTML=notes.map(n=>`
+    <div class="notif-item">
+      <div class="notif-thumb ${n.isIcon?'is-contain':''}" style="background:${n.mediaBg||'var(--stage)'}">${imgTag(n.img,n.title,'',true)}</div>
+      <div class="notif-copy">
+        <strong>${esc(n.title)}</strong>
+        <p>${esc(n.body)}</p>
+        <div class="notif-meta">
+          <span class="mono">${esc(n.date)}</span>
+          ${n.link?`<a href="${esc(n.link)}" target="_blank" rel="noopener noreferrer">${esc(n.linkLabel||'Official link')}</a>`:''}
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  let rating=0;try{rating=+(localStorage.orbitRate||0)}catch(e){}
+  $('starRow').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" class="star-btn ${n<=rating?'on':''}" data-star="${n}" aria-label="Rate ${n} stars">★</button>`).join('');
+  $('starThanks').textContent=rating?`Rated ${rating}/5`:'';
+}
+
+/* Semi-circular Badges Distribution Gauge (Vermilion Skill vs Ultramarine Game) */
+function renderGauge(skillCount,gameCount,wmpCount){
+  const total=skillCount+gameCount+wmpCount;
+  const cx=130,cy=124,r=92,sw=26;
+  const arc=Math.PI*r;
+  const baseDen=Math.max(1,skillCount+gameCount);
+  const gap=skillCount>0&&gameCount>0?6:0;
+  const sLen=Math.max(0,(skillCount/baseDen)*arc-gap/2);
+  const gLen=Math.max(0,(gameCount/baseDen)*arc-gap/2);
+  return `
+    <div class="gauge-wrap">
+      <div class="gauge-svg-box">
+        <svg viewBox="0 0 260 138" role="img" aria-label="${total} total badges: ${skillCount} skill, ${gameCount} game">
+          <path d="M ${cx-r} ${cy} A ${r} ${r} 0 0 1 ${cx+r} ${cy}" fill="none" stroke="var(--tray)" stroke-width="${sw}" stroke-linecap="butt"/>
+          ${skillCount>0?`<path d="M ${cx-r} ${cy} A ${r} ${r} 0 0 1 ${cx+r} ${cy}" fill="none" stroke="var(--skill)" stroke-width="${sw}" stroke-dasharray="${sLen} ${arc+20}"/>`:''}
+          ${gameCount>0?`<path d="M ${cx-r} ${cy} A ${r} ${r} 0 0 1 ${cx+r} ${cy}" fill="none" stroke="var(--game)" stroke-width="${sw}" stroke-dasharray="0 ${arc-gLen} ${gLen} ${arc}"/>`:''}
+        </svg>
+        <div class="gauge-center">
+          <div class="gauge-total num">${total}</div>
+          <div class="gauge-sub">Counted Badges</div>
+        </div>
+      </div>
+      <div class="gauge-legend">
+        <div class="gleg-item">
+          <span class="gleg-lbl"><i class="swatch skill"></i>Skill</span>
+          <span class="gleg-num num">${skillCount}</span>
+        </div>
+        <div class="gleg-item">
+          <span class="gleg-lbl"><i class="swatch game"></i>Game</span>
+          <span class="gleg-num num">${gameCount}</span>
+        </div>
+      </div>
+      ${wmpCount>0?`<div class="meta">Work Meets Play: <b>${wmpCount}</b> ${wmpCount>=6?'(+1 bonus unlocked)':'(6 needed for +1)'}</div>`:''}
+    </div>
+  `;
+}
+
+/* Activity Month Heatmap */
+function getMonthList(p){
+  const set=new Set(p.badges.map(b=>b.date?b.date.slice(0,7):'').filter(Boolean));
+  const arr=[...set].sort();
+  if(!arr.length){const now=new Date();arr.push(`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`)}
+  return arr;
+}
+function renderHeatmapHTML(p){
+  const months=getMonthList(p);
+  if(!hmMonth||!months.includes(hmMonth))hmMonth=months[months.length-1];
+  const [yy,mm]=hmMonth.split('-').map(Number);
+  const mName=new Date(yy,mm-1,1).toLocaleString('en-US',{month:'short'});
+  const firstDow=new Date(yy,mm-1,1).getDay();
+  const daysInMonth=new Date(yy,mm,0).getDate();
+  const dayCounts={};
+  p.badges.forEach(b=>{
+    if(b.date&&b.date.startsWith(hmMonth)){
+      const d=parseInt(b.date.slice(8,10),10);
+      dayCounts[d]=(dayCounts[d]||0)+1;
+    }
+  });
+  const activeDays=Object.keys(dayCounts).length;
+  const cells=[];
+  for(let i=0;i<firstDow;i++)cells.push(`<div class="hm-cell empty"></div>`);
+  for(let d=1;d<=daysInMonth;d++){
+    const cnt=dayCounts[d]||0;
+    const lv=cnt>=4?'lv3':cnt>=2?'lv2':cnt>=1?'lv1':'';
+    const ds=`${yy}-${String(mm).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    cells.push(`<div class="hm-cell ${lv}" data-hmd="${ds}" data-hmc="${cnt}" title="${ds}: ${cnt} ${cnt===1?'badge':'badges'}"></div>`);
+  }
+  const idx=months.indexOf(hmMonth);
+  const tot=Object.values(dayCounts).reduce((a,b)=>a+b,0);
+  return `
+    <section class="panel">
+      <div class="panel-head">
+        <span class="panel-title">Activity Month</span>
+        <div class="hm-controls">
+          <button type="button" class="hm-nav-btn" data-hm-step="-1" ${idx<=0?'disabled style="opacity:.35;cursor:not-allowed"':''} aria-label="Previous month">‹</button>
+          <span class="hm-month-lbl mono">${mName} ${yy}</span>
+          <button type="button" class="hm-nav-btn" data-hm-step="1" ${idx>=months.length-1?'disabled style="opacity:.35;cursor:not-allowed"':''} aria-label="Next month">›</button>
+        </div>
+      </div>
+      <div class="hm-top">
+        <div>
+          <div class="hm-days-val">${activeDays}</div>
+          <div class="meta">Active days</div>
+        </div>
+        <div id="hmTip" class="meta" style="text-align:right">Tap or hover a day</div>
+      </div>
+      <div class="hm-cal-wrap">
+        <div class="hm-dow" aria-hidden="true"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+        <div class="hm-grid" id="hmGrid">${cells.join('')}</div>
+      </div>
+      <div class="hm-foot">
+        <span>${tot} ${tot===1?'badge':'badges'} in ${mName}</span>
+        <div class="hm-legend" aria-hidden="true">
+          <span>Less</span>
+          <i style="background:var(--heat-0)"></i>
+          <i style="background:var(--heat-1)"></i>
+          <i style="background:var(--heat-2)"></i>
+          <i style="background:var(--heat-3)"></i>
+          <span>More</span>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+/* Activity Timeline Chart */
+function buildTimelinePoints(p){
+  const byDate={};
+  p.badges.forEach(b=>{
+    if(!b.date||BAT.test(b.title))return;
+    if(!byDate[b.date])byDate[b.date]={date:b.date,count:0,pts:0};
+    byDate[b.date].count++;
+    byDate[b.date].pts+=(b.type==='game'||b.type==='wmp')?1:b.type==='skill'?0.5:0;
+  });
+  return Object.values(byDate).sort((a,b)=>a.date.localeCompare(b.date));
+}
+function renderTimelineChart(p){
+  const pts=buildTimelinePoints(p);
+  if(!pts.length){
+    return `<section class="panel"><div class="panel-head"><span class="panel-title">Activity Timeline</span></div><p class="meta">No dated badges yet. Paste your public profile URL or full page text to inspect daily badge activity.</p></section>`;
+  }
+  const W=660,H=205,PL=32,PR=14,PT=16,PB=30;
+  const maxC=Math.max(2,...pts.map(d=>d.count));
+  const xStep=pts.length>1?(W-PL-PR)/(pts.length-1):0;
+  const coords=pts.map((d,i)=>({
+    ...d,x:pts.length>1?PL+i*xStep:W/2,y:PT+(1-d.count/maxC)*(H-PT-PB)
+  }));
+  const linePath=coords.map((c,i)=>`${i===0?'M':'L'}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+  const areaPath=`${linePath} L${coords[coords.length-1].x.toFixed(1)},${H-PB} L${coords[0].x.toFixed(1)},${H-PB} Z`;
+  const gridVals=[0,Math.round(maxC/2),maxC];
+  const tickStep=Math.max(1,Math.ceil(coords.length/5));
+  return `
+    <section class="panel" style="display:flex;flex-direction:column;justify-content:flex-start;gap:14px">
+      <div class="panel-head" style="margin-bottom:0">
+        <span class="panel-title">Activity Timeline</span>
+        <span class="meta mono">${pts[0].date} to ${pts[pts.length-1].date}</span>
+      </div>
+      <div class="chart-box" id="chartBox">
+        <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Activity timeline chart">
+          <defs>
+            <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.24"/>
+              <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.0"/>
+            </linearGradient>
+          </defs>
+          ${gridVals.map(v=>{
+            const y=PT+(1-v/maxC)*(H-PT-PB);
+            return `<line x1="${PL}" y1="${y}" x2="${W-PR}" y2="${y}" stroke="var(--line)" stroke-dasharray="3 4"/>
+              <text x="${PL-8}" y="${y+4}" text-anchor="end" fill="var(--mute)" font-size="10.5" font-family="var(--font-mono)">${v}</text>`;
+          }).join('')}
+          <path d="${areaPath}" fill="url(#areaGrad)"/>
+          <path d="${linePath}" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          ${coords.map(c=>`<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2" class="chart-pt" data-cd="${c.date}" data-cc="${c.count}" data-cp="${fmtPts(c.pts)}" data-cx="${(c.x/W*100).toFixed(1)}" data-cy="${(c.y/H*100).toFixed(1)}" style="cursor:pointer"/>`).join('')}
+          ${coords.map((c,i)=>{
+            const isLast=i===coords.length-1;
+            const showTick=isLast||(i%tickStep===0&&(coords.length-1-i)>=Math.max(2,Math.ceil(tickStep*0.65)));
+            return showTick?`<text x="${c.x.toFixed(1)}" y="${H-8}" text-anchor="${isLast?'end':i===0?'start':'middle'}" fill="var(--mute)" font-size="10" font-family="var(--font-mono)">${c.date.slice(5)}</text>`:'';
+          }).join('')}
+        </svg>
+        <div class="chart-tooltip" id="chartTip" hidden></div>
+      </div>
+    </section>
+  `;
+}
+
+/* Drop Card */
+function renderDropCard(n){
+  const dual=Boolean(n.img2);
+  const fitClass=dual?'dual':n.mediaFit==='cover'?'cover':'pad';
+  return `
+    <article class="drop-card">
+      <div class="drop-media ${fitClass}" style="background:${n.mediaBg||'#0F1E35'}">
+        ${imgTag(n.img,n.title,'',true)}
+        ${dual?imgTag(n.img2,n.title+' — Champion & Legend','',true):''}
+      </div>
+      <div class="drop-body">
+        <span class="drop-kicker">${esc(n.kicker||'Program Update')}</span>
+        <h3>${esc(n.title)}</h3>
+        <p>${esc(n.body)}</p>
+        <div class="drop-foot">
+          <span class="mono">${esc(n.date)}</span>
+          ${n.link?`<a href="${esc(n.link)}" target="_blank" rel="noopener noreferrer">${esc(n.linkLabel||'Official link')}</a>`:''}
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+/* Right-Side Tabbed Showcase Sheet */
+function renderHomeShowcasePanel(){
+  const tierMatch=RULES.tiers.find(t=>t[0]===homeCard);
+  let bodyHTML='';
+  if(tierMatch){
+    const [name,req,fallbackTotal]=tierMatch;
+    const info=GOOGLE_MEDIA.tiers[name];
+    const sp=tierSpots(name,fallbackTotal);
+    const low=sp.remaining!==null&&sp.pct<25;
+    bodyHTML=`
+      <div class="tier-stage">
+        <img class="tier-stage-emblem" src="${info.emblem}" alt="${esc(name)} emblem" referrerpolicy="no-referrer">
+        <img class="tier-stage-bag" src="${info.swag}" alt="${esc(name)} official swag collection" referrerpolicy="no-referrer">
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+          <h3 style="font-size:22px;font-weight:800">${esc(name)} Tier</h3>
+          <span class="mono" style="font-size:13px;font-weight:700;color:var(--accent)">${req}+ pts</span>
+        </div>
+        <div class="swag-spots">
+          <div class="swag-spots-row">
+            <span>Remaining spots</span>
+            <b>${sp.remaining!==null?sp.remaining.toLocaleString()+' / '+sp.total.toLocaleString():sp.total.toLocaleString()}</b>
+          </div>
+          <div class="prog-bar ${low?'':'green'}"><i style="width:${sp.pct}%"></i></div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-2);line-height:1.45">${esc(info.items)}</p>
+      </div>
+      <div class="showcase-links">
+        <button type="button" class="btn-link" data-route="SwagTiers">Compare tiers</button>
+        <button type="button" class="btn-link" data-route="PrizeRedemption">Waterfall rules</button>
+        <span class="meta mono" style="margin-left:auto">${esc(liveArcade.refreshedAt)}</span>
+      </div>
+    `;
+  }else{
+    bodyHTML=`
+      <div class="official-banner-frame">
+        <picture>
+          <source media="(max-width:639px)" srcset="${GOOGLE_MEDIA.bannerMobile}">
+          <img src="${GOOGLE_MEDIA.bannerDesktop}" alt="Google Skills Arcade 2026 official banner" referrerpolicy="no-referrer">
+        </picture>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="official-sync-row">
+          <strong>Official Portal Status</strong>
+          <button type="button" class="btn btn-sm" id="syncLiveBtn">${SVG.refresh(liveArcade.syncing)}${liveArcade.syncing?'Syncing…':'Sync Live'}</button>
+        </div>
+        <p class="showcase-notice">${esc(liveArcade.statusNotice)}</p>
+        <div class="meta mono live-status-meta"><span class="live-dot ${liveArcade.syncStatus==='live'?'is-live':''}" data-live-dot></span><span data-live-meta>${esc(formatLiveMeta())}</span></div>
+      </div>
+      <div class="showcase-links">
+        <a href="${esc(liveArcade.source)}" target="_blank" rel="noopener noreferrer">Official Arcade</a>
+        <a href="https://discuss.google.dev/t/google-skills-arcade-2026-prize-counter-update/347189" target="_blank" rel="noopener noreferrer">Prize Counter</a>
+        <button type="button" class="btn-link" data-route="News">All Drops</button>
+      </div>
+    `;
+  }
+  return `
+    <aside class="showcase-sheet">
+      <div class="utabs" role="tablist" aria-label="Live status and tier previews">
+        <button type="button" role="tab" aria-selected="${homeCard==='status'}" class="${homeCard==='status'?'is-active':''}" data-hcard="status">Status</button>
+        ${RULES.tiers.map(t=>`<button type="button" role="tab" aria-selected="${homeCard===t[0]}" class="${homeCard===t[0]?'is-active':''}" data-hcard="${esc(t[0])}">${esc(t[0])}</button>`).join('')}
+      </div>
+      <div class="showcase-body">${bodyHTML}</div>
+    </aside>
+  `;
+}
+
+/* Home — Editorial Open Canvas */
+function renderHome(){
+  return `
+    <section class="home-split">
+      <div class="home-left">
+        <span class="home-season">Arcade · 2026</span>
+        <h1>Count your Arcade score.</h1>
+        <p class="home-lead">Instant points, tier eligibility, and live swag spots.</p>
+
+        <div class="cmd-block">
+          <div class="url-row">
+            <div class="url-box">
+              <input id="url" type="url" placeholder="https://www.skills.google/public_profiles/..." aria-label="Public profile link" autocomplete="off" spellcheck="false">
+              <button type="button" class="paste-btn" id="pasteUrl">Paste</button>
+            </div>
+            <button type="button" class="btn btn-primary cmd-row-go" id="go">Calculate</button>
+          </div>
+          <div class="cmd-meta">
+            <span>skills.google · cloudskillsboost.google</span>
+            <button type="button" class="btn-link" data-route="FindUrl">Find URL</button>
+          </div>
+
+          <details class="alt-drawer" id="altDrawer">
+            <summary><span>Manual input</span><span class="chev">${SVG.chev}</span></summary>
+            <div class="alt-fields">
+              <input class="field" id="name" placeholder="Display name (optional)" aria-label="Your name">
+              <textarea class="field" id="paste" rows="3" placeholder="Select all text on your public profile page (Ctrl+A), copy, and paste including “Earned” dates…" aria-label="Profile page text"></textarea>
+              <div class="alt-btns">
+                <button type="button" class="btn btn-primary btn-sm" id="imp">Read Badges</button>
+                <button type="button" class="btn btn-sm" id="man">Manual Counts</button>
+                ${db.length?`<button type="button" class="btn btn-ghost btn-sm" data-route="Dashboard">Open Dashboard</button>`:''}
+              </div>
+              <div class="manual-grid" id="mf" hidden>
+                <input class="field" id="g" type="number" min="0" placeholder="Games" aria-label="Number of games">
+                <input class="field" id="s" type="number" min="0" placeholder="Skill badges" aria-label="Number of skill badges">
+                <button type="button" class="btn btn-primary btn-sm" id="ok">Save Counts</button>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="ledger-strip" aria-label="Live remaining spots by tier">
+          ${RULES.tiers.map(t=>{
+            const sp=tierSpots(t[0],t[2]);
+            const low=sp.remaining!==null && sp.pct<25;
+            const active=homeCard===t[0];
+            return `
+              <button type="button" class="ledger-cell ${active?'is-selected':''}" data-hcard="${esc(t[0])}" title="Preview ${esc(t[0])} tier">
+                <span class="ledger-lbl">${esc(t[0])}</span>
+                <span class="ledger-val ${low?'low':''}" ${sp.remaining!==null?`data-count="${sp.remaining}" data-comma="1"`:''}>${sp.remaining!==null?sp.remaining.toLocaleString():sp.total.toLocaleString()}</span>
+                <span class="ledger-sub">${t[1]}+ pts</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+
+      ${renderHomeShowcasePanel()}
+    </section>
+
+    <section class="section-band">
+      <div class="band-head">
+        <h2>Latest Drops</h2>
+        <button type="button" class="btn btn-sm" data-route="News">All updates</button>
+      </div>
+      <div class="drops-grid is-preview">
+        ${getOfficialNewsList().slice(0,3).map(renderDropCard).join('')}
+      </div>
+    </section>
+  `;
+}
+
+/* Drops & News */
+function renderNews(){
+  const allNotes=buildNotifications();
+  const isSwag=n=>/swag|stickers|pens|charger|polo|tumbler|techpack|lumisnap|mug|popup|backpack|jacket/i.test(n.kicker+' '+n.id);
+  const isForum=n=>Boolean(n.fromLive)||/^live-forum-/i.test(n.id)||/forum/i.test(n.kicker||'');
+  const filtered=allNotes.filter(n=>{
+    if(newsFilter==='swag')return isSwag(n);
+    if(newsFilter==='updates')return !isForum(n)&&!isSwag(n);
+    if(newsFilter==='forum')return isForum(n);
+    return true;
+  });
+  const counts={
+    all:allNotes.length,
+    swag:allNotes.filter(isSwag).length,
+    updates:allNotes.filter(n=>!isForum(n)&&!isSwag(n)).length,
+    forum:allNotes.filter(isForum).length
+  };
+  return `
+    <div class="page-head">
+      <div class="page-head-row">
+        <div>
+          <h1>Swag Drops</h1>
+        </div>
+        <button type="button" class="btn btn-sm" id="syncLiveBtn">${SVG.refresh(liveArcade.syncing)}${liveArcade.syncing?'Syncing…':'Sync Live'}</button>
+      </div>
+      <div class="utabs" role="tablist" aria-label="Filter announcements">
+        <button type="button" role="tab" class="${newsFilter==='all'?'is-active':''}" data-nfilter="all">All</button>
+        <button type="button" role="tab" class="${newsFilter==='swag'?'is-active':''}" data-nfilter="swag">Swag</button>
+        <button type="button" role="tab" class="${newsFilter==='updates'?'is-active':''}" data-nfilter="updates">Program</button>
+        <button type="button" role="tab" class="${newsFilter==='forum'?'is-active':''}" data-nfilter="forum">Forum</button>
+      </div>
+    </div>
+    ${filtered.length?`<div class="drops-grid">${filtered.map(renderDropCard).join('')}</div>`:`<section class="panel" style="text-align:center;padding:34px"><p class="meta">No announcements match this filter yet. Click Sync Live to fetch recent forum posts.</p></section>`}
+  `;
+}
+
+/* Dashboard — Architectural Scoreboard */
+function renderDashboard(){
+  const p=db[cur];
+  if(!p)return renderHome();
+  const c=calc(p);
+  const nx=RULES.tiers.find(t=>c.total<t[1]&&t[0]!==c.up);
+  const need=nx?fmtPts(nx[1]-c.total):0;
+  const nextPct=nx?Math.min(100,Math.round((c.total/nx[1])*100)):100;
+  const bonusTotal=fmtPts(c.bonus+c.bpts);
+  const all=p.badges.map((b,i)=>[b,i]).sort((a,b)=>(b[0].date||'').localeCompare(a[0].date||''));
+  const bCounts={all:all.length,game:0,skill:0,wmp:0,none:0};
+  all.forEach(([b])=>{if(bCounts[b.type]!=null)bCounts[b.type]++});
+  const q=(($('find')&&$('find').value)||'').toLowerCase().trim();
+  const filters=[['all','All'],['game','Game'],['skill','Skill'],['wmp','WMP'],['none','Other']];
+
+  let panelHTML='';
+  if(dashTab==='progress'){
+    const targetTier=nx||RULES.tiers[RULES.tiers.length-1];
+    const tInfo=GOOGLE_MEDIA.tiers[targetTier[0]];
+    const tsp=tierSpots(targetTier[0],targetTier[2]);
+    panelHTML=`
+      <div class="metric-ledger">
+        <div><span class="metric-lbl">Games</span><span class="metric-val game">${c.game}</span></div>
+        <div><span class="metric-lbl">Skills</span><span class="metric-val skill">${c.skill}</span></div>
+        <div><span class="metric-lbl">Work Meets Play</span><span class="metric-val">${c.w}</span></div>
+        <div><span class="metric-lbl">Bonus</span><span class="metric-val green">+${bonusTotal}</span></div>
+      </div>
+
+      <div class="dash-two-col">
+        <div class="dash-stack">
+          <section class="panel">
+            <div class="panel-head">
+              <span class="panel-title">Tier Progress</span>
+              <span class="meta"><b>${esc(currentTier(c))}</b></span>
+            </div>
+            <div class="tier-list">
+              ${RULES.tiers.map(t=>{
+                const done=c.total>=t[1], up=c.up===t[0];
+                const pct=Math.min(100,Math.round((c.total/t[1])*100));
+                const info=GOOGLE_MEDIA.tiers[t[0]];
+                const sp=tierSpots(t[0],t[2]);
+                const status=done?'Unlocked':up?'Upgraded':`${fmtPts(t[1]-c.total)} pts needed`;
+                return `
+                  <div class="tier-row">
+                    <span class="tier-node ${done?'done':up?'up':''}">${done?SVG.check:up?SVG.up:SVG.lock}</span>
+                    <div class="tier-body">
+                      <div class="tier-head">
+                        <span class="tier-name"><img src="${info.emblem}" alt="${esc(t[0])} icon" referrerpolicy="no-referrer">${esc(t[0])}</span>
+                        <span class="meta mono">${t[1]} pts · ${sp.remaining!==null?sp.remaining.toLocaleString()+' left':sp.total.toLocaleString()}</span>
+                      </div>
+                      <div class="prog-bar ${done?'green':up?'amber':''}"><i style="width:${done||up?100:pct}%"></i></div>
+                      <div class="tier-meta">
+                        <span style="color:${done?'var(--green)':up?'var(--amber)':'var(--ink-2)'}">${status}</span>
+                        <span></span>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <span class="panel-title">Build-a-thon</span>
+              <a class="btn-link" href="https://discuss.google.dev/t/arcade-build-a-thon-deploy-your-ai-agent-and-get-a-chance-to-win-7-arcade-points/416349" target="_blank" rel="noopener noreferrer">Event</a>
+            </div>
+            <div class="bat-strip">
+              <img class="bat-img" src="/assets/arcade-bot.png" alt="Arcade Build-a-thon AI Agent Robot">
+              <div>
+                <strong>AI Agent Bonus</strong>
+                <p>Up to +7 pts &amp; tier upgrade.</p>
+              </div>
+            </div>
+            <div class="toggle-pair" style="border-bottom:0;padding-bottom:0;margin-bottom:0">
+              <label class="toggle-row">
+                <span><strong>Completed</strong><small>+6 pts</small></span>
+                <span class="switch-wrap"><input type="checkbox" id="bat" ${p.bat?'checked':''}><span class="switch-track"></span></span>
+              </label>
+              <label class="toggle-row">
+                <span><strong>Shared</strong><small>+1 pt</small></span>
+                <span class="switch-wrap"><input type="checkbox" id="bats" ${p.bats?'checked':''}><span class="switch-track"></span></span>
+              </label>
+            </div>
+            <div class="bat-date">
+              <label for="bdate">Verification date</label>
+              <input class="field" type="date" id="bdate" value="${esc(p.bdate||'')}">
+            </div>
+            ${c.up?`<div class="upgrade-note">${esc(c.up)} upgrade active (${fmtPts(c.base)} pts pre-check).</div>`:''}
+          </section>
+        </div>
+
+        <div class="dash-stack">
+          <section class="panel">
+            <div class="panel-head">
+              <span class="panel-title">Facilitator Milestones</span>
+              <span class="meta mono">Jul 13 – Sep 14</span>
+            </div>
+            <div class="toggle-pair">
+              <label class="toggle-row">
+                <span><strong>Enrolled</strong><small>Milestones</small></span>
+                <span class="switch-wrap"><input type="checkbox" id="fac" ${p.fac?'checked':''}><span class="switch-track"></span></span>
+              </label>
+              <label class="toggle-row">
+                <span><strong>Bonus Task</strong><small>+10 pts</small></span>
+                <span class="switch-wrap switch-amber"><input type="checkbox" id="task" ${p.task?'checked':''}><span class="switch-track"></span></span>
+              </label>
+            </div>
+            <div class="mile-matrix">
+              ${RULES.miles.map(m=>{
+                const done=c.fg>=m[1]&&c.fs>=m[2];
+                const gp=Math.min(100,Math.round((Math.min(c.fg,m[1])/m[1])*100));
+                const sp=Math.min(100,Math.round((Math.min(c.fs,m[2])/m[2])*100));
+                return `
+                  <div class="mile-cell ${done?'is-done':''}">
+                    <div class="mile-head"><strong>${esc(m[0])}</strong><span>+${m[3]} pts</span></div>
+                    <div>
+                      <div class="mile-stat"><span>Games</span><b class="${c.fg>=m[1]?'ok':''}">${c.fg}/${m[1]}</b></div>
+                      <div class="prog-bar ${c.fg>=m[1]?'green':'game'}" style="height:5px"><i style="width:${gp}%"></i></div>
+                    </div>
+                    <div>
+                      <div class="mile-stat"><span>Skills</span><b class="${c.fs>=m[2]?'ok':''}">${c.fs}/${m[2]}</b></div>
+                      <div class="prog-bar ${c.fs>=m[2]?'green':''}" style="height:5px"><i style="width:${sp}%"></i></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <span class="panel-title">${nx?'Next':'Unlocked'}: ${esc(targetTier[0])}</span>
+              <button type="button" class="btn-link" data-dtab="swag">All tiers</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:16px">
+              <div style="width:116px;height:104px;border-radius:var(--r-sm);background:var(--stage);display:flex;align-items:center;justify-content:center;padding:8px;flex:0 0 auto;position:relative">
+                <img src="${tInfo.emblem}" alt="${esc(targetTier[0])} emblem" style="position:absolute;top:6px;left:6px;width:22px;height:22px;object-fit:contain" referrerpolicy="no-referrer">
+                <img src="${tInfo.swag}" alt="${esc(targetTier[0])} swag bundle" style="max-height:86px;max-width:100%;object-fit:contain" referrerpolicy="no-referrer">
+              </div>
+              <div style="min-width:0;flex:1;display:flex;flex-direction:column;gap:6px">
+                <div class="meta mono" style="color:var(--accent);font-weight:700">${targetTier[1]}+ pts · ${tsp.remaining!==null?tsp.remaining.toLocaleString()+' left':tsp.total.toLocaleString()}</div>
+                <p style="font-size:12.5px;color:var(--ink-2);line-height:1.45">${esc(tInfo.items)}</p>
+                <p style="font-size:12.5px;font-weight:700;color:${nx?'var(--ink)':'var(--green)'}">${nx?`${need} pts to go`:'All rewards unlocked'}</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    `;
+  }else if(dashTab==='analytics'){
+    panelHTML=`
+      <div class="analytics-grid">
+        <section class="panel" style="display:flex;flex-direction:column;justify-content:center">
+          <div class="panel-head">
+            <span class="panel-title">Badges Distribution</span>
+            <span class="meta mono">${p.badges.length} Total</span>
+          </div>
+          ${renderGauge(c.skill,c.game,c.w)}
+        </section>
+        ${renderHeatmapHTML(p)}
+        ${renderTimelineChart(p)}
+        <section class="panel">
+          <div class="panel-head">
+            <span class="panel-title">Score Breakdown</span>
+            <span class="meta mono"><b>${fmtPts(c.total)}</b> Total Pts</span>
+          </div>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead><tr><th>Category</th><th class="r">Badges</th><th class="r">Points</th></tr></thead>
+              <tbody>
+                <tr><td>Game Badges (1 pt)</td><td class="r">${c.game}</td><td class="r">${c.game}</td></tr>
+                <tr><td>Skill Badges (0.5 pt)</td><td class="r">${c.skill}</td><td class="r">${fmtPts(c.skill*0.5)}</td></tr>
+                <tr><td>Work Meets Play (1 pt)</td><td class="r">${c.w}</td><td class="r">${c.w}</td></tr>
+                <tr><td>WMP 6-Badge Bonus</td><td class="r">—</td><td class="r">${c.w>=6?1:0}</td></tr>
+                <tr><td>Facilitator Milestone</td><td class="r">—</td><td class="r">${c.mile}</td></tr>
+                <tr><td>Facilitator Bonus Task</td><td class="r">—</td><td class="r">${p.fac&&p.task?10:0}</td></tr>
+                <tr><td>Build-a-thon Bonus</td><td class="r">—</td><td class="r">${c.bpts}</td></tr>
+                <tr class="total-row"><td>Total Arcade Score</td><td class="r">${c.counted}</td><td class="r pts">${fmtPts(c.total)}</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    `;
+  }else if(dashTab==='badges'){
+    panelHTML=`
+      <section class="panel">
+        <div class="gallery-toolbar">
+          <div class="search-wrap">${SVG.search}<input class="field" id="find" placeholder="Search badges by title or date…" value="${esc(q)}" aria-label="Search badges"></div>
+          <div class="seg-bar" role="group" aria-label="Filter badges">
+            ${filters.map(([k,lbl])=>`<button type="button" class="seg-btn ${badgeFilter===k?'is-active':''}" data-bfilter="${k}">${lbl} (${bCounts[k]})</button>`).join('')}
+          </div>
+        </div>
+        <ul class="badge-grid" id="badgeGrid">
+          ${all.map(([b,i])=>{
+            const art=/^https:\/\//.test(b.img||'')
+              ?`<img src="${esc(b.img)}" alt="${esc(b.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=&quot;badge-fallback&quot;>${esc(initials(b.title))}</span>'">`
+              :`<span class="badge-fallback">${esc(initials(b.title))}</span>`;
+            return `<li class="b badge-card" data-btype="${esc(b.type)}">
+              <div class="badge-art">${art}</div>
+              <div class="badge-info">
+                <span class="badge-title" title="${esc(b.title)}">${esc(b.title)}</span>
+                <span class="badge-date mono">${b.date?esc(b.date):'Manual entry'}</span>
+              </div>
+              <button type="button" class="type-btn" data-i="${i}" data-type="${esc(b.type)}" aria-label="Change type for ${esc(b.title)}">${LABEL[b.type]}</button>
+            </li>`;
+          }).join('')}
+        </ul>
+        <p id="badgeEmpty" class="meta" style="text-align:center;padding:24px" hidden>No badges match your search or filter.</p>
+      </section>
+    `;
+  }else if(dashTab==='swag'){
+    panelHTML=`
+      <div class="tier-strip">
+        ${RULES.tiers.map(t=>{
+          const unlocked=c.total>=t[1]||c.up===t[0];
+          const info=GOOGLE_MEDIA.tiers[t[0]];
+          const sp=tierSpots(t[0],t[2]);
+          const low=sp.remaining!==null&&sp.pct<25;
+          return `<div class="swag-card ${unlocked?'is-unlocked':''}">
+            <div class="swag-art">
+              <img class="swag-emblem" src="${info.emblem}" alt="${esc(t[0])} emblem" referrerpolicy="no-referrer">
+              ${unlocked?`<div class="swag-check">${SVG.check}</div>`:''}
+              <img class="swag-bag" src="${info.swag}" alt="${esc(t[0])} official swag bundle" referrerpolicy="no-referrer">
+            </div>
+            <div class="swag-body">
+              <div class="swag-top">
+                <h3>${esc(t[0])}</h3>
+                <span class="swag-pts">${t[1]}+ pts</span>
+              </div>
+              <div class="swag-spots">
+                <div class="swag-spots-row">
+                  <span>Spots left</span>
+                  <b>${sp.remaining!==null?sp.remaining.toLocaleString()+' / '+sp.total.toLocaleString():sp.total.toLocaleString()}</b>
+                </div>
+                <div class="prog-bar ${low?'':'green'}"><i style="width:${sp.pct}%"></i></div>
+              </div>
+              <p style="font-size:12px;font-weight:700;color:${unlocked?'var(--green)':'var(--mute)'}">${unlocked?'Eligible at current score':`${fmtPts(t[1]-c.total)} pts needed`}</p>
+              <p class="swag-items">${esc(info.items)}</p>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  return `
+    <div class="dash-shell">
+      <section class="dash-scoreboard">
+        <div class="dash-id">
+          ${avatarHTML(p,'avatar-lg')}
+          <div class="dash-id-meta">
+            <h1>${esc(p.name)}</h1>
+            <div class="dash-id-sub">Since <b>${esc(p.since||'—')}</b> · <b>${esc(p.league||currentTier(c))}</b> · <span style="white-space:nowrap"><b>${c.counted}</b> counted</span></div>
+          </div>
+        </div>
+
+        <div class="dash-score">
+          <div class="dash-score-row">
+            <div class="score-big-wrap">
+              <span class="points-big num" data-count="${c.total}">${fmtPts(c.total)}</span>
+              <span class="points-unit">Pts</span>
+            </div>
+            <span class="meta">Includes <b>${bonusTotal}</b> bonus · <b>${esc(currentTier(c))}</b></span>
+          </div>
+          <div class="prog-bar ${nx?'':'green'}"><i style="width:${nextPct}%"></i></div>
+          <p class="meta">${nx?`<b>${need} pts</b> to ${esc(nx[0])}`:`<b>Legend Tier unlocked.</b>`}</p>
+        </div>
+
+        <div class="dash-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="openCertBtn">Certificate</button>
+          <button type="button" class="btn btn-sm" data-route="Home">Update</button>
+        </div>
+      </section>
+
+      <div class="dash-nav-row">
+        <nav class="utabs" role="tablist" aria-label="Dashboard sections">
+          <button type="button" role="tab" aria-selected="${dashTab==='progress'}" class="${dashTab==='progress'?'is-active':''}" data-dtab="progress">Progress</button>
+          <button type="button" role="tab" aria-selected="${dashTab==='analytics'}" class="${dashTab==='analytics'?'is-active':''}" data-dtab="analytics">Analytics</button>
+          <button type="button" role="tab" aria-selected="${dashTab==='badges'}" class="${dashTab==='badges'?'is-active':''}" data-dtab="badges">Badges (${all.length})</button>
+          <button type="button" role="tab" aria-selected="${dashTab==='swag'}" class="${dashTab==='swag'?'is-active':''}" data-dtab="swag">Swag Tiers</button>
+        </nav>
+      </div>
+
+      ${panelHTML}
+    </div>
+  `;
+}
+
+/* Leaderboard */
+function renderLeaderboard(){
+  if(!db.length)return `<section class="panel" style="text-align:center;padding:44px 24px"><h2>No profiles saved yet</h2><p class="meta" style="margin:8px 0 18px">Add a public Google Skills profile or paste profile text to populate the local Leaderboard.</p><button type="button" class="btn btn-primary" data-route="Home">Add Profile</button></section>`;
+  const rows=db.map((x,idx)=>({idx,p:x,c:calc(x)})).sort((a,b)=>{
+    if(lbSort==='badges')return b.c.counted-a.c.counted||b.c.total-a.c.total;
+    if(lbSort==='games')return b.c.game-a.c.game||b.c.total-a.c.total;
+    return b.c.total-a.c.total;
+  });
+  return `
+    <div class="page-head">
+      <div class="page-head-row">
+        <div>
+          <h1>Leaderboard</h1>
+        </div>
+        <div class="utabs" role="tablist" aria-label="Sort leaderboard">
+          <button type="button" role="tab" class="${lbSort==='points'?'is-active':''}" data-lbsort="points">Points</button>
+          <button type="button" role="tab" class="${lbSort==='badges'?'is-active':''}" data-lbsort="badges">Badges</button>
+          <button type="button" role="tab" class="${lbSort==='games'?'is-active':''}" data-lbsort="games">Games</button>
+        </div>
+      </div>
+    </div>
+    <section class="panel">
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead><tr><th>Rank</th><th>Participant</th><th>Tier</th><th class="r">Games</th><th class="r">Skills</th><th class="r">Counted</th><th class="r">Bonus</th><th class="r">Points</th></tr></thead>
+          <tbody>
+            ${rows.map((r,pos)=>`<tr class="${r.idx===cur?'is-cur':''}">
+              <td class="mono" style="font-weight:700;color:${pos===0?'var(--accent)':'var(--mute)'}">#${pos+1}</td>
+              <td>
+                <div style="display:flex;align-items:center;gap:9px">
+                  ${avatarHTML(r.p,'pill-avatar')}
+                  <button type="button" class="btn-link" style="color:var(--ink)" data-pick="${r.idx}">${esc(r.p.name)}</button>
+                </div>
+              </td>
+              <td><span style="font-weight:700;color:${currentTier(r.c)==='No tier yet'?'var(--mute)':'var(--green)'}">${esc(currentTier(r.c))}</span></td>
+              <td class="r">${r.c.game}</td>
+              <td class="r">${r.c.skill}</td>
+              <td class="r">${r.c.counted}</td>
+              <td class="r">${fmtPts(r.c.bonus+r.c.bpts)}</td>
+              <td class="r mono" style="font-weight:700;color:var(--accent);font-size:15px">${fmtPts(r.c.total)}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  `;
+}
+
+/* Guides */
+function renderResNav(){
+  return `<nav class="utabs" aria-label="Resource guides">
+    ${ROUTES_RESOURCES.map(([k,lbl])=>`<button type="button" class="${tab===k?'is-active':''}" data-route="${k}">${esc(lbl)}</button>`).join('')}
+  </nav>`;
+}
+function renderSwagTiers(){
+  const p=db[cur], c=p?calc(p):null;
+  return `
+    ${renderResNav()}
+    <div class="page-head">
+      <div class="page-head-row">
+        <div>
+          <h1>Swag Tiers</h1>
+        </div>
+        <button type="button" class="btn btn-sm" id="syncLiveBtn">${SVG.refresh(liveArcade.syncing)}${liveArcade.syncing?'Syncing…':'Sync Live'}</button>
+      </div>
+    </div>
+    <div class="tier-strip">
+      ${RULES.tiers.map(t=>{
+        const unlocked=c&&(c.total>=t[1]||c.up===t[0]);
+        const info=GOOGLE_MEDIA.tiers[t[0]];
+        const sp=tierSpots(t[0],t[2]);
+        return `<div class="swag-card ${unlocked?'is-unlocked':''}">
+          <div class="swag-art" style="height:178px">
+            <img class="swag-emblem" src="${info.emblem}" alt="${esc(t[0])} emblem" referrerpolicy="no-referrer">
+            ${unlocked?`<div class="swag-check">${SVG.check}</div>`:''}
+            <img class="swag-bag" style="max-height:148px" src="${info.swag}" alt="${esc(t[0])} official swag bundle" referrerpolicy="no-referrer">
+          </div>
+          <div class="swag-body">
+            <div class="swag-top">
+              <h3>${esc(t[0])}</h3>
+              <span class="swag-pts">${t[1]}+ pts</span>
+            </div>
+            <div class="swag-spots">
+              <div class="swag-spots-row">
+                <span>Spots left</span>
+                <b>${sp.remaining!==null?sp.remaining.toLocaleString()+' / '+sp.total.toLocaleString():sp.total.toLocaleString()}</b>
+              </div>
+              <div class="prog-bar ${sp.pct<25?'':'green'}"><i style="width:${sp.pct}%"></i></div>
+            </div>
+            <p class="swag-items">${esc(info.items)}</p>
+            ${c?`<p style="color:${unlocked?'var(--green)':'var(--accent)'};font-weight:700;font-size:12px">${unlocked?'Eligible at current score':`${fmtPts(t[1]-c.total)} pts needed`}</p>`:''}
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+  `;
+}
+function renderPointsSystem(){
+  return `
+    ${renderResNav()}
+    <div class="page-head">
+      <h1>Arcade Points System</h1>
+      <p>Exact scoring rules applied by BadgeOrbit for the 2026 Google Cloud Arcade season.</p>
+    </div>
+    <div class="grid-2">
+      <section class="panel">
+        <div class="panel-head"><span class="panel-title">Badge Scoring</span></div>
+        <div class="table-wrap">
+          <table class="tbl">
+            <tbody>
+              <tr><td>Game Badge (Level, Trivia, Base Camp, Special)</td><td class="r"><b>1 pt</b></td></tr>
+              <tr><td>Skill Badge</td><td class="r"><b>0.5 pt</b></td></tr>
+              <tr><td>Work Meets Play Badge</td><td class="r"><b>1 pt</b></td></tr>
+              <tr><td>All 6 Work Meets Play Bonus</td><td class="r"><b>+1 pt</b></td></tr>
+              <tr><td>Build-a-thon Agent Verified</td><td class="r"><b>+6 pts</b></td></tr>
+              <tr><td>Build-a-thon Social Share</td><td class="r"><b>+1 pt</b></td></tr>
+              <tr><td>Course / Deprecated / Retired Badges</td><td class="r"><b>0 pts</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><span class="panel-title">Facilitator Milestones</span></div>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th>Milestone</th><th class="r">Games</th><th class="r">Skills</th><th class="r">Bonus</th></tr></thead>
+            <tbody>
+              ${RULES.miles.map(m=>`<tr><td>${m[0]}</td><td class="r">${m[1]}</td><td class="r">${m[2]}</td><td class="r" style="color:var(--green);font-weight:700">+${m[3]} pts</td></tr>`).join('')}
+              <tr><td>Facilitator Bonus Task</td><td class="r">—</td><td class="r">—</td><td class="r" style="color:var(--amber);font-weight:700">+10 pts</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="meta" style="margin-top:12px">Only your highest completed milestone bonus counts. Active window: ${RULES.fStart} to ${RULES.fEnd}.</p>
+      </section>
+    </div>
+  `;
+}
+function renderPrizeRedemption(){
+  return `
+    ${renderResNav()}
+    <div class="page-head">
+      <h1>Prize Redemption &amp; Waterfall System</h1>
+      <p>Keep these prerequisites active so your points verify smoothly when Prize Counter 2026 opens.</p>
+    </div>
+    <div class="grid-3">
+      <div class="panel"><span class="meta mono">01</span><h3 style="margin:6px 0;font-size:18px">Use One Email</h3><p class="meta" style="font-size:13px">Keep your Google Skills Boost profile, Arcade enrollment, and Facilitator records under the same email.</p></div>
+      <div class="panel"><span class="meta mono">02</span><h3 style="margin:6px 0;font-size:18px">Keep Profile Public</h3><p class="meta" style="font-size:13px">Leave your public profile URL enabled during verification and Prize Counter distribution.</p></div>
+      <div class="panel"><span class="meta mono">03</span><h3 style="margin:6px 0;font-size:18px">Watch Official Inbox</h3><p class="meta" style="font-size:13px">Invites and prize codes are sent exclusively through official Google Cloud Arcade announcements and email.</p></div>
+    </div>
+    <section class="panel">
+      <div class="panel-head">
+        <span class="panel-title">Live Waterfall Tier Capacities</span>
+        <span class="meta mono">Updated ${esc(liveArcade.refreshedAt)}</span>
+      </div>
+      <div class="grid-4">
+        ${[...RULES.tiers].reverse().map(t=>{
+          const info=GOOGLE_MEDIA.tiers[t[0]];
+          const sp=tierSpots(t[0],t[2]);
+          const pct=sp.remaining!==null?Math.max(4,Math.round((sp.remaining/sp.total)*100)):100;
+          return `<div style="display:flex;align-items:center;gap:12px">
+            <img src="${info.emblem}" alt="${esc(t[0])}" style="width:36px;height:36px;object-fit:contain;flex:none" referrerpolicy="no-referrer">
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:5px">
+              <strong style="font-size:13.5px">${t[0]} · ${t[1]}+ pts</strong>
+              <div class="prog-bar ${pct<25?'':'green'}" style="height:6px"><i style="width:${pct}%"></i></div>
+              <span class="meta mono">${sp.remaining!==null?sp.remaining.toLocaleString()+' / '+sp.total.toLocaleString()+' left':sp.total.toLocaleString()+' spots'}</span>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    </section>
+  `;
+}
+function renderProgramDates(){
+  return `
+    ${renderResNav()}
+    <div class="page-head">
+      <h1>2026 Program Dates</h1>
+      <p>Official date windows validated by BadgeOrbit when calculating season and milestone points.</p>
+    </div>
+    <div class="grid-2">
+      <div class="panel">
+        <span class="meta">Annual Season</span>
+        <h3 style="margin:6px 0;font-size:20px">Google Cloud Arcade 2026</h3>
+        <p class="mono" style="font-size:17px;font-weight:700;color:var(--accent)">${RULES.start} to ${RULES.end}</p>
+        <p class="meta" style="margin-top:8px;font-size:13px">Game, Skill, and Work Meets Play badges earned inside this range contribute to your 2026 score.</p>
+      </div>
+      <div class="panel">
+        <span class="meta">Facilitator Cohort</span>
+        <h3 style="margin:6px 0;font-size:20px">Milestone Qualifying Window</h3>
+        <p class="mono" style="font-size:17px;font-weight:700;color:var(--green)">${RULES.fStart} to ${RULES.fEnd}</p>
+        <p class="meta" style="margin-top:8px;font-size:13px">Only badges earned during this window count toward Milestones 1–3 and Ultimate.</p>
+      </div>
+    </div>
+  `;
+}
+function renderFindUrl(){
+  return `
+    ${renderResNav()}
+    <div class="page-head">
+      <h1>Find Your Public Profile URL</h1>
+      <p>Enable public profile sharing on Google Skills in four quick steps.</p>
+    </div>
+    <div class="grid-2">
+      <div class="panel"><span class="meta mono">01</span><h3 style="margin:6px 0;font-size:18px">Open Profile Settings</h3><p class="meta" style="font-size:13px">Sign in to Google Skills, open your top-right avatar menu, and select Profile.</p></div>
+      <div class="panel"><span class="meta mono">02</span><h3 style="margin:6px 0;font-size:18px">Make Profile Public</h3><p class="meta" style="font-size:13px">Enable public visibility so your earned badges and dates appear without signing in.</p></div>
+      <div class="panel"><span class="meta mono">03</span><h3 style="margin:6px 0;font-size:18px">Copy the URL</h3><p class="meta" style="font-size:13px">Copy the full address containing <code>/public_profiles/</code> and your 36-character UUID.</p></div>
+      <div class="panel"><span class="meta mono">04</span><h3 style="margin:6px 0;font-size:18px">Calculate or Paste Text</h3><p class="meta" style="font-size:13px">Paste the link on Overview, or select all visible text on your profile page and paste directly.</p></div>
+    </div>
+    <div><button type="button" class="btn btn-primary" data-route="Home">Back to Calculator</button></div>
+  `;
+}
+function renderWhatsChanging(){
+  return `
+    ${renderResNav()}
+    <div class="page-head">
+      <h1>What's Changing in 2026</h1>
+      <p>Key program updates reflected inside BadgeOrbit's scoring engine.</p>
+    </div>
+    <div class="grid-2">
+      <div class="panel"><span class="meta mono">01</span><h3 style="margin:6px 0;font-size:18px">Build-a-thon Tier Upgrade</h3><p class="meta" style="font-size:13px">Points held prior to your Build-a-thon verification date determine upgrades: 18–49 pts upgrades to Trooper; 55–74 upgrades to Ranger.</p></div>
+      <div class="panel"><span class="meta mono">02</span><h3 style="margin:6px 0;font-size:18px">Course &amp; Retired Exclusion</h3><p class="meta" style="font-size:13px">Completion courses, Sprints, and retired Certification Zone badges are flagged Not counted, with manual override on any badge.</p></div>
+      <div class="panel"><span class="meta mono">03</span><h3 style="margin:6px 0;font-size:18px">Work Meets Play Bonus</h3><p class="meta" style="font-size:13px">Each Work Meets Play badge earns 1 pt, plus an extra +1 pt bonus once 6 or more are completed.</p></div>
+      <div class="panel"><span class="meta mono">04</span><h3 style="margin:6px 0;font-size:18px">Single Unified Prize Counter</h3><p class="meta" style="font-size:13px">Points earned across 2026 accumulate toward the unified year-end Prize Counter with live Waterfall tier capacities.</p></div>
+    </div>
+  `;
+}
+
+/* Main Render */
+let lastTab='';
+function render(){
+  updateThemeIcon();
+  renderChrome();
+  const v=$('view');
+  const map={
+    Home:renderHome,
+    Dashboard:renderDashboard,
+    News:renderNews,
+    Leaderboard:renderLeaderboard,
+    PrizeRedemption:renderPrizeRedemption,
+    SwagTiers:renderSwagTiers,
+    FindUrl:renderFindUrl,
+    PointsSystem:renderPointsSystem,
+    ProgramDates:renderProgramDates,
+    WhatsChanging:renderWhatsChanging
+  };
+  const tabChanged=lastTab!==tab;
+  if(tabChanged){
+    v.style.animation='none';
+    void v.offsetWidth;
+    v.style.animation='';
+    lastTab=tab;
+  }
+  v.innerHTML=(map[tab]||renderHome)();
+  wireViewHandlers();
+  updateScrollEffects();
+  if(tabChanged){
+    document.querySelectorAll('[data-count]').forEach(animateCount);
+  }
+}
+
+function wireViewHandlers(){
+  if($('syncLiveBtn'))$('syncLiveBtn').onclick=()=>fetchLiveArcade(true);
+  if($('pasteUrl')){
+    $('pasteUrl').onclick=async()=>{
+      const btn=$('pasteUrl');
+      if(!navigator.clipboard||!navigator.clipboard.readText)return say('Paste your link directly into the URL field.');
+      try{
+        const t=(await navigator.clipboard.readText()).trim();
+        if(t){
+          $('url').value=t;$('url').focus();
+          btn.textContent='Pasted';btn.classList.add('is-confirmed');
+          setTimeout(()=>{if(btn){btn.textContent='Paste';btn.classList.remove('is-confirmed')}},1600);
+          say('Link pasted. Click Calculate.');
+        }else say('Clipboard is empty.');
+      }catch(e){say('Clipboard blocked. Paste with Ctrl+V or long-press.')}
+    };
+  }
+  if($('go')){
+    $('go').onclick=async()=>{
+      const url=$('url').value.trim();
+      if(!/public_profiles\/[0-9a-f-]{36}/i.test(url))return say('That isn’t a public profile link. It should contain /public_profiles/ and a long ID.','err');
+      say('Loading profile…');
+      try{
+        const r=await fetch('api/profile?url='+encodeURIComponent(url));
+        const d=await r.json();
+        if(!r.ok)return say(d.error||'Couldn’t load that profile.','err');
+        const badges=parse(d.text);
+        if(!badges.length)return say('No badges found. Check that the profile is public, or paste the page text.','err');
+        badges.forEach(b=>b.img=(d.images||{})[b.title]);
+        add({...details(d.text),avatar:d.avatar,url,name:d.name||($('name')&&$('name').value)||'Profile '+(db.length+1),badges});
+      }catch(e){
+        say(location.protocol=='file:'?'Links don’t work from a file. Run server.py, then open http://localhost:8000.':'Couldn’t load from the link. Paste your profile page text below instead.','err');
+      }
+    };
+  }
+  if($('imp')){
+    $('imp').onclick=()=>{
+      const badges=parse($('paste').value);
+      if(!badges.length)return say('No badges found. Copy the whole profile page, including the “Earned” dates.','err');
+      add({...details($('paste').value),name:($('name').value.trim())||'Profile '+(db.length+1),badges});
+    };
+  }
+  if($('man'))$('man').onclick=()=>{$('mf').hidden=false};
+  if($('ok')){
+    $('ok').onclick=()=>{
+      const mk=(n,type,t)=>Array.from({length:Math.min(500,+n||0)},(_,i)=>({title:t+' '+(i+1),date:'',type}));
+      add({name:($('name').value.trim())||'Manual '+(db.length+1),badges:[...mk($('g').value,'game','Game'),...mk($('s').value,'skill','Skill badge')]});
+    };
+  }
+
+  if($('find')){
+    const applyBadgeFilters=()=>{
+      const term=$('find').value.toLowerCase().trim();
+      let shown=0;
+      document.querySelectorAll('.b').forEach(x=>{
+        const typeOk=badgeFilter==='all'||x.dataset.btype===badgeFilter;
+        const textOk=!term||x.textContent.toLowerCase().includes(term);
+        x.style.display=typeOk&&textOk?'':'none';
+        if(typeOk&&textOk)shown++;
+      });
+      const emp=$('badgeEmpty');if(emp)emp.hidden=shown>0;
+    };
+    $('find').oninput=applyBadgeFilters;
+    applyBadgeFilters();
+  }
+
+  const hmGrid=$('hmGrid');
+  if(hmGrid){
+    const updateTip=e=>{
+      const cell=e.target.closest('[data-hmd]');
+      if(cell&&$('hmTip')){
+        const cnt=+cell.dataset.hmc;
+        $('hmTip').textContent=`${cell.dataset.hmd}: ${cnt} ${cnt===1?'badge':'badges'}`;
+      }
+    };
+    hmGrid.onmouseover=updateTip;
+    hmGrid.onclick=updateTip;
+  }
+
+  const cBox=$('chartBox'), cTip=$('chartTip');
+  if(cBox&&cTip){
+    cBox.querySelectorAll('.chart-pt').forEach(pt=>{
+      const show=()=>{
+        cTip.hidden=false;
+        cTip.style.left=pt.dataset.cx+'%';
+        cTip.style.top=pt.dataset.cy+'%';
+        cTip.innerHTML=`<strong>${pt.dataset.cd}</strong><span>+${pt.dataset.cc} ${+pt.dataset.cc===1?'badge':'badges'} · +${pt.dataset.cp} pts</span>`;
+      };
+      pt.addEventListener('mouseenter',show);
+      pt.addEventListener('click',show);
+    });
+    cBox.addEventListener('mouseleave',()=>{cTip.hidden=true});
+  }
+
+  if($('openCertBtn'))$('openCertBtn').onclick=openCertificate;
+}
+
+function add(p){
+  const i=db.findIndex(x=>p.url?x.url===p.url:x.name===p.name);
+  if(i>-1){
+    const old=db[i];
+    ['fac','task','bat','bats','bdate'].forEach(k=>p[k]=old[k]);
+    p.badges.forEach(b=>{const o=old.badges.find(x=>x.title===b.title);if(o)b.type=o.type});
+    db[i]=p;cur=i;
+  }else{
+    cur=db.push(p)-1;
+  }
+  hmMonth=null;
+  save();say(`Saved ${p.badges.length} badges for ${p.name}.`,'ok');tab='Dashboard';dashTab='progress';render();window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* Showcase Certificate PNG — Chalk Paper & Signal Vermilion */
+function drawCertificate(){
+  const p=db[cur];if(!p)return;
+  const c=calc(p);
+  const canvas=$('certCanvas'),ctx=canvas.getContext('2d');
+  const W=1200,H=675;
+  ctx.clearRect(0,0,W,H);
+
+  ctx.fillStyle='#F7F7F4';ctx.fillRect(0,0,W,H);
+  ctx.save();
+  ctx.beginPath();ctx.roundRect(30,30,W-60,H-60,16);ctx.clip();
+  ctx.fillStyle='#FFFFFF';ctx.fillRect(30,30,W-60,H-60);
+  ctx.fillStyle='#D1381F';ctx.fillRect(30,30,W-60,10);
+  ctx.restore();
+  ctx.beginPath();ctx.roundRect(30,30,W-60,H-60,16);
+  ctx.strokeStyle='#C2C2BA';ctx.lineWidth=2;ctx.stroke();
+
+  ctx.fillStyle='#111110';ctx.font='800 32px "Bricolage Grotesque","DM Sans",sans-serif';
+  ctx.fillText('BadgeOrbit',84,112);
+  ctx.fillStyle='#D1381F';ctx.fillText('.',84+ctx.measureText('BadgeOrbit').width+1,112);
+  ctx.fillStyle='#62625B';ctx.font='600 14px "IBM Plex Mono",monospace';
+  ctx.fillText('GOOGLE CLOUD ARCADE · 2026 ACHIEVEMENT LEDGER',84,146);
+
+  ctx.fillStyle='#D1381F';ctx.font='700 14px "IBM Plex Mono",monospace';
+  ctx.fillText('OFFICIAL SUMMARY',84,224);
+  ctx.fillStyle='#111110';ctx.font='800 58px "Bricolage Grotesque","DM Sans",sans-serif';
+  const nm=p.name.length>22?p.name.slice(0,22)+'…':p.name;
+  ctx.fillText(nm,84,292);
+
+  const tier=currentTier(c);
+  ctx.fillStyle='#373733';ctx.font='500 22px "DM Sans",sans-serif';
+  ctx.fillText(`Current Eligibility: ${tier}`,84,340);
+
+  const stats=[
+    ['TOTAL POINTS',`${fmtPts(c.total)} Pts`,'#D1381F'],
+    ['BADGES COUNTED',`${c.counted}`,'#111110'],
+    ['BONUS POINTS',`+${fmtPts(c.bonus+c.bpts)} Pts`,'#166534']
+  ];
+  stats.forEach((st,i)=>{
+    const x=84+i*344,y=402,w=318,h=136;
+    ctx.fillStyle='#F7F7F4';
+    ctx.beginPath();ctx.roundRect(x,y,w,h,10);ctx.fill();
+    ctx.strokeStyle='#DFDFD9';ctx.lineWidth=1.5;ctx.stroke();
+    ctx.fillStyle='#62625B';ctx.font='600 13px "IBM Plex Mono",monospace';
+    ctx.fillText(st[0],x+24,y+44);
+    ctx.fillStyle=st[2];ctx.font='800 44px "Bricolage Grotesque","DM Sans",sans-serif';
+    ctx.fillText(st[1],x+24,y+102);
+  });
+
+  const dates=p.badges.map(b=>b.date).filter(Boolean).sort();
+  const range=dates.length?`${dates[0]} to ${dates[dates.length-1]}`:`${RULES.start} to ${RULES.end}`;
+  ctx.fillStyle='#62625B';ctx.font='500 14px "IBM Plex Mono",monospace';
+  ctx.fillText(`Activity range: ${range}`,84,598);
+  ctx.textAlign='right';ctx.fillText('Generated locally in BadgeOrbit',W-84,598);ctx.textAlign='left';
+}
+function openCertificate(){
+  $('certStatus').textContent='';
+  $('certModal').hidden=false;
+  drawCertificate();
+}
+$('certClose').onclick=()=>{$('certModal').hidden=true};
+$('certModal').onclick=e=>{if(e.target===$('certModal'))$('certModal').hidden=true};
+$('downloadCert').onclick=()=>{
+  const p=db[cur];if(!p)return;
+  const link=document.createElement('a');
+  link.download=`${p.name.replace(/[^a-z0-9]+/gi,'-').toLowerCase()}-arcade-certificate.png`;
+  link.href=$('certCanvas').toDataURL('image/png');
+  link.click();
+  $('certStatus').textContent='Certificate PNG downloaded.';
+};
+$('copyCaption').onclick=async()=>{
+  const p=db[cur];if(!p)return;
+  const c=calc(p),b=$('copyCaption');
+  const txt=`My Google Cloud Arcade 2026 progress: ${fmtPts(c.total)} pts, ${c.counted} counted badges, eligible for ${currentTier(c)}! Tracked with BadgeOrbit.`;
+  try{
+    await navigator.clipboard.writeText(txt);
+    $('certStatus').textContent='Caption copied to clipboard.';
+    const prev=b.textContent;
+    b.textContent='Copied';b.classList.add('is-confirmed');
+    setTimeout(()=>{b.textContent=prev;b.classList.remove('is-confirmed')},1600);
+  }catch(e){$('certStatus').textContent='Select & copy: '+txt}
+};
+
+/* Global Navigation & Events */
+const closeDrawer=()=>{
+  $('drawer').classList.remove('open');
+  $('backdrop').classList.remove('open');
+  $('menuBtn').setAttribute('aria-expanded','false');
+};
+const openDrawer=()=>{
+  $('drawer').classList.add('open');
+  $('backdrop').classList.add('open');
+  $('menuBtn').setAttribute('aria-expanded','true');
+  $('profileDropdown').hidden=true;
+  $('notifPanel').hidden=true;
+};
+$('menuBtn').onclick=openDrawer;
+$('drawerClose').onclick=closeDrawer;
+$('backdrop').onclick=closeDrawer;
+
+$('profilePill').onclick=e=>{
+  e.stopPropagation();
+  const dd=$('profileDropdown');
+  dd.hidden=!dd.hidden;
+  $('profilePill').setAttribute('aria-expanded',String(!dd.hidden));
+  $('notifPanel').hidden=true;
+};
+$('notifBtn').onclick=e=>{
+  e.stopPropagation();
+  const np=$('notifPanel');
+  np.hidden=!np.hidden;
+  $('notifBtn').setAttribute('aria-expanded',String(!np.hidden));
+  $('profileDropdown').hidden=true;
+  if(!np.hidden){
+    const sig=buildNotifications().map(n=>n.id+':'+n.title).join('|');
+    try{localStorage.orbitNotifSeen=sig}catch(err){}
+    $('notifCount').hidden=true;
+  }
+};
+$('notifClose').onclick=()=>{$('notifPanel').hidden=true};
+
+document.addEventListener('click',e=>{
+  const routeBtn=e.target.closest('[data-route]');
+  if(routeBtn){
+    tab=routeBtn.dataset.route;
+    closeDrawer();
+    $('profileDropdown').hidden=true;
+    $('notifPanel').hidden=true;
+    say('');
+    render();
+    window.scrollTo({top:0,behavior:'smooth'});
+    return;
+  }
+  const sw=e.target.closest('[data-switch]');
+  if(sw){
+    cur=+sw.dataset.switch;hmMonth=null;tab='Dashboard';
+    $('profileDropdown').hidden=true;
+    render();
+    return;
+  }
+  if(e.target.closest('#delProfileBtn')){
+    if(!sure){sure=true;renderChrome();setTimeout(()=>{sure=false;renderChrome()},3200);return}
+    db.splice(cur,1);cur=0;sure=false;hmMonth=null;save();
+    $('profileDropdown').hidden=true;
+    if(!db.length)tab='Home';
+    say('Profile removed.');render();
+    return;
+  }
+  const star=e.target.closest('[data-star]');
+  if(star){
+    try{localStorage.orbitRate=star.dataset.star}catch(err){}
+    renderChrome();
+    return;
+  }
+  if(!e.target.closest('#profileMenuWrap'))$('profileDropdown').hidden=true;
+  if(!e.target.closest('#notifPanel')&&!e.target.closest('#notifBtn'))$('notifPanel').hidden=true;
+});
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    closeDrawer();
+    $('profileDropdown').hidden=true;
+    $('notifPanel').hidden=true;
+    $('certModal').hidden=true;
+  }
+});
+
+$('view').addEventListener('click',e=>{
+  const hc=e.target.closest('[data-hcard]');
+  if(hc){homeCard=hc.dataset.hcard;render();return}
+  const dt=e.target.closest('[data-dtab]');
+  if(dt){dashTab=dt.dataset.dtab;render();return}
+  const nf=e.target.closest('[data-nfilter]');
+  if(nf){newsFilter=nf.dataset.nfilter;render();return}
+  const ls=e.target.closest('[data-lbsort]');
+  if(ls){lbSort=ls.dataset.lbsort;render();return}
+  const fb=e.target.closest('[data-bfilter]');
+  if(fb){badgeFilter=fb.dataset.bfilter;render();return}
+  const pk=e.target.closest('[data-pick]');
+  if(pk){cur=+pk.dataset.pick;hmMonth=null;tab='Dashboard';render();window.scrollTo({top:0,behavior:'smooth'});return}
+  const hm=e.target.closest('[data-hm-step]');
+  if(hm&&db[cur]){
+    const months=getMonthList(db[cur]);
+    const idx=months.indexOf(hmMonth);
+    const next=idx+Number(hm.dataset.hmStep);
+    if(next>=0&&next<months.length){hmMonth=months[next];render()}
+    return;
+  }
+  const btn=e.target.closest('button[data-i]');
+  if(btn&&db[cur]){
+    const i=btn.dataset.i,b=db[cur].badges[i];
+    b.type=NEXT[b.type];
+    btn.textContent=LABEL[b.type];
+    btn.dataset.type=b.type;
+    const row=btn.closest('.b');if(row)row.dataset.btype=b.type;
+    save();
+    render();
+  }
+});
+
+$('view').addEventListener('change',e=>{
+  const k=e.target.id;
+  if(['fac','task','bat','bats','bdate'].includes(k)&&db[cur]){
+    db[cur][k]=k==='bdate'?e.target.value:e.target.checked;
+    save();render();
+  }
+});
+
+const root=document.documentElement;
+try{root.dataset.theme=localStorage.orbitT||'light'}catch(e){root.dataset.theme='light'}
+$('theme').onclick=()=>{
+  root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
+  try{localStorage.orbitT=root.dataset.theme}catch(e){}
+  updateThemeIcon();
+};
+
+const reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let scrollRaf=0;
+function updateScrollEffects(){
+  scrollRaf=0;
+  const y=window.scrollY||0;
+  const doc=document.documentElement;
+  const maxScroll=Math.max(1,doc.scrollHeight-window.innerHeight);
+  doc.style.setProperty('--scroll-prog',Math.min(1,Math.max(0,y/maxScroll)).toFixed(4));
+  const tb=document.querySelector('.topbar');
+  if(tb)tb.classList.toggle('is-scrolled',y>10);
+  const topBtn=$('toTopBtn');
+  if(topBtn)topBtn.classList.toggle('is-shown',y>400);
+}
+window.addEventListener('scroll',()=>{if(!scrollRaf)scrollRaf=requestAnimationFrame(updateScrollEffects)},{passive:true});
+window.addEventListener('resize',()=>{if(!scrollRaf)scrollRaf=requestAnimationFrame(updateScrollEffects)},{passive:true});
+if($('toTopBtn'))$('toTopBtn').onclick=()=>window.scrollTo({top:0,behavior:reducedMotion?'auto':'smooth'});
+
+function animateCount(el){
+  if(!el||el.dataset.counted==='1')return;
+  el.dataset.counted='1';
+  const raw=parseFloat(el.dataset.count);
+  if(Number.isNaN(raw))return;
+  const useComma=el.dataset.comma==='1';
+  const isFloat=Math.abs(raw%1)>0.001;
+  const format=v=>useComma?Math.round(v).toLocaleString():isFloat?(Math.round(v*10)/10).toString().replace(/\.0$/,''):Math.round(v).toString();
+  if(reducedMotion){el.textContent=format(raw);return}
+  const dur=480,t0=performance.now();
+  const step=now=>{
+    const p=Math.min(1,(now-t0)/dur);
+    const ease=1-Math.pow(1-p,3);
+    el.textContent=format(raw*ease);
+    if(p<1)requestAnimationFrame(step);
+    else el.textContent=format(raw);
+  };
+  requestAnimationFrame(step);
+}
+
+render();
+fetchLiveArcade(false);
+startLiveStream();
+</script>
+</body>
+</html>

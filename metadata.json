@@ -1,0 +1,6 @@
+{
+  "name": "BadgeOrbit",
+  "description": "Google Skills Arcade points tracker. Load or paste your public profile to see points, prize tiers, badges and facilitator milestones.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

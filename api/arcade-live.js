@@ -1,0 +1,277 @@
+// Real-time multi-source sync from go.skills.google/arcade & discuss.google.dev
+const crypto = require('crypto');
+
+const ARCADE_URL = 'https://go.skills.google/arcade?utm_source=qwiklabs&utm_medium=lp&utm_campaign=old-site';
+const FORUM_FEEDS = [
+  'https://discuss.google.dev/tag/learning/l/latest.json',
+  'https://discuss.google.dev/search.json?q=%40Yugali%20arcade%20order%3Alatest',
+  'https://discuss.google.dev/search.json?q=google%20skills%20arcade%202026%20order%3Alatest',
+  'https://discuss.google.dev/search.json?q=build-a-thon%20order%3Alatest'
+];
+
+const OFFICIAL_AUTHORS = new Set(['yugali', 'arcade_team', 'google_cloud', 'qwiklabs']);
+const OFFICIAL_TITLE_RE = /(swag\s*drop|fade\s*to\s*black|prize\s*counter|arcade\s*build-a-thon|build-a-thon\s*(?:giveaway|faq)|google\s*skills\s*arcade|agents\s*for\s*impact|riding\s*the\s*waterfall|facilitator\s*2026|new\s*address|arcade\s*2026)/i;
+const BROAD_TOPIC_RE = /(arcade|swag|prize\s*counter|build-a-thon|waterfall|facilitator|agents\s*for\s*impact|skills\s*arcade)/i;
+const USER_HELP_RE = /(unable\s+to|cannot|can't|help\s+me|issue\s+with|problem\s+with|error|not\s+received|missing\s+points|didn't\s+receive|doubt|please\s+help|learning\s+skills|\?$)/i;
+
+const TTL_MS = 10 * 1000;
+const DETAIL_TTL_MS = 5 * 60 * 1000;
+
+let cache = { ts: 0, data: null };
+let inflight = null;
+const topicCache = new Map();
+
+function unescapeHtml(s) {
+  return String(s || '')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&rsquo;/g, "'")
+    .replace(/&lsquo;/g, "'")
+    .replace(/&mdash;/g, '—')
+    .replace(/&ndash;/g, '–')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
+}
+
+function stripTags(s) {
+  return unescapeHtml(String(s || '').replace(/<[^>]+>/g, ' '))
+    .replace(/\s+/g, ' ')
+    .replace(/\s+([.,!?;:])/g, '$1')
+    .trim();
+}
+
+function truncateWords(s, max = 185) {
+  const clean = String(s || '').trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max);
+  const sp = cut.lastIndexOf(' ');
+  return (sp > 90 ? cut.slice(0, sp) : cut).replace(/[.,;:\-\s]+$/, '') + '…';
+}
+
+function inferKicker(title) {
+  const t = String(title || '');
+  if (/swag\s*drop/i.test(t)) return 'Swag Drop';
+  if (/build-a-thon/i.test(t)) return 'Build-a-thon';
+  if (/fade\s*to\s*black|prize\s*counter|new\s*address/i.test(t)) return 'Official Update';
+  if (/agents\s*for\s*impact|hackathon/i.test(t)) return 'Hackathon';
+  if (/waterfall|facilitator|faq/i.test(t)) return 'Program Guide';
+  return 'Live Update';
+}
+
+function extractFirstContentImage(cooked, fallbackImageUrl) {
+  if (fallbackImageUrl && /^https:\/\//i.test(fallbackImageUrl) && !/emoji\.discourse-cdn\.com|avatar|user_avatar/i.test(fallbackImageUrl)) {
+    return fallbackImageUrl;
+  }
+  const matches = [...String(cooked || '').matchAll(/<img[^>]+src="([^"]+)"[^>]*>/gi)];
+  for (const m of matches) {
+    const src = m[1];
+    if (!/^https:\/\//i.test(src)) continue;
+    if (/emoji\.discourse-cdn\.com|user_avatar|letter_avatar|gravatar/i.test(src)) continue;
+    return src;
+  }
+  return '';
+}
+
+function computeVersion(tiers, refreshedAt, statusNotice, forumTopics) {
+  const sig = JSON.stringify({
+    tiers,
+    refreshedAt,
+    statusNotice,
+    topics: forumTopics.map(t => [t.id, t.createdAt, t.title, t.img || '', (t.excerpt || '').slice(0, 60)])
+  });
+  return crypto.createHash('sha1').update(sig).digest('hex').slice(0, 16);
+}
+
+async function fetchJsonSafe(url, headers, timeoutMs = 8000) {
+  const r = await fetch(url, {
+    headers: { ...headers, 'Cache-Control': 'no-cache', Pragma: 'no-cache' },
+    signal: AbortSignal.timeout(timeoutMs)
+  });
+  if (!r.ok) return null;
+  return r.json();
+}
+
+async function hydrateTopic(topic, headers) {
+  const id = topic.id;
+  const cached = topicCache.get(id);
+  const now = Date.now();
+  const stamp = String(topic.last_posted_at || topic.bumped_at || topic.created_at || '');
+
+  if (cached && cached.stamp === stamp && now - cached.ts < DETAIL_TTL_MS) {
+    return cached.data;
+  }
+
+  let detail = null;
+  try {
+    detail = await fetchJsonSafe(`https://discuss.google.dev/t/${id}.json`, headers, 7000);
+  } catch (_) {}
+
+  if (!detail) {
+    return cached ? cached.data : {
+      id,
+      title: topic.title,
+      date: String(topic.created_at || '').slice(0, 10),
+      createdAt: String(topic.created_at || ''),
+      updatedAt: stamp,
+      author: '',
+      staff: false,
+      kicker: inferKicker(topic.title),
+      img: topic.image_url && !/emoji/i.test(topic.image_url) ? topic.image_url : '',
+      excerpt: '',
+      url: `https://discuss.google.dev/t/${topic.slug || 'topic'}/${id}`
+    };
+  }
+
+  const p0 = (detail.post_stream && detail.post_stream.posts && detail.post_stream.posts[0]) || {};
+  const author = String((p0.username || (detail.details && detail.details.created_by && detail.details.created_by.username)) || '');
+  const staff = Boolean(p0.staff || p0.admin || p0.moderator || OFFICIAL_AUTHORS.has(author.toLowerCase()));
+  const rawCooked = String(p0.cooked || '');
+  const excerpt = truncateWords(stripTags(rawCooked), 185);
+  const img = extractFirstContentImage(rawCooked, detail.image_url || topic.image_url || '');
+
+  const data = {
+    id,
+    title: String(detail.title || topic.title || '').trim(),
+    date: String(detail.created_at || topic.created_at || '').slice(0, 10),
+    createdAt: String(detail.created_at || topic.created_at || ''),
+    updatedAt: String(detail.last_posted_at || stamp),
+    author,
+    staff,
+    kicker: inferKicker(detail.title || topic.title),
+    img,
+    excerpt,
+    url: `https://discuss.google.dev/t/${detail.slug || topic.slug || 'topic'}/${id}`
+  };
+
+  topicCache.set(id, { ts: now, stamp, data });
+  return data;
+}
+
+async function runFetch() {
+  const headers = {
+    'User-Agent': 'Mozilla/5.0 (compatible; BadgeOrbitLiveSync/2.0)',
+    'Accept-Language': 'en-US,en;q=0.9',
+    'Cache-Control': 'no-cache'
+  };
+
+  const [arcadeRes, ...feedResults] = await Promise.allSettled([
+    fetch(ARCADE_URL, { headers, signal: AbortSignal.timeout(10000) }),
+    ...FORUM_FEEDS.map(u => fetchJsonSafe(u, headers, 8000))
+  ]);
+
+  const tiers = {};
+  let refreshedAt = '';
+  let statusNotice = '';
+  let arcadePortalOk = false;
+
+  if (arcadeRes.status === 'fulfilled' && arcadeRes.value.ok) {
+    arcadePortalOk = true;
+    const raw = await arcadeRes.value.text();
+    const unesc = unescapeHtml(raw);
+
+    const tierNames = ['Trooper', 'Ranger', 'Champion', 'Legend'];
+    for (const name of tierNames) {
+      const re = new RegExp(`Arcade\\s+${name}[\\s\\S]{0,2400}?(\\d[\\d,]*)\\s*/\\s*(\\d[\\d,]*)\\s*spots\\s*left`, 'i');
+      const m = unesc.match(re);
+      if (m) {
+        const remaining = parseInt(m[1].replace(/,/g, ''), 10);
+        const total = parseInt(m[2].replace(/,/g, ''), 10);
+        tiers[name] = { remaining, total };
+      }
+    }
+
+    const refMatch = unesc.match(/Last\s+(?:refreshed|updated):\s*([^<\n"]+)/i);
+    if (refMatch) refreshedAt = stripTags(refMatch[1]);
+
+    const wrapMatch = unesc.match(/GG,\s*everyone![\s\S]{0,900}?invit(?:e|ation)\.?/i)
+      || unesc.match(/Fade\s+to\s+Black[\s\S]{0,600}?\./i);
+    if (wrapMatch) statusNotice = stripTags(wrapMatch[0]);
+  }
+
+  // Merge candidates from all official Google Developer forum feeds
+  const candidateMap = new Map();
+  let forumFeedOk = false;
+  for (const res of feedResults) {
+    if (res.status !== 'fulfilled' || !res.value) continue;
+    forumFeedOk = true;
+    const j = res.value;
+    const list = (j.topic_list && j.topic_list.topics) || j.topics || [];
+    for (const t of list) {
+      if (!t || !t.id || !t.title) continue;
+      if (!BROAD_TOPIC_RE.test(t.title)) continue;
+      const existing = candidateMap.get(t.id);
+      if (!existing || (t.image_url && !existing.image_url)) {
+        candidateMap.set(t.id, t);
+      }
+    }
+  }
+
+  // Pre-filter obvious user support threads before hydrating
+  const candidates = [...candidateMap.values()]
+    .filter(t => OFFICIAL_TITLE_RE.test(t.title) || !USER_HELP_RE.test(t.title))
+    .sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')))
+    .slice(0, 18);
+
+  const hydrated = await Promise.allSettled(candidates.map(t => hydrateTopic(t, headers)));
+  const forumTopics = [];
+  for (const h of hydrated) {
+    if (h.status !== 'fulfilled' || !h.value) continue;
+    const item = h.value;
+    // Keep official team posts or clear announcement titles
+    if (item.staff || (OFFICIAL_TITLE_RE.test(item.title) && !USER_HELP_RE.test(item.title))) {
+      forumTopics.push(item);
+    }
+  }
+
+  forumTopics.sort((a, b) => String(b.createdAt || b.date || '').localeCompare(String(a.createdAt || a.date || '')));
+
+  const version = computeVersion(tiers, refreshedAt, statusNotice, forumTopics);
+  const payload = {
+    source: ARCADE_URL,
+    fetchedAt: new Date().toISOString(),
+    refreshedAt,
+    statusNotice,
+    tiers,
+    forumTopics,
+    version,
+    sources: {
+      arcadePortal: arcadePortalOk,
+      googleForum: forumFeedOk
+    }
+  };
+
+  if (Object.keys(tiers).length > 0 || forumTopics.length > 0) {
+    cache = { ts: Date.now(), data: payload };
+  }
+  return payload;
+}
+
+async function fetchLiveArcadeData(force = false) {
+  const now = Date.now();
+  if (!force && cache.data && now - cache.ts < TTL_MS) {
+    return { ...cache.data, cached: true };
+  }
+  if (!force && inflight) {
+    return inflight;
+  }
+  inflight = runFetch().finally(() => { inflight = null; });
+  return inflight;
+}
+
+function getCachedArcadeData() {
+  return cache.data;
+}
+
+module.exports = async (req, res) => {
+  try {
+    const force = String((req.query && req.query.refresh) || '') === '1';
+    const data = await fetchLiveArcadeData(force);
+    res.status(200).json(data);
+  } catch (e) {
+    res.status(502).json({ error: 'Could not sync live Google Arcade data' });
+  }
+};
+module.exports.fetchLiveArcadeData = fetchLiveArcadeData;
+module.exports.getCachedArcadeData = getCachedArcadeData;

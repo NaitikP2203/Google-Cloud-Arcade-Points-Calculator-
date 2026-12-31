@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BadgeOrbit: Arcade points tracker</title>
+<meta name="claude:search" content="Google Skills Arcade points tracker. Load or paste your public profile to see points, prize tiers, badges and facilitator milestones. Shows progress as four orbit rings.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light;--bg:#eef2f7;--card:#fff;--ink:#132238;--mute:#53657d;--line:#d3dce9;--a:#2f55d4;--on:#fff;--sun:#d97206}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1b2d;--card:#18283f;--ink:#eaf0fa;--mute:#9db0cc;--line:#2b3f5e;--a:#7ea2ff;--on:#0f1b2d;--sun:#ffab4d}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1b2d;--card:#18283f;--ink:#eaf0fa;--mute:#9db0cc;--line:#2b3f5e;--a:#7ea2ff;--on:#0f1b2d;--sun:#ffab4d}
+*{box-sizing:border-box}body{margin:0 auto;max-width:600px;padding:16px 16px 96px;background:var(--bg);color:var(--ink);font:15px/1.5 Figtree,system-ui,sans-serif}
+h1,h2,.big{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1;margin:0}h1{font-size:26px}h2{font-size:19px;margin:24px 0 10px}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:10px 0}
+input,select,textarea,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-width:0}
+input,select,textarea{width:100%}button{cursor:pointer;font-weight:600;flex:none}.main{background:var(--a);border-color:var(--a);color:var(--on)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}a{color:var(--a)}small,.mute{color:var(--mute)}
+.panel{background:var(--card);border-radius:20px;padding:16px;margin:14px 0}.panel input,.panel textarea{background:var(--bg)}
+svg{display:block;width:100%;max-width:300px;margin:auto}svg text{fill:var(--ink);text-anchor:middle}
+ul{list-style:none;padding:0;margin:0}li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:6px}.stats b{display:block;font:800 24px 'Bricolage Grotesque',sans-serif}
+progress{width:100%;accent-color:var(--sun)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;max-width:120px;border:0;padding:8px 0;font-size:13px}nav .on{background:var(--a);color:var(--on)}
+</style></head><body>
+<div class="row"><h1>BadgeOrbit</h1><button id="theme" aria-label="Change theme">◐</button></div>
+<details class="panel" id="addbox"><summary><b>Add a profile</b></summary>
+<div class="row"><input id="url" placeholder="Public profile link" aria-label="Public profile link"><button class="main" id="go">Load</button></div>
+<p class="mute">Or open your public profile, select all, copy, and paste it here.</p>
+<input id="name" placeholder="Your name" aria-label="Your name">
+<div class="row"><textarea id="paste" rows="4" placeholder="Paste profile page text" aria-label="Profile page text"></textarea></div>
+<button class="main" id="imp">Read badges</button> <button id="man">Enter counts instead</button>
+<div id="mf" hidden><div class="row"><input id="g" type="number" min="0" placeholder="Games"><input id="s" type="number" min="0" placeholder="Skill badges"><button id="ok">Save</button></div></div>
+</details>
+<p id="msg" role="status" class="mute"></p>
+<div class="row" id="pick"><select id="who" aria-label="Saved profile"></select><button id="del">Remove</button></div>
+<main id="view"></main><nav id="nav" aria-label="Sections"></nav>
+<p><small>Unofficial tool. Your saved profiles stay in this browser.</small></p>
+<script>
+// Season rules: change these each season
+const RULES={start:'2026-01-01',end:'2026-12-25',fStart:'2026-07-13',fEnd:'2026-09-14',
+tiers:[['Trooper',50,6000],['Ranger',75,4000],['Champion',95,3000],['Legend',120,2500]],
+miles:[['Milestone 1',6,18,5],['Milestone 2',8,34,15],['Milestone 3',10,50,25],['Ultimate',12,66,35]]};
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let db=[],cur=0,tab='Overview',sure=false;try{db=JSON.parse(localStorage.orbit||'[]')}catch(e){}
+const save=()=>{try{localStorage.orbit=JSON.stringify(db)}catch(e){}};
+const SPECIAL=/^(diwali in the cloud|trick-or-metric|pitch perfect|logic log|spans and plans|safe spaces|skill up summer|dialogue design)$/i;
+const COURSE=/^(\[deprecated\]|gemini in |google cloud database migrations|gen ai[: ]|introduction to|ai infrastructure|responsible ai|machine learning operations|build a certification)|with google cloud( artificial intelligence| operations)?$/i;
+const BAT=/build-?a-?thon/i;
+const guess=t=>BAT.test(t)?'none':/works? meets? play/i.test(t)?'wmp':SPECIAL.test(t)||/level \d|trivia|base ?camp|arcade/i.test(t)?'game':COURSE.test(t)?'none':'skill';
+const NEXT={skill:'game',game:'wmp',wmp:'none',none:'skill'}, LABEL={skill:'Skill 0.5',game:'Game 1',wmp:'Work Meets Play 1',none:'Not counted'};
+function parse(t){const re=/^[ \t]*(\S.*?)\s+Earned\s+([A-Z][a-z]{2})[a-z]*\.?\s+(\d{1,2}),\s*(\d{4})/gm;
+ return [...t.replace(/\r/g,'').matchAll(re)].map(m=>{const mo='JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(m[2])/3+1;
+ return{title:m[1],date:`${m[4]}-${String(mo).padStart(2,'0')}-${m[3].padStart(2,'0')}`,type:guess(m[1])}})}
+function calc(p){
+ const inR=(b,a,z)=>!b.date||(b.date>=a&&b.date<=z), n=(l,k)=>l.filter(b=>b.type===k).length;
+ const s=p.badges.filter(b=>!BAT.test(b.title)&&inR(b,RULES.start,RULES.end)), f=s.filter(b=>inR(b,RULES.fStart,RULES.fEnd));
+ const fg=n(f,'game'),fs=n(f,'skill'),game=n(s,'game'),skill=n(s,'skill'),w=n(s,'wmp');
+ let mile=0;if(p.fac)RULES.miles.forEach(m=>{if(fg>=m[1]&&fs>=m[2])mile=m[3]});
+ const bonus=mile+(p.fac&&p.task?10:0)+(w>=6?1:0);
+ const core=game+skill*.5+w+bonus, bpts=(p.bat?6:0)+(p.bat&&p.bats?1:0);
+ // Upgrade uses the points held before verifying the Build-a-thon
+ let base=core;if(p.bat&&p.bdate){const old=calc({...p,bat:false,badges:p.badges.filter(b=>!b.date||b.date<=p.bdate)});base=old.core}
+ const up=!p.bat?'':base>=18&&base<50?'Trooper':base>=55&&base<75?'Ranger':'';
+ return{fg,fs,game,skill,w,bonus,mile,bpts,core,base,up,counted:s.filter(b=>b.type!=='none').length,total:core+bpts};
+}
+function rings(total){return `<svg viewBox="0 0 300 300" role="img" aria-label="${total} points">${RULES.tiers.map((t,i)=>{
+ const r=70+i*22,C=2*Math.PI*r,q=Math.min(1,total/t[1]),a=q*2*Math.PI-Math.PI/2;
+ return `<circle cx="150" cy="150" r="${r}" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="150" cy="150" r="${r}" fill="none" stroke="var(--${q<1?'a':'sun'})" stroke-width="4" stroke-linecap="round" stroke-dasharray="${q*C} ${C}" transform="rotate(-90 150 150)"/><circle cx="${150+r*Math.cos(a)}" cy="${150+r*Math.sin(a)}" r="7" fill="var(--${q<1?'a':'sun'})"/>`}).join('')}<text x="150" y="160" class="big" font-size="46" font-weight="800">${total}</text><text x="150" y="184" font-size="14">points</text></svg>`}
+const list=a=>`<ul>${a.map(([k,v])=>`<li><span>${esc(k)}</span><b>${v===0?0:esc(v||'Not found')}</b></li>`).join('')}</ul>`;
+const details=t=>({since:(t.match(/Member since\s+(\d{4})/i)||[])[1],league:(t.match(/([A-Z][a-z]+ League)/)||[])[1],gpoints:(t.match(/^\s*([\d,]+) points\s*$/m)||[])[1]});
+function render(){
+ const p=db[cur],v=$('view');$('pick').style.display=p?'':'none';if(!p)$('addbox').open=true;
+ $('who').innerHTML=db.map((x,i)=>`<option value="${i}" ${i==cur?'selected':''}>${esc(x.name)}</option>`).join('');
+ $('nav').innerHTML=['Overview','Badges','Facilitator','Ranks','Help'].map(t=>`<button class="${t==tab?'on':''}" data-tab="${t}">${t}</button>`).join('');
+ if(tab=='Help'){v.innerHTML=`<h2>How it works</h2><ul><li>Make your Google Skills profile public, then copy its link.</li><li>A game is 1 point, a skill badge 0.5, Work Meets Play 1 (+1 for all 6).</li><li>If a badge type looks wrong, tap it in Badges to change it.</li><li>Build-a-thon: 6 points, plus 1 for sharing it.</li><li>Each tier has limited prizes. If one fills up, you move to the next tier down.</li><li>Badges count from ${RULES.start} to ${RULES.end}.</li></ul>`;return}
+ if(!p){v.innerHTML='<div class="panel">'+rings(0)+'<p>Add your profile above to start your orbit.</p></div>';return}
+ const c=calc(p);
+ if(tab=='Overview'){const nx=RULES.tiers.find(t=>c.total<t[1]),need=nx?nx[1]-c.total:0;
+  v.innerHTML=`${/^https:\/\//.test(p.avatar)?`<img src="${esc(p.avatar)}" alt="" width="64" height="64" style="border-radius:50%">`:''}<div class="panel">${rings(c.total)}<p>${nx?`<b>${need} points to ${nx[0]}.</b> That’s ${Math.ceil(need)} games or ${Math.ceil(need*2)} skill badges.`:'<b>Legend tier reached.</b>'}</p>${c.up?`<p>🎁 <b>Build-a-thon upgrade: ${c.up} tier.</b> You held ${c.base} points before verifying.</p>`:''}<div class="stats"><span><b>${c.game}</b>Games</span><span><b>${c.skill}</b>Skills</span><span><b>${c.w}</b>Work play</span><span><b>${c.bonus}</b>Bonus</span></div></div>
+  <ul>${RULES.tiers.map(t=>`<li><span>${c.total>=t[1]||c.up==t[0]?'✅':'🔒'} ${t[0]}</span><small>${t[1]} points, ${t[2].toLocaleString()} spots</small></li>`).join('')}</ul>
+  <h2>Build-a-thon (6 + 1)</h2><p><label><input type="checkbox" style="width:auto" id="bat" ${p.bat?'checked':''}> I built, deployed and verified my AI agent (+6)</label><br><label><input type="checkbox" style="width:auto" id="bats" ${p.bats?'checked':''}> I shared it on social media (+1)</label></p>
+  <label>Date verified (for the tier upgrade)<input type="date" id="bdate" value="${esc(p.bdate||'')}"></label>
+  <p class="mute">Holding 18–49 points before verifying upgrades you to Trooper; 55–74 upgrades you to Ranger.</p>
+  <h2>Points breakdown</h2>${list([['Games',c.game],['Skill badges',c.skill*.5],['Work Meets Play',c.w],['Work Meets Play bonus',c.w>=6?1:0],['Facilitator milestone',c.mile],['Facilitator bonus task',p.fac&&p.task?10:0],['Build-a-thon',c.bpts],['Total',c.total]])}
+  <h2>Profile details</h2>${list([['Name',p.name],['Member since',p.since],['League',p.league],['Google Skills points',p.gpoints],['Badges on profile',p.badges.length],['Badges counted',c.counted],['Latest badge',p.badges.map(b=>b.date).sort().pop()]])}
+  <h2>Badges by month</h2>${list(Object.entries(p.badges.reduce((o,b)=>{if(b.date){const k=b.date.slice(0,7);o[k]=(o[k]||0)+1}return o},{})).sort().reverse())}`}
+ if(tab=='Badges'){const l=p.badges.map((b,i)=>[b,i]).sort((a,b)=>b[0].date.localeCompare(a[0].date));
+  v.innerHTML=`<h2>${l.length} badges</h2><input id="find" placeholder="Search badges" aria-label="Search badges"><ul>${l.map(([b,i])=>`<li class="b">${/^https:\/\//.test(b.img)?`<img src="${esc(b.img)}" alt="" width="40" height="40">`:''}<span style="flex:1">${esc(b.title)}<br><small>${esc(b.date)}</small></span><button data-i="${i}">${LABEL[b.type]}</button></li>`).join('')}</ul>`;
+  $('find').oninput=e=>document.querySelectorAll('.b').forEach(x=>x.style.display=x.textContent.toLowerCase().includes(e.target.value.toLowerCase())?'':'none')}
+ if(tab=='Facilitator'){v.innerHTML=`<p><label><input type="checkbox" style="width:auto" id="fac" ${p.fac?'checked':''}> I enrolled with a facilitator</label><br><label><input type="checkbox" style="width:auto" id="task" ${p.task?'checked':''}> I finished the bonus task (+10)</label></p>
+  ${RULES.miles.map(m=>`<div class="panel"><b>${m[0]}</b> +${m[3]}<br><small>${Math.min(c.fg,m[1])}/${m[1]} games, ${Math.min(c.fs,m[2])}/${m[2]} skills</small><progress max="${m[1]+m[2]}" value="${Math.min(c.fg,m[1])+Math.min(c.fs,m[2])}"></progress></div>`).join('')}<small>Only your highest milestone counts.</small>`}
+ if(tab=='Ranks'){v.innerHTML=`<h2>Profiles saved here</h2><ul>${db.map(x=>[x.name,calc(x).total]).sort((a,b)=>b[1]-a[1]).map((x,i)=>`<li><span>${i+1}. ${esc(x[0])}</span><b>${x[1]}</b></li>`).join('')}</ul>`}
+}
+function add(p){const i=db.findIndex(x=>p.url?x.url===p.url:x.name===p.name);
+ if(i>-1){const old=db[i];['fac','task','bat','bats','bdate'].forEach(k=>p[k]=old[k]);p.badges.forEach(b=>{const o=old.badges.find(x=>x.title===b.title);if(o)b.type=o.type});db[i]=p;cur=i}else cur=db.push(p)-1;
+ save();$('addbox').open=false;$('msg').textContent=`Saved ${p.badges.length} badges.`;tab='Overview';render()}
+const say=t=>$('msg').textContent=t;
+$('go').onclick=async()=>{const url=$('url').value.trim();
+ if(!/public_profiles\/[0-9a-f-]{36}/i.test(url))return say('That isn’t a public profile link. It should contain /public_profiles/ and a long ID.');
+ say('Loading…');
+ try{const r=await fetch('api/profile?url='+encodeURIComponent(url));const d=await r.json();if(!r.ok)return say(d.error||'Couldn’t load that profile.');
+  const badges=parse(d.text);if(!badges.length)return say('No badges found. Check that the profile is public, or paste the page text.');
+  badges.forEach(b=>b.img=(d.images||{})[b.title]);
+  add({...details(d.text),avatar:d.avatar,url,name:d.name||$('name').value||'Profile '+(db.length+1),badges})}
+ catch(e){say(location.protocol=='file:'?'Links don’t work from a file. Run server.py, then open http://localhost:8000.':'Couldn’t load from the link. Paste your profile page text below instead.')}};
+$('imp').onclick=()=>{const badges=parse($('paste').value);
+ if(!badges.length)return say('No badges found. Copy the whole profile page, including the “Earned” dates.');
+ add({...details($('paste').value),name:$('name').value.trim()||'Profile '+(db.length+1),badges});$('paste').value=''};
+$('man').onclick=()=>$('mf').hidden=false;
+$('ok').onclick=()=>{const mk=(n,type,t)=>Array.from({length:Math.min(500,+n||0)},(_,i)=>({title:t+' '+(i+1),date:'',type}));
+ add({name:$('name').value.trim()||'Manual '+(db.length+1),badges:[...mk($('g').value,'game','Game'),...mk($('s').value,'skill','Skill badge')]})};
+$('who').onchange=e=>{cur=+e.target.value;render()};
+$('del').onclick=()=>{if(!sure){sure=true;$('del').textContent='Tap to confirm';setTimeout(()=>{sure=false;$('del').textContent='Remove'},3000);return}
+ db.splice(cur,1);cur=0;sure=false;$('del').textContent='Remove';save();render()};
+$('nav').onclick=e=>{if(e.target.dataset.tab){tab=e.target.dataset.tab;render()}};
+$('view').onclick=e=>{const i=e.target.dataset.i;if(i!=null){const b=db[cur].badges[i];b.type=NEXT[b.type];e.target.textContent=LABEL[b.type];save()}};
+$('view').onchange=e=>{const k=e.target.id;if(['fac','task','bat','bats','bdate'].includes(k)){db[cur][k]=k=='bdate'?e.target.value:e.target.checked;save();render()}};
+const root=document.documentElement;try{if(localStorage.orbitT)root.dataset.theme=localStorage.orbitT}catch(e){}
+$('theme').onclick=()=>{const d=root.dataset.theme?root.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;root.dataset.theme=d?'light':'dark';try{localStorage.orbitT=root.dataset.theme}catch(e){}};
+render();
+</script></body></html>
