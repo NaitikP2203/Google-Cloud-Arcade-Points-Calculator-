@@ -1700,6 +1700,9 @@ let liveES=null;
 let livePollTimer=null;
 let liveClockTimer=null;
 let lastAwayAt=0;
+let isFetchingProfile=false;
+let liveApiUnsupported=false;
+const homeDraft={url:'',name:'',paste:'',drawerOpen:false,mfOpen:false};
 
 function tierSpots(name,fallbackTotal){
   const t=liveArcade.tiers&&liveArcade.tiers[name];
@@ -1818,7 +1821,8 @@ function applyLivePayload(d,opts={}){
 
   const activeEl=document.activeElement;
   const isTyping=activeEl&&/INPUT|TEXTAREA/.test(activeEl.tagName);
-  if(wasLoading||opts.force||(changed&&!isTyping)){
+  const homeBusy=tab==='Home'&&(isFetchingProfile||homeDraft.drawerOpen||!!(homeDraft.url||homeDraft.paste));
+  if((wasLoading||opts.force||(changed&&!isTyping))&&!homeBusy){
     render();
   }else{
     updateLiveMetaNodes();
@@ -1827,32 +1831,44 @@ function applyLivePayload(d,opts={}){
 }
 
 async function silentRefreshActiveProfile(){
+  if(isFetchingProfile)return;
   const p=db[cur];
   if(!p||!p.url||!/public_profiles\/[0-9a-f-]{36}/i.test(p.url))return;
   try{
     const r=await fetch('api/profile?url='+encodeURIComponent(p.url),{cache:'no-store'});
     if(!r.ok)return;
     const d=await r.json();
-    if(!d||!d.text)return;
+    if(!d||!d.text||isFetchingProfile)return;
     const fresh=parse(d.text);
     if(!fresh.length)return;
     fresh.forEach(b=>b.img=(d.images||{})[b.title]);
     const old=db[cur];
+    if(!old||old.url!==p.url)return;
     fresh.forEach(b=>{const o=old.badges.find(x=>x.title===b.title);if(o)b.type=o.type});
     const prevLen=old.badges.length;
     db[cur]={...old,...details(d.text),avatar:d.avatar||old.avatar,name:d.name||old.name,badges:fresh};
     save();
-    if(fresh.length!==prevLen)render();
+    if(fresh.length!==prevLen&&tab!=='Home')render();
   }catch(_){}
 }
 
 async function fetchLiveArcade(force=false,opts={}){
-  if(liveArcade.syncing)return;
+  if(liveArcade.syncing||liveApiUnsupported)return;
   liveArcade.syncing=true;
-  if(opts.skeleton)liveArcade.loading=true;
-  if(force||opts.skeleton)render();
+  const homeBusy=tab==='Home'&&(isFetchingProfile||homeDraft.drawerOpen||!!(homeDraft.url||homeDraft.paste));
+  if(opts.skeleton&&!homeBusy)liveArcade.loading=true;
+  if((force||opts.skeleton)&&!homeBusy)render();
   try{
     const r=await fetch('api/arcade-live'+(force?'?refresh=1':''),{cache:'no-store'});
+    if(r.status===404){
+      liveApiUnsupported=true;
+      liveArcade.loading=false;
+      liveArcade.syncing=false;
+      if(liveES){try{liveES.close()}catch(_){}liveES=null;}
+      if(livePollTimer){clearInterval(livePollTimer);livePollTimer=null;}
+      render();
+      return;
+    }
     if(!r.ok)throw new Error('HTTP '+r.status);
     const d=await r.json();
     liveArcade.syncing=false;
@@ -1862,7 +1878,7 @@ async function fetchLiveArcade(force=false,opts={}){
     liveArcade.loading=false;
     liveArcade.syncStatus=liveArcade.initialized?'live':'cached';
     liveArcade.syncing=false;
-    if(force||wasLoading){
+    if((force||wasLoading)&&!homeBusy){
       if(force)say('Showing latest cached Google Skills Arcade baseline.','');
       render();
     }
@@ -1871,6 +1887,7 @@ async function fetchLiveArcade(force=false,opts={}){
 
 function startLiveStream(){
   startLiveClock();
+  if(liveApiUnsupported)return;
   if(typeof EventSource==='function'&&!liveES){
     try{
       liveES=new EventSource('api/arcade-stream');
@@ -1894,6 +1911,7 @@ function startLiveStream(){
       });
       liveES.onerror=()=>{
         liveArcade.streamConnected=false;
+        if(liveApiUnsupported&&liveES){try{liveES.close()}catch(_){}liveES=null;}
       };
     }catch(_){
       liveES=null;
@@ -1901,7 +1919,7 @@ function startLiveStream(){
   }
   if(!livePollTimer){
     livePollTimer=setInterval(()=>{
-      if(document.hidden)return;
+      if(document.hidden||liveApiUnsupported)return;
       if(!liveArcade.streamConnected){
         fetchLiveArcade(false);
       }else{
@@ -1912,11 +1930,12 @@ function startLiveStream(){
 }
 
 function refreshEverythingOnline(reason='online'){
-  if(!navigator.onLine)return;
-  fetchLiveArcade(true,{skeleton:true});
-  silentRefreshActiveProfile();
+  if(!navigator.onLine||liveApiUnsupported)return;
+  const homeBusy=tab==='Home'&&(isFetchingProfile||homeDraft.drawerOpen||!!(homeDraft.url||homeDraft.paste));
+  fetchLiveArcade(!homeBusy,{skeleton:!homeBusy});
+  if(!isFetchingProfile)silentRefreshActiveProfile();
   if(!liveES&&typeof EventSource==='function')startLiveStream();
-  if(reason==='online')say('Back online — refreshing live Arcade Tally details…','ok');
+  if(reason==='online'&&!homeBusy)say('Back online — refreshing live Arcade Tally details…','ok');
 }
 
 document.addEventListener('visibilitychange',()=>{
@@ -3074,7 +3093,7 @@ function renderDashboard(){
 
         <div class="dash-actions">
           <button type="button" class="btn btn-primary btn-sm" id="openCertBtn">Certificate</button>
-          <button type="button" class="btn btn-sm" data-route="Home">Update</button>
+          <button type="button" class="btn btn-sm" id="updateProfileBtn">Update</button>
         </div>
       </section>
 
@@ -3323,6 +3342,11 @@ function renderWhatsChanging(){
 /* Main Render */
 let lastTab='';
 function render(){
+  if($('url'))homeDraft.url=$('url').value;
+  if($('name'))homeDraft.name=$('name').value;
+  if($('paste'))homeDraft.paste=$('paste').value;
+  if($('altDrawer'))homeDraft.drawerOpen=$('altDrawer').open;
+  if($('mf'))homeDraft.mfOpen=!$('mf').hidden;
   updateThemeIcon();
   renderChrome();
   const v=$('view');
@@ -3347,6 +3371,12 @@ function render(){
     lastTab=tab;
   }
   v.innerHTML=(map[tab]||renderHome)();
+  if($('url')&&homeDraft.url)$('url').value=homeDraft.url;
+  if($('name')&&homeDraft.name)$('name').value=homeDraft.name;
+  if($('paste')&&homeDraft.paste)$('paste').value=homeDraft.paste;
+  if($('altDrawer')&&homeDraft.drawerOpen)$('altDrawer').open=true;
+  if($('mf')&&homeDraft.mfOpen)$('mf').hidden=false;
+  if($('go')&&isFetchingProfile){$('go').disabled=true;$('go').textContent='Loading…';}
   wireViewHandlers();
   updateScrollEffects();
   if(tabChanged){
@@ -3366,6 +3396,24 @@ function wireViewHandlers(){
       if(inp){inp.focus();try{inp.setSelectionRange(pos,pos)}catch(_){}}
     };
   }
+  if($('updateProfileBtn')){
+    $('updateProfileBtn').onclick=()=>{
+      const p=db[cur];
+      homeDraft.url=(p&&p.url)||'';
+      homeDraft.name=(p&&p.name)||'';
+      tab='Home';
+      render();
+      window.scrollTo({top:0,behavior:'smooth'});
+      if($('url'))$('url').focus();
+    };
+  }
+  if($('url')){
+    $('url').oninput=e=>{homeDraft.url=e.target.value};
+    $('url').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if($('go')&&!isFetchingProfile)$('go').click();}};
+  }
+  if($('name'))$('name').oninput=e=>{homeDraft.name=e.target.value};
+  if($('paste'))$('paste').oninput=e=>{homeDraft.paste=e.target.value};
+  if($('altDrawer'))$('altDrawer').ontoggle=e=>{homeDraft.drawerOpen=e.target.open};
   if($('pasteUrl')){
     $('pasteUrl').onclick=async()=>{
       const btn=$('pasteUrl');
@@ -3373,7 +3421,7 @@ function wireViewHandlers(){
       try{
         const t=(await navigator.clipboard.readText()).trim();
         if(t){
-          $('url').value=t;$('url').focus();
+          $('url').value=t;homeDraft.url=t;$('url').focus();
           btn.textContent='Pasted';btn.classList.add('is-confirmed');
           setTimeout(()=>{if(btn){btn.textContent='Paste';btn.classList.remove('is-confirmed')}},1600);
           say('Link pasted. Click Calculate.');
@@ -3383,34 +3431,51 @@ function wireViewHandlers(){
   }
   if($('go')){
     $('go').onclick=async()=>{
+      if(isFetchingProfile)return;
       const url=$('url').value.trim();
+      homeDraft.url=url;
       if(!/public_profiles\/[0-9a-f-]{36}/i.test(url))return say('That isn’t a public profile link. It should contain /public_profiles/ and a long ID.','err');
-      say('Loading profile…');
+      isFetchingProfile=true;
+      const goBtn=$('go');
+      goBtn.disabled=true;goBtn.textContent='Loading…';
+      say('Loading…');
       try{
         const r=await fetch('api/profile?url='+encodeURIComponent(url));
-        const d=await r.json();
+        let d={};
+        try{d=await r.json()}catch(_){}
         if(!r.ok)return say(d.error||'Couldn’t load that profile.','err');
-        const badges=parse(d.text);
+        const badges=parse(d.text||'');
         if(!badges.length)return say('No badges found. Check that the profile is public, or paste the page text.','err');
         badges.forEach(b=>b.img=(d.images||{})[b.title]);
+        homeDraft.url='';homeDraft.name='';homeDraft.paste='';homeDraft.drawerOpen=false;homeDraft.mfOpen=false;
         add({...details(d.text),avatar:d.avatar,url,name:d.name||($('name')&&$('name').value)||'Profile '+(db.length+1),badges});
       }catch(e){
         say(location.protocol=='file:'?'Links don’t work from a file. Run server.py, then open http://localhost:8000.':'Couldn’t load from the link. Paste your profile page text below instead.','err');
+      }finally{
+        isFetchingProfile=false;
+        const b=$('go');
+        if(b){b.disabled=false;b.textContent='Calculate';}
       }
     };
   }
   if($('imp')){
     $('imp').onclick=()=>{
-      const badges=parse($('paste').value);
+      const raw=$('paste').value;
+      const badges=parse(raw);
       if(!badges.length)return say('No badges found. Copy the whole profile page, including the “Earned” dates.','err');
-      add({...details($('paste').value),name:($('name').value.trim())||'Profile '+(db.length+1),badges});
+      const nm=$('name').value.trim()||'Profile '+(db.length+1);
+      homeDraft.url='';homeDraft.name='';homeDraft.paste='';homeDraft.drawerOpen=false;homeDraft.mfOpen=false;
+      add({...details(raw),name:nm,badges});
     };
   }
-  if($('man'))$('man').onclick=()=>{$('mf').hidden=false};
+  if($('man'))$('man').onclick=()=>{$('mf').hidden=false;homeDraft.mfOpen=true};
   if($('ok')){
     $('ok').onclick=()=>{
       const mk=(n,type,t)=>Array.from({length:Math.min(500,+n||0)},(_,i)=>({title:t+' '+(i+1),date:'',type}));
-      add({name:($('name').value.trim())||'Manual '+(db.length+1),badges:[...mk($('g').value,'game','Game'),...mk($('s').value,'skill','Skill badge')]});
+      const nm=$('name').value.trim()||'Manual '+(db.length+1);
+      const games=$('g').value,skills=$('s').value;
+      homeDraft.url='';homeDraft.name='';homeDraft.paste='';homeDraft.drawerOpen=false;homeDraft.mfOpen=false;
+      add({name:nm,badges:[...mk(games,'game','Game'),...mk(skills,'skill','Skill badge')]});
     };
   }
 
