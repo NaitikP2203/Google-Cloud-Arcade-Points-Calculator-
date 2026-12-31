@@ -1,862 +1,903 @@
 [
   {
-    "id": "632",
+    "id": "skill-632",
     "title": "Analyze BigQuery Data in Connected Sheets",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Intermediate",
     "labs": 4,
-    "credits": 0,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/632"
+    "url": "https://www.skills.google/course_templates/632",
+    "verified": true
   },
   {
-    "id": "633",
+    "id": "skill-633",
     "title": "Analyze Images with the Cloud Vision API",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Intermediate",
     "labs": 4,
-    "credits": 12,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/633"
+    "url": "https://www.skills.google/course_templates/633",
+    "verified": true
   },
   {
-    "id": "667",
+    "id": "skill-667",
     "title": "Analyze Sentiment with Natural Language API",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Intermediate",
     "labs": 4,
-    "credits": 12,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/667"
+    "url": "https://www.skills.google/course_templates/667",
+    "verified": true
   },
   {
-    "id": "634",
+    "id": "skill-634",
     "title": "Analyze Speech and Language with Google APIs",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Intermediate",
     "labs": 4,
-    "credits": 8,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/634"
+    "url": "https://www.skills.google/course_templates/634",
+    "verified": true
   },
   {
-    "id": "635",
+    "id": "skill-635",
     "title": "App Building with AppSheet",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Intermediate",
     "labs": 4,
-    "credits": 0,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/635"
+    "url": "https://www.skills.google/course_templates/635",
+    "verified": true
   },
   {
-    "id": "671",
-    "title": "App Engine: 3 Ways",
-    "kind": "skill",
-    "level": "Introductory",
-    "labs": 4,
-    "credits": 4,
-    "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/671"
-  },
-  {
-    "id": "674",
+    "id": "skill-674",
     "title": "Automate Data Capture at Scale with Document AI",
     "kind": "skill",
-    "level": "Intermediate",
+    "category": "SKILL BADGE",
+    "level": "Introductory",
     "labs": 4,
-    "credits": 8,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/674"
+    "url": "https://www.skills.google/course_templates/674",
+    "verified": true
   },
   {
-    "id": "681",
-    "title": "Build a Data Mesh with Dataplex",
+    "id": "skill-681",
+    "title": "Build a Data Mesh with Knowledge Catalog",
     "kind": "skill",
-    "level": "Intermediate",
+    "category": "SKILL BADGE",
+    "level": "Introductory",
     "labs": 5,
-    "credits": 5,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/681"
+    "url": "https://www.skills.google/course_templates/681",
+    "verified": true,
+    "aliases": [
+      "Build a Data Mesh with Dataplex"
+    ]
   },
   {
-    "id": "624",
+    "id": "skill-624",
     "title": "Build a Data Warehouse with BigQuery",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Intermediate",
     "labs": 5,
-    "credits": 25,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/624"
+    "url": "https://www.skills.google/course_templates/624",
+    "verified": true
   },
   {
-    "id": "654",
+    "id": "skill-654",
     "title": "Build a Secure Google Cloud Network",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Intermediate",
     "labs": 6,
-    "credits": 30,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/654"
+    "url": "https://www.skills.google/course_templates/654",
+    "verified": true
   },
   {
-    "id": "638",
+    "id": "skill-638",
     "title": "Build a Website on Google Cloud",
     "kind": "skill",
-    "level": "Intermediate",
+    "category": "SKILL BADGE",
+    "level": "Introductory",
     "labs": 5,
-    "credits": 13,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/638"
+    "url": "https://www.skills.google/course_templates/638",
+    "verified": true
   },
   {
-    "id": "684",
-    "title": "Build and Deploy Machine Learning Solutions on Vertex AI",
+    "id": "skill-727",
+    "title": "Build Event-Driven Applications with Eventarc",
     "kind": "skill",
-    "level": "Intermediate",
+    "category": "SKILL BADGE",
+    "level": "Introductory",
     "labs": 4,
-    "credits": 20,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/684"
+    "url": "https://www.skills.google/course_templates/727",
+    "verified": true,
+    "aliases": [
+      "Get Started with Eventarc"
+    ]
   },
   {
-    "id": "686",
-    "title": "Build Custom Processors with Document AI",
-    "kind": "skill",
-    "level": "Intermediate",
-    "labs": 6,
-    "credits": 30,
-    "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/686"
-  },
-  {
-    "id": "687",
+    "id": "skill-687",
     "title": "Build Google Cloud Infrastructure for AWS Professionals",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Intermediate",
-    "labs": 4,
-    "credits": 20,
+    "labs": 3,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/687"
+    "url": "https://www.skills.google/course_templates/687",
+    "verified": true
   },
   {
-    "id": "688",
-    "title": "Build Google Cloud Infrastructure for Azure Professionals",
-    "kind": "skill",
-    "level": "Intermediate",
-    "labs": 4,
-    "credits": 20,
-    "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/688"
-  },
-  {
-    "id": "636",
+    "id": "skill-636",
     "title": "Build Infrastructure with Terraform on Google Cloud",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Intermediate",
-    "labs": 1,
-    "credits": 0,
+    "labs": 5,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/636"
+    "url": "https://www.skills.google/course_templates/636",
+    "verified": true
   },
   {
-    "id": "639",
+    "id": "skill-639",
     "title": "Build LookML Objects in Looker",
     "kind": "skill",
-    "level": "Intermediate",
-    "labs": 1,
-    "credits": 0,
+    "category": "SKILL BADGE",
+    "level": "Introductory",
+    "labs": 5,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/639"
+    "url": "https://www.skills.google/course_templates/639",
+    "verified": true
   },
   {
-    "id": "1076",
-    "title": "Build Real World AI Applications with Gemini and Imagen",
+    "id": "skill-696",
+    "title": "Build Serverless Applications with Cloud Run Functions",
     "kind": "skill",
-    "level": "Intermediate",
+    "category": "SKILL BADGE",
+    "level": "Introductory",
     "labs": 4,
-    "credits": 0,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/1076"
+    "url": "https://www.skills.google/course_templates/696",
+    "verified": true,
+    "aliases": [
+      "Cloud Run Functions: 3 Ways"
+    ]
   },
   {
-    "id": "646",
-    "title": "Classify Images with TensorFlow on Google Cloud",
-    "kind": "skill",
-    "level": "Intermediate",
-    "labs": 6,
-    "credits": 26,
-    "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/646"
-  },
-  {
-    "id": "640",
+    "id": "skill-640",
     "title": "Cloud Architecture: Design, Implement, and Manage",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Intermediate",
     "labs": 6,
-    "credits": 32,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/640"
+    "url": "https://www.skills.google/course_templates/640",
+    "verified": true
   },
   {
-    "id": "696",
-    "title": "Cloud Run Functions: 3 Ways",
+    "id": "skill-702",
+    "title": "Configure Service Accounts and IAM Roles for Google Cloud",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Introductory",
     "labs": 4,
-    "credits": 4,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/696"
+    "url": "https://www.skills.google/course_templates/702",
+    "verified": true,
+    "aliases": [
+      "Configure Service Accounts and IAM Roles"
+    ]
   },
   {
-    "id": "700",
-    "title": "Cloud Speech API: 3 Ways",
-    "kind": "skill",
-    "level": "Introductory",
-    "labs": 4,
-    "credits": 4,
-    "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/700"
-  },
-  {
-    "id": "702",
-    "title": "Configure Service Accounts and IAM Roles",
-    "kind": "skill",
-    "level": "Intermediate",
-    "labs": 4,
-    "credits": 4,
-    "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/702"
-  },
-  {
-    "id": "704",
+    "id": "skill-704",
     "title": "Create a Secure Data Lake on Cloud Storage",
     "kind": "skill",
-    "level": "Intermediate",
+    "category": "SKILL BADGE",
+    "level": "Introductory",
     "labs": 4,
-    "credits": 4,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/704"
+    "url": "https://www.skills.google/course_templates/704",
+    "verified": true
   },
   {
-    "id": "705",
+    "id": "skill-705",
     "title": "Create a Streaming Data Lake on Cloud Storage",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Introductory",
     "labs": 4,
-    "credits": 3,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/705"
+    "url": "https://www.skills.google/course_templates/705",
+    "verified": true
   },
   {
-    "id": "642",
+    "id": "skill-642",
     "title": "Create and Manage AlloyDB Instances",
     "kind": "skill",
-    "level": "Intermediate",
+    "category": "SKILL BADGE",
+    "level": "Introductory",
     "labs": 6,
-    "credits": 6,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/642"
+    "url": "https://www.skills.google/course_templates/642",
+    "verified": true
   },
   {
-    "id": "650",
+    "id": "skill-650",
     "title": "Create and Manage Bigtable Instances",
     "kind": "skill",
-    "level": "Intermediate",
+    "category": "SKILL BADGE",
+    "level": "Introductory",
     "labs": 5,
-    "credits": 5,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/650"
+    "url": "https://www.skills.google/course_templates/650",
+    "verified": true
   },
   {
-    "id": "643",
+    "id": "skill-643",
     "title": "Create and Manage Cloud Spanner Instances",
     "kind": "skill",
-    "level": "Intermediate",
+    "category": "SKILL BADGE",
+    "level": "Introductory",
     "labs": 5,
-    "credits": 5,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/643"
+    "url": "https://www.skills.google/course_templates/643",
+    "verified": true
   },
   {
-    "id": "652",
+    "id": "skill-652",
     "title": "Create and Manage Cloud SQL for PostgreSQL Instances",
     "kind": "skill",
-    "level": "Intermediate",
+    "category": "SKILL BADGE",
+    "level": "Introductory",
     "labs": 5,
-    "credits": 5,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/652"
+    "url": "https://www.skills.google/course_templates/652",
+    "verified": true
   },
   {
-    "id": "626",
+    "id": "skill-626",
     "title": "Create ML Models with BigQuery ML",
     "kind": "skill",
-    "level": "Introductory",
+    "category": "SKILL BADGE",
+    "level": "Intermediate",
     "labs": 5,
-    "credits": 11,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/626"
+    "url": "https://www.skills.google/course_templates/626",
+    "verified": true
   },
   {
-    "id": "661",
+    "id": "skill-661",
     "title": "Deploy and Manage Apigee X",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Intermediate",
     "labs": 5,
-    "credits": 9,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/661"
+    "url": "https://www.skills.google/course_templates/661",
+    "verified": true
   },
   {
-    "id": "663",
+    "id": "skill-671",
+    "title": "Deploy and Manage Applications on Google App Engine",
+    "kind": "skill",
+    "category": "SKILL BADGE",
+    "level": "Introductory",
+    "labs": 4,
+    "pts": 0.5,
+    "url": "https://www.skills.google/course_templates/671",
+    "verified": true,
+    "aliases": [
+      "App Engine: 3 Ways"
+    ]
+  },
+  {
+    "id": "skill-662",
+    "title": "Deploy and Secure Serverless APIs with API Gateway",
+    "kind": "skill",
+    "category": "SKILL BADGE",
+    "level": "Introductory",
+    "labs": 4,
+    "pts": 0.5,
+    "url": "https://www.skills.google/course_templates/662",
+    "verified": true,
+    "aliases": [
+      "Get Started with API Gateway"
+    ]
+  },
+  {
+    "id": "skill-663",
     "title": "Deploy Kubernetes Applications on Google Cloud",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Intermediate",
-    "labs": 1,
-    "credits": 0,
+    "labs": 4,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/663"
+    "url": "https://www.skills.google/course_templates/663",
+    "verified": true
   },
   {
-    "id": "623",
+    "id": "skill-623",
     "title": "Derive Insights from BigQuery Data",
     "kind": "skill",
-    "level": "Intermediate",
-    "labs": 7,
-    "credits": 6,
-    "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/623"
-  },
-  {
-    "id": "644",
-    "title": "Detect Manufacturing Defects using Visual Inspection AI",
-    "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Introductory",
-    "labs": 5,
-    "credits": 25,
+    "labs": 7,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/644"
+    "url": "https://www.skills.google/course_templates/623",
+    "verified": true
   },
   {
-    "id": "714",
+    "id": "skill-714",
     "title": "Develop and Secure APIs with Apigee X",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Intermediate",
     "labs": 6,
-    "credits": 26,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/714"
+    "url": "https://www.skills.google/course_templates/714",
+    "verified": true
   },
   {
-    "id": "978",
-    "title": "Develop GenAI Apps with Gemini and Streamlit",
+    "id": "skill-978",
+    "title": "Develop Gen AI Apps with Gemini and Streamlit",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Intermediate",
     "labs": 5,
-    "credits": 20,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/978"
+    "url": "https://www.skills.google/course_templates/978",
+    "verified": true,
+    "aliases": [
+      "Develop GenAI Apps with Gemini and Streamlit"
+    ]
   },
   {
-    "id": "741",
+    "id": "skill-741",
     "title": "Develop Serverless Applications on Cloud Run",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Intermediate",
     "labs": 5,
-    "credits": 25,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/741"
+    "url": "https://www.skills.google/course_templates/741",
+    "verified": true
   },
   {
-    "id": "649",
+    "id": "skill-649",
     "title": "Develop Serverless Apps with Firebase",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Intermediate",
     "labs": 4,
-    "credits": 16,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/649"
+    "url": "https://www.skills.google/course_templates/649",
+    "verified": true
   },
   {
-    "id": "715",
+    "id": "skill-715",
     "title": "Develop with Apps Script and AppSheet",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Intermediate",
     "labs": 4,
-    "credits": 7,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/715"
+    "url": "https://www.skills.google/course_templates/715",
+    "verified": true
   },
   {
-    "id": "625",
-    "title": "Develop your Google Cloud Network",
+    "id": "skill-625",
+    "title": "Develop Your Google Cloud Network",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Intermediate",
     "labs": 6,
-    "credits": 18,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/625"
+    "url": "https://www.skills.google/course_templates/625",
+    "verified": true
   },
   {
-    "id": "1177",
+    "id": "skill-1177",
     "title": "Discover and Protect Sensitive Data Across Your Ecosystem",
     "kind": "skill",
-    "level": "Introductory",
-    "labs": 1,
-    "credits": 0,
+    "category": "SKILL BADGE",
+    "level": "Intermediate",
+    "labs": 4,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/1177"
+    "url": "https://www.skills.google/course_templates/1177",
+    "verified": true
   },
   {
-    "id": "627",
+    "id": "skill-627",
     "title": "Engineer Data for Predictive Modeling with BigQuery ML",
     "kind": "skill",
+    "category": "SKILL BADGE",
+    "level": "Intermediate",
+    "labs": 3,
+    "pts": 0.5,
+    "url": "https://www.skills.google/course_templates/627",
+    "verified": true
+  },
+  {
+    "id": "skill-753",
+    "title": "Enrich Metadata and Discovery of Lakehouse Data",
+    "kind": "skill",
+    "category": "SKILL BADGE",
+    "level": "Introductory",
+    "labs": 4,
+    "pts": 0.5,
+    "url": "https://www.skills.google/course_templates/753",
+    "verified": true,
+    "aliases": [
+      "Tag and Discover BigLake Data"
+    ]
+  },
+  {
+    "id": "skill-959",
+    "title": "Explore Generative AI in Agent Platform",
+    "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Intermediate",
     "labs": 4,
-    "credits": 15,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/627"
+    "url": "https://www.skills.google/course_templates/959",
+    "verified": true,
+    "aliases": [
+      "Explore Generative AI with Gemini API in Vertex AI"
+    ]
   },
   {
-    "id": "959",
-    "title": "Explore Generative AI with Gemini API in Vertex AI",
-    "kind": "skill",
-    "level": "Introductory",
-    "labs": 1,
-    "credits": 0,
-    "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/959"
-  },
-  {
-    "id": "662",
-    "title": "Get Started with API Gateway",
-    "kind": "skill",
-    "level": "Introductory",
-    "labs": 4,
-    "credits": 3,
-    "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/662"
-  },
-  {
-    "id": "725",
-    "title": "Get Started with Cloud Storage",
-    "kind": "skill",
-    "level": "Introductory",
-    "labs": 4,
-    "credits": 4,
-    "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/725"
-  },
-  {
-    "id": "726",
-    "title": "Get Started with Dataplex",
-    "kind": "skill",
-    "level": "Introductory",
-    "labs": 4,
-    "credits": 4,
-    "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/726"
-  },
-  {
-    "id": "727",
-    "title": "Get Started with Eventarc",
-    "kind": "skill",
-    "level": "Introductory",
-    "labs": 4,
-    "credits": 3,
-    "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/727"
-  },
-  {
-    "id": "676",
-    "title": "Get Started with Google Workspace Tools",
-    "kind": "skill",
-    "level": "Introductory",
-    "labs": 1,
-    "credits": 0,
-    "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/676"
-  },
-  {
-    "id": "647",
-    "title": "Get Started with Looker",
-    "kind": "skill",
-    "level": "Introductory",
-    "labs": 4,
-    "credits": 0,
-    "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/647"
-  },
-  {
-    "id": "728",
-    "title": "Get Started with Pub/Sub",
-    "kind": "skill",
-    "level": "Introductory",
-    "labs": 3,
-    "credits": 2,
-    "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/728"
-  },
-  {
-    "id": "750",
-    "title": "Get Started with Sensitive Data Protection",
-    "kind": "skill",
-    "level": "Introductory",
-    "labs": 4,
-    "credits": 4,
-    "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/750"
-  },
-  {
-    "id": "691",
+    "id": "skill-691",
     "title": "Implement CI/CD Pipelines on Google Cloud",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Intermediate",
     "labs": 4,
-    "credits": 20,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/691"
+    "url": "https://www.skills.google/course_templates/691",
+    "verified": true
   },
   {
-    "id": "645",
+    "id": "skill-676",
+    "title": "Implement Cloud Collaboration and Productivity Workflows",
+    "kind": "skill",
+    "category": "SKILL BADGE",
+    "level": "Introductory",
+    "labs": 7,
+    "pts": 0.5,
+    "url": "https://www.skills.google/course_templates/676",
+    "verified": true,
+    "aliases": [
+      "Get Started with Google Workspace Tools"
+    ]
+  },
+  {
+    "id": "skill-645",
     "title": "Implement Cloud Security Fundamentals on Google Cloud",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Intermediate",
     "labs": 8,
-    "credits": 20,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/645"
+    "url": "https://www.skills.google/course_templates/645",
+    "verified": true
   },
   {
-    "id": "716",
+    "id": "skill-725",
+    "title": "Implement Cloud Storage and Data Protection Solutions",
+    "kind": "skill",
+    "category": "SKILL BADGE",
+    "level": "Introductory",
+    "labs": 4,
+    "pts": 0.5,
+    "url": "https://www.skills.google/course_templates/725",
+    "verified": true,
+    "aliases": [
+      "Get Started with Cloud Storage"
+    ]
+  },
+  {
+    "id": "skill-716",
     "title": "Implement DevOps Workflows in Google Cloud",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Intermediate",
     "labs": 4,
-    "credits": 16,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/716"
+    "url": "https://www.skills.google/course_templates/716",
+    "verified": true
   },
   {
-    "id": "648",
-    "title": "Implement Load Balancing on Compute Engine",
+    "id": "skill-728",
+    "title": "Implement Event-Driven Messaging and Automation Workflows",
     "kind": "skill",
-    "level": "Intermediate",
-    "labs": 5,
-    "credits": 5,
+    "category": "SKILL BADGE",
+    "level": "Introductory",
+    "labs": 3,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/648"
+    "url": "https://www.skills.google/course_templates/728",
+    "verified": true,
+    "aliases": [
+      "Get Started with Pub/Sub"
+    ]
   },
   {
-    "id": "981",
+    "id": "skill-750",
+    "title": "Implement Sensitive Data Protection on Google Cloud",
+    "kind": "skill",
+    "category": "SKILL BADGE",
+    "level": "Introductory",
+    "labs": 4,
+    "pts": 0.5,
+    "url": "https://www.skills.google/course_templates/750",
+    "verified": true,
+    "aliases": [
+      "Get Started with Sensitive Data Protection"
+    ]
+  },
+  {
+    "id": "skill-700",
+    "title": "Implement Speech and Language Solutions with Pre-trained APIs",
+    "kind": "skill",
+    "category": "SKILL BADGE",
+    "level": "Introductory",
+    "labs": 4,
+    "pts": 0.5,
+    "url": "https://www.skills.google/course_templates/700",
+    "verified": true,
+    "aliases": [
+      "Cloud Speech API: 3 Ways"
+    ]
+  },
+  {
+    "id": "skill-648",
+    "title": "Implementing Cloud Load Balancing for Compute Engine",
+    "kind": "skill",
+    "category": "SKILL BADGE",
+    "level": "Introductory",
+    "labs": 4,
+    "pts": 0.5,
+    "url": "https://www.skills.google/course_templates/648",
+    "verified": true,
+    "aliases": [
+      "Implement Load Balancing on Compute Engine"
+    ]
+  },
+  {
+    "id": "skill-981",
     "title": "Inspect Rich Documents with Gemini Multimodality and Multimodal RAG",
     "kind": "skill",
-    "level": "Introductory",
+    "category": "SKILL BADGE",
+    "level": "Intermediate",
     "labs": 4,
-    "credits": 20,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/981"
+    "url": "https://www.skills.google/course_templates/981",
+    "verified": true
   },
   {
-    "id": "737",
+    "id": "skill-737",
     "title": "Integrate BigQuery Data and Google Workspace using Apps Script",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Introductory",
     "labs": 4,
-    "credits": 2,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/737"
+    "url": "https://www.skills.google/course_templates/737",
+    "verified": true
   },
   {
-    "id": "651",
+    "id": "skill-651",
     "title": "Manage Data Models in Looker",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Intermediate",
     "labs": 6,
-    "credits": 0,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/651"
+    "url": "https://www.skills.google/course_templates/651",
+    "verified": true
   },
   {
-    "id": "783",
+    "id": "skill-783",
     "title": "Manage Kubernetes in Google Cloud",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Intermediate",
     "labs": 4,
-    "credits": 20,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/783"
+    "url": "https://www.skills.google/course_templates/783",
+    "verified": true
   },
   {
-    "id": "629",
-    "title": "Migrate MySQL data to Cloud SQL using Database Migration Service",
+    "id": "skill-629",
+    "title": "Migrate MySQL Data to Cloud SQL Using Database Migration Service",
     "kind": "skill",
-    "level": "Intermediate",
+    "category": "SKILL BADGE",
+    "level": "Introductory",
     "labs": 5,
-    "credits": 5,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/629"
+    "url": "https://www.skills.google/course_templates/629",
+    "verified": true
   },
   {
-    "id": "759",
+    "id": "skill-759",
     "title": "Mitigate Threats and Vulnerabilities with Security Command Center",
     "kind": "skill",
-    "level": "Introductory",
+    "category": "SKILL BADGE",
+    "level": "Intermediate",
     "labs": 5,
-    "credits": 5,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/759"
+    "url": "https://www.skills.google/course_templates/759",
+    "verified": true
   },
   {
-    "id": "749",
+    "id": "skill-749",
     "title": "Monitor and Log with Google Cloud Observability",
     "kind": "skill",
-    "level": "Intermediate",
+    "category": "SKILL BADGE",
+    "level": "Introductory",
     "labs": 5,
-    "credits": 9,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/749"
+    "url": "https://www.skills.google/course_templates/749",
+    "verified": true
   },
   {
-    "id": "653",
+    "id": "skill-653",
     "title": "Monitor and Manage Google Cloud Resources",
     "kind": "skill",
-    "level": "Intermediate",
+    "category": "SKILL BADGE",
+    "level": "Introductory",
     "labs": 4,
-    "credits": 4,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/653"
+    "url": "https://www.skills.google/course_templates/653",
+    "verified": true
   },
   {
-    "id": "761",
+    "id": "skill-761",
     "title": "Monitor Environments with Google Cloud Managed Service for Prometheus",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Intermediate",
     "labs": 5,
-    "credits": 13,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/761"
+    "url": "https://www.skills.google/course_templates/761",
+    "verified": true
   },
   {
-    "id": "747",
+    "id": "skill-747",
     "title": "Monitoring in Google Cloud",
     "kind": "skill",
-    "level": "Intermediate",
-    "labs": 1,
-    "credits": 0,
-    "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/747"
-  },
-  {
-    "id": "748",
-    "title": "Networking Fundamentals on Google Cloud",
-    "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Introductory",
     "labs": 4,
-    "credits": 4,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/748"
+    "url": "https://www.skills.google/course_templates/747",
+    "verified": true
   },
   {
-    "id": "655",
+    "id": "skill-655",
     "title": "Optimize Costs for Google Kubernetes Engine",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Intermediate",
     "labs": 5,
-    "credits": 25,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/655"
+    "url": "https://www.skills.google/course_templates/655",
+    "verified": true
   },
   {
-    "id": "656",
+    "id": "skill-726",
+    "title": "Organize and Govern Data with Knowledge Catalog",
+    "kind": "skill",
+    "category": "SKILL BADGE",
+    "level": "Introductory",
+    "labs": 4,
+    "pts": 0.5,
+    "url": "https://www.skills.google/course_templates/726",
+    "verified": true,
+    "aliases": [
+      "Get Started with Dataplex"
+    ]
+  },
+  {
+    "id": "skill-656",
     "title": "Perform Predictive Data Analysis in BigQuery",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Intermediate",
-    "labs": 1,
-    "credits": 0,
+    "labs": 5,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/656"
+    "url": "https://www.skills.google/course_templates/656",
+    "verified": true
   },
   {
-    "id": "628",
+    "id": "skill-628",
     "title": "Prepare Data for Looker Dashboards and Reports",
     "kind": "skill",
-    "level": "Intermediate",
+    "category": "SKILL BADGE",
+    "level": "Introductory",
     "labs": 5,
-    "credits": 0,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/628"
+    "url": "https://www.skills.google/course_templates/628",
+    "verified": true
   },
   {
-    "id": "631",
+    "id": "skill-631",
     "title": "Prepare Data for ML APIs on Google Cloud",
     "kind": "skill",
-    "level": "Intermediate",
-    "labs": 9,
-    "credits": 13,
+    "category": "SKILL BADGE",
+    "level": "Introductory",
+    "labs": 7,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/631"
+    "url": "https://www.skills.google/course_templates/631",
+    "verified": true
   },
   {
-    "id": "976",
-    "title": "Prompt Design in Vertex AI",
+    "id": "skill-976",
+    "title": "Prompt Design in Agent Platform",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Introductory",
     "labs": 4,
-    "credits": 0,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/976"
+    "url": "https://www.skills.google/course_templates/976",
+    "verified": true,
+    "aliases": [
+      "Prompt Design in Vertex AI"
+    ]
   },
   {
-    "id": "784",
-    "title": "Protect Cloud Traffic with Chrome Enterprise Premium Security",
+    "id": "skill-751",
+    "title": "Secure Lakehouse Data",
     "kind": "skill",
-    "level": "Intermediate",
+    "category": "SKILL BADGE",
+    "level": "Introductory",
     "labs": 4,
-    "credits": 16,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/784"
+    "url": "https://www.skills.google/course_templates/751",
+    "verified": true,
+    "aliases": [
+      "Secure BigLake Data"
+    ]
   },
   {
-    "id": "751",
-    "title": "Secure BigLake Data",
-    "kind": "skill",
-    "level": "Intermediate",
-    "labs": 4,
-    "credits": 4,
-    "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/751"
-  },
-  {
-    "id": "1164",
+    "id": "skill-1164",
     "title": "Secure Software Delivery",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Intermediate",
     "labs": 4,
-    "credits": 16,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/1164"
+    "url": "https://www.skills.google/course_templates/1164",
+    "verified": true
   },
   {
-    "id": "641",
+    "id": "skill-641",
     "title": "Set Up a Google Cloud Network",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Introductory",
     "labs": 4,
-    "credits": 8,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/641"
+    "url": "https://www.skills.google/course_templates/641",
+    "verified": true
   },
   {
-    "id": "637",
+    "id": "skill-637",
     "title": "Set Up an App Dev Environment on Google Cloud",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Introductory",
-    "labs": 1,
-    "credits": 0,
+    "labs": 10,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/637"
+    "url": "https://www.skills.google/course_templates/637",
+    "verified": true
   },
   {
-    "id": "657",
+    "id": "skill-657",
     "title": "Share Data Using Google Data Cloud",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Introductory",
     "labs": 5,
-    "credits": 9,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/657"
+    "url": "https://www.skills.google/course_templates/657",
+    "verified": true
   },
   {
-    "id": "659",
+    "id": "skill-659",
     "title": "Store, Process, and Manage Data on Google Cloud - Command Line",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Intermediate",
     "labs": 4,
-    "credits": 3,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/659"
+    "url": "https://www.skills.google/course_templates/659",
+    "verified": true
   },
   {
-    "id": "658",
+    "id": "skill-658",
     "title": "Store, Process, and Manage Data on Google Cloud - Console",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Intermediate",
     "labs": 4,
-    "credits": 3,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/658"
+    "url": "https://www.skills.google/course_templates/658",
+    "verified": true
   },
   {
-    "id": "752",
+    "id": "skill-752",
     "title": "Streaming Analytics into BigQuery",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Introductory",
     "labs": 4,
-    "credits": 2,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/752"
+    "url": "https://www.skills.google/course_templates/752",
+    "verified": true
   },
   {
-    "id": "753",
-    "title": "Tag and Discover BigLake Data",
-    "kind": "skill",
-    "level": "Introductory",
-    "labs": 4,
-    "credits": 3,
-    "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/753"
-  },
-  {
-    "id": "754",
+    "id": "skill-754",
     "title": "The Basics of Google Cloud Compute",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Introductory",
     "labs": 4,
-    "credits": 4,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/754"
+    "url": "https://www.skills.google/course_templates/754",
+    "verified": true
   },
   {
-    "id": "755",
+    "id": "skill-755",
     "title": "Use APIs to Work with Cloud Storage",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Introductory",
     "labs": 4,
-    "credits": 4,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/755"
+    "url": "https://www.skills.google/course_templates/755",
+    "verified": true
   },
   {
-    "id": "776",
+    "id": "skill-776",
     "title": "Use Functions, Formulas, and Charts in Google Sheets",
     "kind": "skill",
-    "level": "Introductory",
-    "labs": 1,
-    "credits": 0,
+    "category": "SKILL BADGE",
+    "level": "Intermediate",
+    "labs": 6,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/776"
+    "url": "https://www.skills.google/course_templates/776",
+    "verified": true
   },
   {
-    "id": "630",
+    "id": "skill-630",
     "title": "Use Machine Learning APIs on Google Cloud",
     "kind": "skill",
-    "level": "Intermediate",
-    "labs": 7,
-    "credits": 31,
+    "category": "SKILL BADGE",
+    "level": "Advanced",
+    "labs": 6,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/630"
+    "url": "https://www.skills.google/course_templates/630",
+    "verified": true
   },
   {
-    "id": "756",
+    "id": "skill-756",
     "title": "Using the Google Cloud Speech API",
     "kind": "skill",
+    "category": "SKILL BADGE",
     "level": "Introductory",
     "labs": 4,
-    "credits": 4,
     "pts": 0.5,
-    "url": "https://www.skills.google/course_templates/756"
+    "url": "https://www.skills.google/course_templates/756",
+    "verified": true
   }
 ]

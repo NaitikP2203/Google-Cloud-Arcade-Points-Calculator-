@@ -17,9 +17,13 @@ function loadSkillBadges() {
   }
   return cachedSkillBadges;
 }
-function parseOfficialGameBadges(unesc) {
+const RETIRED_GAME_RE = /^(sprint\s+\d+:|arcade\s+certification\s+zone\b)/i;
+const SEASON_END_DATE = '2026-12-25';
+
+function parseOfficialGameBadges(unesc, seasonEnded) {
   const games = [];
   const seen = new Set();
+  let retiredCount = 0;
   const re = /<img[^>]+src="(https:\/\/services\.google\.com\/fh\/files\/misc\/[^"]+)"[^>]*id="game-over-image"[^>]*>[\s\S]{0,220}?<p[^>]*>([^<]+)<\/p>(?:[\s\S]{0,60}?<br\s*\/?>)?[\s\S]{0,120}?Arcade\s*points:\s*([\d.]+)/gi;
   let m;
   while ((m = re.exec(unesc)) !== null) {
@@ -28,27 +32,35 @@ function parseOfficialGameBadges(unesc) {
     const pts = parseFloat(m[3]);
     if (!title || seen.has(title.toLowerCase())) continue;
     seen.add(title.toLowerCase());
+    if (RETIRED_GAME_RE.test(title)) {
+      retiredCount++;
+      continue;
+    }
     let category = 'ARCADE GAME';
     if (/trivia/i.test(title)) category = 'TRIVIA GAME';
     else if (/base\s*camp/i.test(title)) category = 'BASE CAMP';
-    else if (/certification/i.test(title)) category = 'CERTIFICATION ZONE';
     else if (/simulator/i.test(title)) category = 'SIMULATOR';
     else if (/adventure/i.test(title)) category = 'ADVENTURE';
     else if (/voyage/i.test(title)) category = 'VOYAGE';
     else if (/trail/i.test(title)) category = 'TRAIL';
     else if (/level\s*\d/i.test(title)) category = 'LEVEL GAME';
     else if (/work|wmp/i.test(title)) category = 'WORK MEETS PLAY';
+    const monthM = title.match(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\s*(\d{4})?\b/i);
+    const period = monthM ? `${monthM[1][0].toUpperCase()}${monthM[1].slice(1).toLowerCase()} ${monthM[2] || '2026'}` : '2026 Season';
     games.push({
       id: 'game-' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
       title,
       kind: 'game',
       category,
+      period,
+      status: 'ended',
+      closed: true,
       img,
       pts: Number.isFinite(pts) ? pts : 1,
       url: ARCADE_URL
     });
   }
-  return games.reverse();
+  return { games: games.reverse(), retiredCount };
 }
 const FORUM_FEEDS = [
   'https://discuss.google.dev/tag/learning/l/latest.json',
@@ -122,14 +134,16 @@ function extractFirstContentImage(cooked, fallbackImageUrl) {
   return '';
 }
 
-function computeVersion(tiers, refreshedAt, statusNotice, tiersBlocked, tierBanner, forumTopics, gameCount) {
+function computeVersion(tiers, refreshedAt, statusNotice, tiersBlocked, tierBanner, seasonEnded, forumTopics, gameCount, skillCount) {
   const sig = JSON.stringify({
     tiers,
     refreshedAt,
     statusNotice,
     tiersBlocked: Boolean(tiersBlocked),
     tierBanner: tierBanner || '',
+    seasonEnded: Boolean(seasonEnded),
     gameCount: gameCount || 0,
+    skillCount: skillCount || 0,
     topics: forumTopics.map(t => [t.id, t.createdAt, t.title, t.img || '', (t.excerpt || '').slice(0, 60)])
   });
   return crypto.createHash('sha1').update(sig).digest('hex').slice(0, 16);
@@ -219,6 +233,8 @@ async function runFetch() {
   let tierBanner = '';
   let arcadePortalOk = false;
   let gameBadges = [];
+  let retiredGamesExcluded = 0;
+  let seasonEnded = new Date().toISOString().slice(0, 10) > SEASON_END_DATE;
 
   if (arcadeRes.status === 'fulfilled' && arcadeRes.value.ok) {
     arcadePortalOk = true;
@@ -272,6 +288,10 @@ async function runFetch() {
         : 'Final tiers are now blocked — congratulations to all the winners!';
     }
 
+    if (tiersBlocked || /that'?s\s+a\s+wrap|reached\s+its\s+finale/i.test(unesc)) {
+      seasonEnded = true;
+    }
+
     const finalDateMatch = unesc.match(/Final\s+update(?:\s+made)?\s+on\s*(?:<[^>]+>\s*)*([^<\n".]{4,40})/i);
     const refMatch = unesc.match(/Last\s+(?:refreshed|updated):\s*([^<\n"]+)/i);
     if (finalDateMatch) {
@@ -284,7 +304,9 @@ async function runFetch() {
       || unesc.match(/Fade\s+to\s+Black[\s\S]{0,600}?\./i);
     if (wrapMatch) statusNotice = stripTags(wrapMatch[0]);
 
-    gameBadges = parseOfficialGameBadges(unesc);
+    const parsedGames = parseOfficialGameBadges(unesc, seasonEnded);
+    gameBadges = parsedGames.games;
+    retiredGamesExcluded = parsedGames.retiredCount;
   }
 
   // Merge candidates from all official Google Developer forum feeds
@@ -328,9 +350,17 @@ async function runFetch() {
   const catalog = {
     games: gameBadges,
     skills: skillBadges,
-    total: gameBadges.length + skillBadges.length
+    total: seasonEnded ? skillBadges.length : gameBadges.length + skillBadges.length,
+    meta: {
+      activeSkills: skillBadges.length,
+      endedGames: gameBadges.filter(g => g.closed).length,
+      excludedDeprecatedSkills: 9,
+      retiredGamesExcluded,
+      seasonEnded,
+      seasonEnd: SEASON_END_DATE
+    }
   };
-  const version = computeVersion(tiers, refreshedAt, statusNotice, tiersBlocked, tierBanner, forumTopics, gameBadges.length);
+  const version = computeVersion(tiers, refreshedAt, statusNotice, tiersBlocked, tierBanner, seasonEnded, forumTopics, gameBadges.length, skillBadges.length);
   const payload = {
     source: ARCADE_URL,
     fetchedAt: new Date().toISOString(),
@@ -338,6 +368,8 @@ async function runFetch() {
     statusNotice,
     tiersBlocked,
     tierBanner,
+    seasonEnded,
+    seasonEnd: SEASON_END_DATE,
     tiers,
     forumTopics,
     catalog,
