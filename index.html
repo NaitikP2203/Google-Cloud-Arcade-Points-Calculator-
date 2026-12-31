@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Arcade Tally — Google Cloud Arcade Points Calculator</title>
-<meta name="description" content="Calculate Google Cloud Arcade points, track live 2026 swag tier spots, browse incomplete badges, and follow official Google drops in real time.">
+<meta name="description" content="Calculate Google Cloud Arcade points, view final 2026 swag tier results, browse incomplete badges, and follow official Google drops in real time.">
 <meta property="og:title" content="Arcade Tally — Google Cloud Arcade Points Calculator">
-<meta property="og:description" content="Calculate Google Cloud Arcade points, track Facilitator milestones, and check live 2026 swag tier spots.">
+<meta property="og:description" content="Calculate Google Cloud Arcade points, track Facilitator milestones, and check official 2026 swag tier results.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,70 +15,74 @@
 :root,
 :root[data-theme="light"]{
   color-scheme:light;
-  /* Liquid Glass — Light Crystal */
-  --bg:#EFECE6;
-  --bg-nav:rgba(255,255,255,.52);
-  --surface:rgba(255,255,255,.46);
-  --surface-strong:rgba(255,255,255,.76);
-  --tray:rgba(255,255,255,.32);
-  --stage:rgba(255,255,255,.38);
-  --hover:rgba(255,255,255,.72);
-  --ink:#121210;
-  --ink-2:#2E2E2A;
-  --mute:#595952;
-  --line:rgba(18,18,16,.09);
-  --line-strong:rgba(18,18,16,.16);
-  /* Liquid Glass Optics */
-  --glass-blur:blur(30px) saturate(210%);
-  --glass-blur-sm:blur(18px) saturate(185%);
-  --glass-border:rgba(255,255,255,.88);
-  --glass-sheen:linear-gradient(145deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.12) 44%,rgba(255,255,255,.02) 100%);
-  --glass-highlight:inset 0 1.5px 0 rgba(255,255,255,.98),inset 0 0 0 .5px rgba(255,255,255,.7),inset 0 -1px 1px rgba(18,18,16,.06);
-  --glass-shadow:0 18px 42px -18px rgba(18,18,16,.16),0 4px 12px -4px rgba(18,18,16,.06);
-  --glass-shadow-hover:0 26px 56px -18px rgba(18,18,16,.22),0 8px 20px -6px rgba(18,18,16,.08);
-  /* Primary Accent: Signal Vermilion */
-  --accent:#D1381F;
-  --accent-hover:#B82E18;
+  /* 60-30-10 Hue-Aware Light Theme — 60% Warm Porcelain Canvas, 30% Cool-Shifted Slate Structure, 10% Focused Cobalt Accent */
+  /* 60% Neutral / Dominant Canvas (warm off-white, no harsh #FFFFFF) */
+  --bg:#F4F3EF;
+  --bg-nav:rgba(244,245,248,.82);
+  /* 30% Secondary Structure (subtle cool-slate tonal steps + hairline borders) */
+  --surface:rgba(255,255,253,.84);
+  --surface-strong:rgba(255,255,254,.95);
+  --menu-bg:rgba(246,247,250,.88);
+  --tray:rgba(226,230,238,.68);
+  --stage:rgba(234,237,243,.84);
+  --hover:rgba(229,233,241,.92);
+  --ink:#171B24;
+  --ink-2:#3D4554;
+  --mute:#646D7E;
+  --line:rgba(24,30,44,.08);
+  --line-strong:rgba(24,30,44,.15);
+  /* Frosted Glass Optics (restrained clarity over heavy haze) */
+  --glass-blur:blur(28px) saturate(175%);
+  --glass-blur-sm:blur(18px) saturate(165%);
+  --menu-blur:blur(36px) saturate(185%);
+  --glass-border:rgba(24,30,44,.09);
+  --glass-sheen:linear-gradient(155deg,rgba(255,255,255,.58) 0%,rgba(246,248,252,.12) 48%,rgba(24,30,44,.01) 100%);
+  --glass-highlight:inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(24,30,44,.03);
+  --glass-shadow:0 12px 32px -18px rgba(20,28,46,.14),0 2px 8px -3px rgba(20,28,46,.05);
+  --glass-shadow-hover:0 18px 40px -16px rgba(20,28,46,.18),0 6px 14px -6px rgba(20,28,46,.07);
+  /* 10% Accent: Focused Cobalt (reserved for primary CTAs, active tabs & key focal metrics) */
+  --accent:#2B5FE0;
+  --accent-hover:#214DC2;
   --accent-ink:#FFFFFF;
-  --accent-soft:rgba(209,56,31,.11);
-  --accent-ring:rgba(209,56,31,.28);
-  /* Data Contrast: Vermilion (Skill) vs Royal Ultramarine (Game) */
-  --skill:#D1381F;
-  --skill-soft:rgba(209,56,31,.11);
-  --game:#1E40AF;
-  --game-soft:rgba(30,64,175,.11);
-  /* Semantic Status */
-  --green:#166534;
-  --green-fill:#16A34A;
-  --green-soft:rgba(22,163,74,.13);
-  --amber:#9A4C07;
-  --amber-fill:#D97706;
-  --amber-soft:rgba(217,119,6,.14);
-  --red:#B91C1C;
-  --red-soft:rgba(185,28,28,.12);
-  /* Heatmap Ramp */
-  --heat-0:rgba(18,18,16,.07);
-  --heat-1:#F5B0A0;
-  --heat-2:#E5664B;
-  --heat-3:#C93118;
-  /* Liquid Ambient Light Pool */
-  --orb-1:rgba(235,96,64,.36);
-  --orb-2:rgba(52,118,246,.30);
-  --orb-3:rgba(245,166,35,.26);
-  --orb-4:rgba(24,184,166,.22);
+  --accent-soft:rgba(43,95,224,.10);
+  --accent-ring:rgba(43,95,224,.26);
+  /* Data Contrast: Cobalt (Skill) vs Deep Teal-Slate (Game) */
+  --skill:#2B5FE0;
+  --skill-soft:rgba(43,95,224,.10);
+  --game:#0F766E;
+  --game-soft:rgba(15,118,110,.10);
+  /* Semantic Status (hue-aware, calm saturation) */
+  --green:#166B44;
+  --green-fill:#1F8456;
+  --green-soft:rgba(31,132,86,.11);
+  --amber:#9E6210;
+  --amber-fill:#D0891E;
+  --amber-soft:rgba(208,137,30,.12);
+  --red:#B43232;
+  --red-soft:rgba(180,50,50,.10);
+  /* Heatmap Ramp (hue-shifted cobalt scale) */
+  --heat-0:rgba(24,30,44,.07);
+  --heat-1:#B6C8F7;
+  --heat-2:#628BF0;
+  --heat-3:#2B5FE0;
+  /* Subtle Atmospheric Pool (quiet cool tint behind 60% neutral canvas) */
+  --orb-1:rgba(43,95,224,.08);
+  --orb-2:rgba(15,118,110,.07);
+  --orb-3:rgba(100,116,168,.06);
+  --orb-4:rgba(208,137,30,.05);
   /* Typography */
   --font-display:'Bricolage Grotesque','DM Sans',system-ui,sans-serif;
   --font-sans:'DM Sans',system-ui,-apple-system,sans-serif;
   --font-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,monospace;
-  /* Rounded Liquid Geometry */
+  /* Rounded Geometry */
   --topbar-h:64px;
-  --r-lg:26px;
-  --r-md:22px;
+  --r-lg:24px;
+  --r-md:20px;
   --r-sm:14px;
   --r-xs:10px;
   --r-pill:999px;
-  --shadow-btn:0 10px 26px -8px rgba(209,56,31,.52),inset 0 1px 0 rgba(255,255,255,.45);
-  --shadow-pop:0 32px 68px -18px rgba(18,18,16,.24),0 6px 18px -6px rgba(18,18,16,.08),inset 0 1.5px 0 rgba(255,255,255,.95);
+  --shadow-btn:0 8px 20px -8px rgba(43,95,224,.44),inset 0 1px 0 rgba(255,255,255,.32);
+  --shadow-pop:0 28px 60px -16px rgba(18,24,38,.22),0 6px 18px -6px rgba(18,24,38,.09),0 0 0 1px rgba(24,30,44,.08),inset 0 1px 0 rgba(255,255,255,.88);
   --ease:cubic-bezier(.22,1,.36,1);
   --spring:cubic-bezier(.34,1.36,.64,1);
   --scroll-prog:0;
@@ -86,56 +90,60 @@
 
 :root[data-theme="dark"]{
   color-scheme:dark;
-  /* Liquid Glass — Obsidian Crystal */
-  --bg:#090910;
-  --bg-nav:rgba(255,255,255,.065);
-  --surface:rgba(255,255,255,.06);
-  --surface-strong:rgba(22,22,34,.76);
-  --tray:rgba(255,255,255,.05);
-  --stage:rgba(255,255,255,.04);
-  --hover:rgba(255,255,255,.11);
-  --ink:#F7F7F4;
-  --ink-2:#DADAD4;
-  --mute:#A4A49E;
-  --line:rgba(255,255,255,.10);
-  --line-strong:rgba(255,255,255,.20);
-  /* Liquid Glass Optics */
-  --glass-blur:blur(32px) saturate(200%);
-  --glass-blur-sm:blur(18px) saturate(180%);
-  --glass-border:rgba(255,255,255,.20);
-  --glass-sheen:linear-gradient(145deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.03) 44%,rgba(255,255,255,0) 100%);
-  --glass-highlight:inset 0 1px 0 rgba(255,255,255,.32),inset 0 0 0 .5px rgba(255,255,255,.14),inset 0 -1px 1px rgba(0,0,0,.38);
-  --glass-shadow:0 20px 48px -16px rgba(0,0,0,.64),0 6px 14px -6px rgba(0,0,0,.36);
-  --glass-shadow-hover:0 28px 60px -14px rgba(0,0,0,.78),0 10px 24px -6px rgba(0,0,0,.46);
-  /* Primary Accent */
-  --accent:#F45B41;
-  --accent-hover:#FF755E;
-  --accent-ink:#140704;
-  --accent-soft:rgba(244,91,65,.20);
-  --accent-ring:rgba(244,91,65,.40);
-  --skill:#F45B41;
-  --skill-soft:rgba(244,91,65,.18);
-  --game:#60A5FA;
-  --game-soft:rgba(96,165,250,.18);
-  --green:#4ADE80;
-  --green-fill:#22C55E;
-  --green-soft:rgba(74,222,128,.16);
-  --amber:#FBBF24;
-  --amber-fill:#F59E0B;
-  --amber-soft:rgba(251,191,36,.16);
-  --red:#F87171;
-  --red-soft:rgba(248,113,113,.16);
-  --heat-0:rgba(255,255,255,.08);
-  --heat-1:#843728;
-  --heat-2:#C44932;
-  --heat-3:#F45B41;
-  /* Liquid Ambient Light Pool */
-  --orb-1:rgba(244,91,65,.42);
-  --orb-2:rgba(59,130,246,.38);
-  --orb-3:rgba(168,85,247,.28);
-  --orb-4:rgba(20,184,166,.24);
-  --shadow-btn:0 10px 28px -8px rgba(244,91,65,.56),inset 0 1px 0 rgba(255,255,255,.42);
-  --shadow-pop:0 34px 72px -18px rgba(0,0,0,.86),0 0 0 1px var(--glass-border),inset 0 1px 0 rgba(255,255,255,.26);
+  /* 60-30-10 Hue-Aware Dark Theme — 60% Tinted Charcoal Canvas, 30% Stepped Slate Surfaces, 10% Desaturated Cobalt Accent */
+  /* 60% Neutral / Dominant Canvas (deep cool-tinted charcoal, no pure #000000) */
+  --bg:#111419;
+  --bg-nav:rgba(21,26,34,.82);
+  /* 30% Secondary Structure (luminance stepped up slightly: charcoal → slate) */
+  --surface:rgba(24,29,38,.86);
+  --surface-strong:rgba(31,38,50,.95);
+  --menu-bg:rgba(26,32,42,.88);
+  --tray:rgba(36,44,58,.72);
+  --stage:rgba(21,26,34,.88);
+  --hover:rgba(41,50,66,.84);
+  --ink:#E8ECF4;
+  --ink-2:#C2C9D6;
+  --mute:#8C95A6;
+  --line:rgba(226,232,240,.08);
+  --line-strong:rgba(226,232,240,.15);
+  /* Frosted Glass Optics */
+  --glass-blur:blur(28px) saturate(165%);
+  --glass-blur-sm:blur(18px) saturate(160%);
+  --menu-blur:blur(36px) saturate(185%);
+  --glass-border:rgba(226,232,240,.12);
+  --glass-sheen:linear-gradient(155deg,rgba(232,236,244,.07) 0%,rgba(232,236,244,.02) 48%,rgba(11,14,19,0) 100%);
+  --glass-highlight:inset 0 1px 0 rgba(232,236,244,.12),inset 0 -1px 0 rgba(0,0,0,.28);
+  --glass-shadow:0 16px 38px -16px rgba(0,0,0,.52),0 4px 12px -4px rgba(0,0,0,.32);
+  --glass-shadow-hover:0 22px 48px -14px rgba(0,0,0,.64),0 8px 18px -6px rgba(0,0,0,.38);
+  /* 10% Accent: Desaturated Cobalt so highlights stay crisp without neon vibration */
+  --accent:#4F7CF6;
+  --accent-hover:#6990F8;
+  --accent-ink:#FFFFFF;
+  --accent-soft:rgba(79,124,246,.16);
+  --accent-ring:rgba(79,124,246,.34);
+  --skill:#6F95FF;
+  --skill-soft:rgba(111,149,255,.15);
+  --game:#4DB8B0;
+  --game-soft:rgba(77,184,176,.14);
+  --green:#58BE85;
+  --green-fill:#36A468;
+  --green-soft:rgba(88,190,133,.13);
+  --amber:#E0B24C;
+  --amber-fill:#CB9930;
+  --amber-soft:rgba(224,178,76,.14);
+  --red:#E07676;
+  --red-soft:rgba(224,118,118,.14);
+  --heat-0:rgba(226,232,240,.07);
+  --heat-1:#25355B;
+  --heat-2:#3858A8;
+  --heat-3:#5E88F6;
+  /* Subtle Atmospheric Pool (quiet cool slate depth) */
+  --orb-1:rgba(79,124,246,.09);
+  --orb-2:rgba(77,184,176,.08);
+  --orb-3:rgba(104,118,184,.07);
+  --orb-4:rgba(224,178,76,.05);
+  --shadow-btn:0 8px 22px -8px rgba(79,124,246,.42),inset 0 1px 0 rgba(255,255,255,.26);
+  --shadow-pop:0 32px 68px -16px rgba(0,0,0,.78),0 0 0 1px rgba(226,232,240,.12),inset 0 1px 0 rgba(232,236,244,.16);
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -322,7 +330,7 @@ code,.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
   font-size:10px;
   font-weight:700;
   display:inline-flex;align-items:center;justify-content:center;
-  box-shadow:0 2px 8px rgba(209,56,31,.45),0 0 0 2px var(--bg);
+  box-shadow:0 2px 8px rgba(43,95,224,.45),0 0 0 2px var(--bg);
 }
 
 .profile-menu-wrap{position:relative}
@@ -360,24 +368,26 @@ code,.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
 }
 .pill-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-/* Dropdown & Notification Panel */
+/* Dropdown & Notification Panel — Clear Frosted Glass Blur (outside header backdrop root) */
 .dropdown-menu{
-  position:absolute;
-  top:calc(100% + 8px);right:0;
-  width:258px;
+  position:fixed;
+  top:calc(var(--topbar-h) + 8px);
+  right:max(20px, calc((100vw - 1240px) / 2 + 20px));
+  width:min(272px, calc(100vw - 24px));
   padding:8px;
   border-radius:var(--r-md);
-  background:var(--surface-strong);
-  backdrop-filter:var(--glass-blur);
-  -webkit-backdrop-filter:var(--glass-blur);
-  border:1px solid var(--glass-border);
+  background:var(--menu-bg);
+  backdrop-filter:var(--menu-blur);
+  -webkit-backdrop-filter:var(--menu-blur);
+  border:1px solid var(--line-strong);
   box-shadow:var(--shadow-pop);
-  z-index:60;
+  z-index:72;
   animation:popIn .16s var(--ease);
 }
+@media (max-width:639px){.dropdown-menu{right:12px}}
 @keyframes popIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
 .dropdown-label{
-  padding:4px 8px 6px;
+  padding:5px 10px 6px;
   font-family:var(--font-mono);
   font-size:10.5px;
   font-weight:700;
@@ -388,30 +398,31 @@ code,.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
 .dropdown-item{
   width:100%;
   display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:8px 9px;
+  padding:9px 10px;
   border-radius:var(--r-xs);
   font-size:13px;
   font-weight:600;
   color:var(--ink-2);
   text-align:left;
+  transition:background .15s var(--ease),color .15s var(--ease);
 }
-.dropdown-item:hover{background:var(--tray);color:var(--ink)}
+.dropdown-item:hover{background:var(--hover);color:var(--ink)}
 .dropdown-item.is-active{background:var(--accent-soft);color:var(--accent)}
 .dropdown-item.danger{color:var(--red)}
 .dropdown-item.danger:hover{background:var(--red-soft)}
 .dropdown-item-meta{font-family:var(--font-mono);font-size:11.5px;color:var(--mute);white-space:nowrap}
-.dropdown-sep{height:1px;background:var(--line);margin:6px 4px}
+.dropdown-sep{height:1px;background:var(--line-strong);margin:6px 6px}
 
 .notif-panel{
   position:fixed;
-  top:calc(var(--topbar-h) + 8px);right:20px;
+  top:calc(var(--topbar-h) + 10px);right:20px;
   width:min(410px,calc(100vw - 24px));
   max-height:min(76vh,620px);
   display:flex;flex-direction:column;
-  background:var(--surface-strong);
-  backdrop-filter:var(--glass-blur);
-  -webkit-backdrop-filter:var(--glass-blur);
-  border:1px solid var(--glass-border);
+  background:var(--menu-bg);
+  backdrop-filter:var(--menu-blur);
+  -webkit-backdrop-filter:var(--menu-blur);
+  border:1px solid var(--line-strong);
   border-radius:var(--r-md);
   box-shadow:var(--shadow-pop);
   z-index:70;
@@ -419,8 +430,8 @@ code,.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
   animation:popIn .18s var(--ease);
 }
 .notif-head{
-  padding:12px 14px;
-  border-bottom:1px solid var(--line);
+  padding:13px 16px;
+  border-bottom:1px solid var(--line-strong);
   display:flex;align-items:center;justify-content:space-between;gap:8px;
 }
 .notif-head strong{font-family:var(--font-display);font-size:14.5px}
@@ -428,12 +439,13 @@ code,.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
 .notif-list{overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:4px}
 .notif-item{
   display:flex;gap:10px;
-  padding:8px;
+  padding:9px;
   border-radius:var(--r-xs);
   border-bottom:1px solid var(--line);
+  transition:background .15s var(--ease);
 }
 .notif-item:last-child{border-bottom:0}
-.notif-item:hover{background:var(--tray)}
+.notif-item:hover{background:var(--hover)}
 .notif-thumb{
   width:56px;height:56px;
   border-radius:var(--r-xs);
@@ -448,10 +460,12 @@ code,.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
 .notif-copy p{font-size:12px;color:var(--mute);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .notif-meta{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--mute);margin-top:2px}
 
-/* Mobile Drawer */
+/* Mobile Drawer — Clear Frosted Glass + Blurred Backdrop */
 .backdrop{
   position:fixed;inset:0;
-  background:rgba(12,12,14,.48);
+  background:rgba(14,17,23,.42);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
   z-index:80;
   opacity:0;pointer-events:none;
   transition:opacity .2s var(--ease);
@@ -460,10 +474,10 @@ code,.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
 .drawer{
   position:fixed;top:0;left:0;bottom:0;
   width:min(300px,84vw);
-  background:var(--surface-strong);
-  backdrop-filter:var(--glass-blur);
-  -webkit-backdrop-filter:var(--glass-blur);
-  border-right:1px solid var(--glass-border);
+  background:var(--menu-bg);
+  backdrop-filter:var(--menu-blur);
+  -webkit-backdrop-filter:var(--menu-blur);
+  border-right:1px solid var(--line-strong);
   box-shadow:var(--shadow-pop);
   z-index:90;
   display:flex;flex-direction:column;
@@ -856,6 +870,16 @@ textarea.field{resize:vertical;min-height:74px;line-height:1.45;border-radius:va
   font-size:13px;color:var(--ink-2);line-height:1.52;
   display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
 }
+.tier-blocked-note{
+  padding:9px 12px;
+  border-radius:var(--r-xs);
+  background:var(--amber-soft);
+  border:1px solid rgba(208,137,30,.24);
+  color:var(--amber);
+  font-size:12.5px;
+  font-weight:600;
+  line-height:1.4;
+}
 .showcase-links{
   display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;
   padding-top:12px;
@@ -1143,8 +1167,8 @@ textarea.field{resize:vertical;min-height:74px;line-height:1.45;border-radius:va
   box-shadow:0 2px 10px rgba(0,0,0,.08),var(--glass-highlight);
 }
 [data-theme="dark"] .cat-seg button.is-active{
-  background:rgba(255,255,255,.15);color:#FFFFFF;
-  box-shadow:0 4px 16px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.28);
+  background:#EDF0F5;color:#161B24;
+  box-shadow:0 4px 14px rgba(0,0,0,.32);
 }
 .cat-seg button .seg-cnt{font-family:var(--font-mono);font-size:11px;opacity:.72}
 .inc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -1153,43 +1177,56 @@ textarea.field{resize:vertical;min-height:74px;line-height:1.45;border-radius:va
   backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
   border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;
   display:flex;flex-direction:column;
-  box-shadow:var(--glass-highlight),var(--shadow-sm);
-  transition:transform .28s var(--spring),box-shadow .25s var(--ease),border-color .22s var(--ease);
+  box-shadow:var(--glass-highlight),var(--glass-shadow);
+  transition:transform .26s var(--spring),box-shadow .24s var(--ease),border-color .22s var(--ease);
 }
-.inc-card:hover{transform:translateY(-3px);border-color:var(--line-strong);box-shadow:var(--glass-highlight),var(--shadow-md)}
+.inc-card:hover{transform:translateY(-3px);border-color:var(--line-strong);box-shadow:var(--glass-highlight),var(--glass-shadow-hover)}
 .inc-stage{
   position:relative;aspect-ratio:16/10;width:100%;overflow:hidden;
   display:flex;flex-direction:column;align-items:center;justify-content:space-between;
-  padding:16px 18px 18px;text-align:center;
+  padding:18px 20px 18px;text-align:center;
 }
 .inc-stage.is-skill{
-  background:linear-gradient(155deg,rgba(30,41,59,.92),rgba(15,23,42,.96));
-  color:#FFFFFF;
+  background:linear-gradient(160deg,#2A3340 0%,#1E2530 100%);
+  color:#F3F6FA;
 }
 .inc-stage.is-skill::before{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:radial-gradient(rgba(255,255,255,.11) 1px,transparent 1px);
+  background-image:radial-gradient(rgba(235,240,248,.11) 1.05px,transparent 1.05px);
   background-size:16px 16px;
 }
-.inc-stage.is-game{background:#0F1E35;color:#FFFFFF;padding:0;justify-content:center}
+/* Corner viewfinder L-brackets matching official Skill Badge card artwork */
+.inc-stage.is-skill::after{
+  content:"";position:absolute;inset:12px;pointer-events:none;
+  background:
+    linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,.16)) top right / 10px 2px no-repeat,
+    linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,.16)) top right / 2px 10px no-repeat,
+    linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,.16)) bottom left / 10px 2px no-repeat,
+    linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,.16)) bottom left / 2px 10px no-repeat;
+}
+.inc-stage.is-skill.has-img{padding:12px;justify-content:center}
+.inc-stage.is-skill.has-img img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.35));transition:transform .35s var(--ease)}
+.inc-card:hover .inc-stage.is-skill.has-img img{transform:scale(1.05)}
+.inc-stage.is-game{background:#182232;color:#F3F6FA;padding:0;justify-content:center}
 .inc-stage.is-game img{width:100%;height:100%;object-fit:contain;padding:14px 16px;transition:transform .35s var(--ease)}
 .inc-card:hover .inc-stage.is-game img{transform:scale(1.06)}
 .inc-cloud-mark{
-  position:absolute;width:150px;height:150px;opacity:.08;pointer-events:none;
-  top:50%;left:50%;transform:translate(-50%,-50%);
+  position:absolute;width:168px;height:168px;opacity:.085;pointer-events:none;
+  top:52%;left:50%;transform:translate(-50%,-50%);color:#DCE3EE;
 }
-.inc-gbrand{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.01em;color:rgba(255,255,255,.94)}
-.inc-stage-title{position:relative;z-index:1;font-family:var(--font-display);font-size:15.5px;font-weight:700;line-height:1.28;letter-spacing:-.015em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.inc-gbrand{position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;letter-spacing:.005em;color:#F3F6FA}
+.inc-stage-title{position:relative;z-index:1;font-family:var(--font-display);font-size:15.5px;font-weight:700;line-height:1.28;letter-spacing:-.015em;max-width:92%;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:#F7F9FC}
 .inc-lvl-pill{
-  position:relative;z-index:1;padding:5px 12px;border-radius:var(--r-pill);
-  background:#F5B700;color:#111110;font-family:var(--font-mono);
-  font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  position:relative;z-index:1;padding:5px 13px;border-radius:3px;
+  background:#F5BE00;color:#14171A;font-family:var(--font-sans);
+  font-size:10px;font-weight:800;letter-spacing:.065em;text-transform:uppercase;
+  box-shadow:0 2px 8px rgba(0,0,0,.22);
 }
 .inc-cat-pill{
   position:absolute;top:12px;left:12px;z-index:2;
   padding:4px 10px;border-radius:var(--r-pill);
-  background:rgba(15,23,42,.78);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);
-  font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.05em;color:#F8FAFC;text-transform:uppercase;
+  background:rgba(18,22,28,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);
+  font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.05em;color:#EDF0F5;text-transform:uppercase;
 }
 .inc-gbar{display:grid;grid-template-columns:repeat(4,1fr);height:4px;width:100%;flex:0 0 auto}
 .inc-gbar i:nth-child(1){background:#EA4335}
@@ -1202,23 +1239,23 @@ textarea.field{resize:vertical;min-height:74px;line-height:1.45;border-radius:va
 .inc-labs{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2)}
 .inc-labs-ico{
   width:28px;height:28px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;
-  background:var(--game-soft);color:var(--game);border:1px solid rgba(30,64,175,.18);flex:0 0 auto;
+  background:var(--game-soft);color:var(--game);border:1px solid rgba(15,118,110,.18);flex:0 0 auto;
 }
-[data-theme="dark"] .inc-labs-ico{border-color:rgba(147,197,253,.28)}
+[data-theme="dark"] .inc-labs-ico{border-color:rgba(77,184,176,.28)}
 .inc-pts{
   padding:4px 11px;border-radius:var(--r-pill);
-  background:var(--green-soft);color:var(--green);border:1px solid rgba(22,101,52,.2);
+  background:var(--green-soft);color:var(--green);border:1px solid rgba(31,132,86,.22);
   font-family:var(--font-mono);font-size:12px;font-weight:700;white-space:nowrap;
 }
-[data-theme="dark"] .inc-pts{border-color:rgba(74,222,128,.24)}
+[data-theme="dark"] .inc-pts{border-color:rgba(88,190,133,.28)}
 .inc-cta{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
   height:40px;width:100%;border-radius:var(--r-pill);
   background:var(--accent);color:var(--accent-ink);font-size:13.5px;font-weight:700;
-  box-shadow:0 4px 14px rgba(209,56,31,.24),inset 0 1px 0 rgba(255,255,255,.28);
+  box-shadow:0 4px 14px rgba(43,95,224,.28),inset 0 1px 0 rgba(255,255,255,.28);
   transition:transform .2s var(--spring),background .18s var(--ease),box-shadow .2s var(--ease);
 }
-.inc-cta:hover{background:var(--accent-hover);transform:translateY(-1px);box-shadow:0 6px 18px rgba(209,56,31,.32),inset 0 1px 0 rgba(255,255,255,.32)}
+.inc-cta:hover{background:var(--accent-hover);transform:translateY(-1px);box-shadow:0 6px 18px rgba(43,95,224,.36),inset 0 1px 0 rgba(255,255,255,.32)}
 .inc-cta:active{transform:scale(.97)}
 @media (max-width:1080px){.inc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:639px){.inc-grid{grid-template-columns:1fr}.cat-seg{gap:4px;padding:4px}.cat-seg button{font-size:11.5px;gap:4px;padding:0 6px}.cat-seg button .seg-cnt{font-size:10px}}
@@ -1443,18 +1480,18 @@ textarea.field{resize:vertical;min-height:74px;line-height:1.45;border-radius:va
 }
 .to-top-btn.is-shown{opacity:1;pointer-events:auto;transform:none}
 
-/* Certificate Modal */
+/* Certificate Modal — Clear Frosted Glass */
 .modal-backdrop{
-  position:fixed;inset:0;background:rgba(12,12,18,.48);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  position:fixed;inset:0;background:rgba(14,17,23,.46);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   display:flex;align-items:center;justify-content:center;padding:16px;z-index:100;
 }
 .modal-box{
   width:min(760px,100%);
-  background:var(--surface-strong);
-  backdrop-filter:var(--glass-blur);
-  -webkit-backdrop-filter:var(--glass-blur);
-  border:1px solid var(--glass-border);
+  background:var(--menu-bg);
+  backdrop-filter:var(--menu-blur);
+  -webkit-backdrop-filter:var(--menu-blur);
+  border:1px solid var(--line-strong);
   border-radius:var(--r-lg);box-shadow:var(--shadow-pop);padding:18px;
   display:flex;flex-direction:column;gap:12px;
 }
@@ -1518,8 +1555,8 @@ textarea.field{resize:vertical;min-height:74px;line-height:1.45;border-radius:va
         <span class="brand-mark" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
             <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-opacity=".35" stroke-width="2.2"/>
-            <path d="M12 4a8 8 0 0 1 8 8" stroke="#F45B41" stroke-width="2.6" stroke-linecap="round"/>
-            <circle cx="12" cy="12" r="3" fill="#60A5FA"/>
+            <path d="M12 4a8 8 0 0 1 8 8" stroke="#6F95FF" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="3" fill="#4DB8B0"/>
           </svg>
         </span>
         <span>Arcade Tally<span class="brand-dot">.</span></span>
@@ -1541,7 +1578,6 @@ textarea.field{resize:vertical;min-height:74px;line-height:1.45;border-radius:va
           <span class="pill-name" id="pillName">Profiles</span>
           <svg class="ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
         </button>
-        <div class="dropdown-menu" id="profileDropdown" hidden></div>
       </div>
 
       <button type="button" class="icon-btn" id="notifBtn" aria-label="Program notifications and drops" aria-expanded="false">
@@ -1556,6 +1592,8 @@ textarea.field{resize:vertical;min-height:74px;line-height:1.45;border-radius:va
   </div>
   <div class="scroll-progress" aria-hidden="true"></div>
 </header>
+
+<div class="dropdown-menu" id="profileDropdown" hidden role="menu" aria-label="Saved profiles"></div>
 
 <div class="notif-panel" id="notifPanel" hidden role="dialog" aria-label="Notifications and Program News">
   <div class="notif-head">
@@ -1574,8 +1612,8 @@ textarea.field{resize:vertical;min-height:74px;line-height:1.45;border-radius:va
     <div class="brand">
       <span class="brand-mark" aria-hidden="true">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-          <path d="M12 4a8 8 0 0 1 8 8" stroke="#F45B41" stroke-width="2.6" stroke-linecap="round"/>
-          <circle cx="12" cy="12" r="3" fill="#60A5FA"/>
+          <path d="M12 4a8 8 0 0 1 8 8" stroke="#6F95FF" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="12" cy="12" r="3" fill="#4DB8B0"/>
         </svg>
       </span>
       <span>Arcade Tally<span class="brand-dot">.</span></span>
@@ -1677,13 +1715,15 @@ const say=(t,tone='')=>{const m=$('msg');m.textContent=t;if(tone)m.dataset.tone=
 // Real-time State synced with go.skills.google/arcade & discuss.google.dev via SSE + /api/arcade-live
 let liveArcade={
   source:'https://go.skills.google/arcade?utm_source=qwiklabs&utm_medium=lp&utm_campaign=old-site',
-  refreshedAt:'Dec 21, 2026 at 8:08 AM UTC',
+  refreshedAt:'December 25, 2026',
   statusNotice:"GG, everyone! That's a wrap on the Google Skills Arcade 2026 games and challenges. We hope you had as much fun earning badges as we did cheering you on. Don't log off just yet, though — Arcade Prize Counter 2026 is up next! Keep an eye on your inbox: we'll be sending out your final points tally in a couple of weeks, followed shortly by your Arcade Prize Counter invite.",
+  tiersBlocked:true,
+  tierBanner:'Final tiers are now blocked — congratulations to all the winners!',
   tiers:{
-    Trooper:{remaining:3153,total:6000},
-    Ranger:{remaining:1804,total:4000},
-    Champion:{remaining:529,total:3000},
-    Legend:{remaining:156,total:2500}
+    Trooper:{mode:'final',winners:3115,pct:47,widthPct:47.45,total:6000},
+    Ranger:{mode:'final',winners:2196,pct:55,widthPct:54.9,total:4000},
+    Champion:{mode:'final',winners:2554,pct:85,widthPct:85.13,total:3000},
+    Legend:{mode:'final',winners:2433,pct:97,widthPct:97.32,total:2500}
   },
   forumTopics:[],
   catalog:{games:[],skills:[],total:0},
@@ -1706,10 +1746,50 @@ const homeDraft={url:'',name:'',paste:'',drawerOpen:false,mfOpen:false};
 
 function tierSpots(name,fallbackTotal){
   const t=liveArcade.tiers&&liveArcade.tiers[name];
-  if(t&&typeof t.remaining==='number'&&typeof t.total==='number'){
-    return {remaining:t.remaining,total:t.total,pct:Math.max(4,Math.min(100,Math.round((t.remaining/t.total)*100)))};
+  if(t&&t.mode==='final'&&typeof t.winners==='number'){
+    const total=typeof t.total==='number'?t.total:fallbackTotal;
+    const pct=typeof t.pct==='number'?t.pct:Math.round((t.winners/total)*100);
+    const widthPct=typeof t.widthPct==='number'?t.widthPct:pct;
+    return {
+      mode:'final',
+      value:t.winners,
+      winners:t.winners,
+      remaining:null,
+      total,
+      pct:Math.max(0,Math.min(100,pct)),
+      widthPct:Math.max(2,Math.min(100,widthPct)),
+      label:'Final winners',
+      subLabel:`${t.winners.toLocaleString()} ${name}s (${pct}%)`,
+      shortLabel:`${t.winners.toLocaleString()} winners · ${pct}%`
+    };
   }
-  return {remaining:null,total:fallbackTotal,pct:100};
+  if(t&&typeof t.remaining==='number'&&typeof t.total==='number'){
+    const pct=Math.max(4,Math.min(100,Math.round((t.remaining/t.total)*100)));
+    return {
+      mode:'open',
+      value:t.remaining,
+      winners:null,
+      remaining:t.remaining,
+      total:t.total,
+      pct,
+      widthPct:pct,
+      label:'Spots left',
+      subLabel:`${t.remaining.toLocaleString()} / ${t.total.toLocaleString()}`,
+      shortLabel:`${t.remaining.toLocaleString()} left`
+    };
+  }
+  return {
+    mode:'unknown',
+    value:fallbackTotal,
+    winners:null,
+    remaining:null,
+    total:fallbackTotal,
+    pct:100,
+    widthPct:100,
+    label:'Capacity',
+    subLabel:fallbackTotal.toLocaleString(),
+    shortLabel:`${fallbackTotal.toLocaleString()} spots`
+  };
 }
 
 function formatClockNow(){
@@ -1769,6 +1849,14 @@ function applyLivePayload(d,opts={}){
     liveArcade.tiers={...liveArcade.tiers,...d.tiers};
     if(JSON.stringify(liveArcade.tiers)!==prevTiers)changed=true;
   }
+  if(typeof d.tiersBlocked==='boolean'&&d.tiersBlocked!==liveArcade.tiersBlocked){
+    liveArcade.tiersBlocked=d.tiersBlocked;
+    changed=true;
+  }
+  if(d.tierBanner&&d.tierBanner!==liveArcade.tierBanner){
+    liveArcade.tierBanner=d.tierBanner;
+    changed=true;
+  }
   if(d.refreshedAt&&d.refreshedAt!==liveArcade.refreshedAt){
     liveArcade.refreshedAt=d.refreshedAt;
     changed=true;
@@ -1816,7 +1904,7 @@ function applyLivePayload(d,opts={}){
   if(newlyAdded.length){
     say(`New official update: ${newlyAdded[0].title}`,'ok');
   }else if(opts.force){
-    say('Synced latest official announcements, tier spots, and badge catalog.','ok');
+    say('Synced latest official announcements, tier results, and badge catalog.','ok');
   }
 
   const activeEl=document.activeElement;
@@ -2263,7 +2351,7 @@ function buildNotifications(){
         mediaBg:'var(--stage)',
         mediaFit:'pad',
         title:`${p.name}: ${fmtPts(nx[1]-c.total)} pts to ${nx[0]} Tier`,
-        body:`Score ${fmtPts(c.total)} pts (${c.counted} counted badges). ${sp.remaining!==null?sp.remaining.toLocaleString()+' of '+sp.total.toLocaleString()+' spots left.':''}`,
+        body:`Score ${fmtPts(c.total)} pts (${c.counted} counted badges). ${sp.mode==='final'?`${sp.winners.toLocaleString()} ${nx[0]}s locked (${sp.pct}%).`:sp.remaining!==null?`${sp.remaining.toLocaleString()} of ${sp.total.toLocaleString()} spots left.`:''}`,
         date:'Your Profile',
         link:'',
         linkLabel:''
@@ -2549,7 +2637,7 @@ function renderHomeShowcasePanel(){
     const [name,req,fallbackTotal]=tierMatch;
     const info=GOOGLE_MEDIA.tiers[name];
     const sp=tierSpots(name,fallbackTotal);
-    const low=sp.remaining!==null&&sp.pct<25;
+    const barCls=sp.mode==='final'?(sp.pct>=85?'amber':''):(sp.remaining!==null&&sp.pct<25?'':'green');
     bodyHTML=`
       <div class="tier-stage">
         <img class="tier-stage-emblem" src="${info.emblem}" alt="${esc(name)} emblem" referrerpolicy="no-referrer">
@@ -2562,10 +2650,10 @@ function renderHomeShowcasePanel(){
         </div>
         <div class="swag-spots">
           <div class="swag-spots-row">
-            <span>Remaining spots</span>
-            <b>${sp.remaining!==null?sp.remaining.toLocaleString()+' / '+sp.total.toLocaleString():sp.total.toLocaleString()}</b>
+            <span>${esc(sp.label)}</span>
+            <b>${esc(sp.subLabel)}</b>
           </div>
-          <div class="prog-bar ${low?'':'green'}"><i style="width:${sp.pct}%"></i></div>
+          <div class="prog-bar ${barCls}"><i style="width:${sp.widthPct}%"></i></div>
         </div>
         <p style="font-size:13px;color:var(--ink-2);line-height:1.45">${esc(info.items)}</p>
       </div>
@@ -2588,6 +2676,7 @@ function renderHomeShowcasePanel(){
           <strong>Official Portal Status</strong>
           <button type="button" class="btn btn-sm" id="syncLiveBtn">${SVG.refresh(liveArcade.syncing)}${liveArcade.syncing?'Syncing…':'Sync Live'}</button>
         </div>
+        ${liveArcade.tiersBlocked&&liveArcade.tierBanner?`<div class="tier-blocked-note">${esc(liveArcade.tierBanner)}</div>`:''}
         <p class="showcase-notice">${esc(liveArcade.statusNotice)}</p>
         <div class="meta mono live-status-meta"><span class="live-dot ${liveArcade.syncStatus==='live'&&!liveArcade.loading?'is-live':''}" data-live-dot></span><span data-live-meta>${esc(formatLiveMeta())}</span><span class="live-clock-pill" data-live-clock>${esc(formatClockNow())}</span></div>
       </div>
@@ -2616,7 +2705,7 @@ function renderHome(){
       <div class="home-left">
         <span class="home-season">Arcade · 2026</span>
         <h1>Count your Arcade score.</h1>
-        <p class="home-lead">Instant points, tier eligibility, and live swag spots.</p>
+        <p class="home-lead">Instant points, tier eligibility, and final swag tier results.</p>
 
         <div class="cmd-block">
           <div class="url-row">
@@ -2650,16 +2739,16 @@ function renderHome(){
           </details>
         </div>
 
-        <div class="ledger-strip" aria-label="Live remaining spots by tier">
+        <div class="ledger-strip" aria-label="${liveArcade.tiersBlocked?'Final locked winners by tier':'Live remaining spots by tier'}">
           ${RULES.tiers.map(t=>{
             const sp=tierSpots(t[0],t[2]);
-            const low=sp.remaining!==null && sp.pct<25;
+            const highlight=sp.mode==='final'?sp.pct>=90:(sp.remaining!==null && sp.pct<25);
             const active=homeCard===t[0];
             return `
               <button type="button" class="ledger-cell ${active?'is-selected':''}" data-hcard="${esc(t[0])}" title="Preview ${esc(t[0])} tier">
                 <span class="ledger-lbl">${esc(t[0])}</span>
-                <span class="ledger-val ${low?'low':''}" ${sp.remaining!==null?`data-count="${sp.remaining}" data-comma="1"`:''}>${sp.remaining!==null?sp.remaining.toLocaleString():sp.total.toLocaleString()}</span>
-                <span class="ledger-sub">${t[1]}+ pts</span>
+                <span class="ledger-val ${highlight?'low':''}" data-count="${sp.value}" data-comma="1">${sp.value.toLocaleString()}</span>
+                <span class="ledger-sub">${sp.mode==='final'?`${sp.pct}% · ${t[1]}+ pts`:`${t[1]}+ pts`}</span>
               </button>
             `;
           }).join('')}
@@ -2707,12 +2796,17 @@ function renderIncompleteCard(b){
   const isSkill=b.kind==='skill';
   const ptsTxt=`+${b.pts===0.5?'0.5':b.pts} ${b.pts===1?'Pt':'Pts'}`;
   const stage=isSkill
-    ?`<div class="inc-stage is-skill">
-        ${CLOUD_WM_SVG}
-        <span class="inc-gbrand">${GOOGLE_G_SVG} Google Cloud</span>
-        <div class="inc-stage-title">${esc(b.title)}</div>
-        <span class="inc-lvl-pill">SKILL BADGE · ${esc((b.level||'Introductory').toUpperCase())}</span>
-      </div>`
+    ?(b.img&&/^https:\/\//.test(b.img)
+      ?`<div class="inc-stage is-skill has-img">
+          ${CLOUD_WM_SVG}
+          ${imgTag(b.img,b.title,'',false)}
+        </div>`
+      :`<div class="inc-stage is-skill">
+          ${CLOUD_WM_SVG}
+          <span class="inc-gbrand">${GOOGLE_G_SVG} Google Cloud</span>
+          <div class="inc-stage-title">${esc(b.title)}</div>
+          <span class="inc-lvl-pill">SKILL BADGE · ${esc((b.level||'Introductory').toUpperCase())}</span>
+        </div>`)
     :`<div class="inc-stage is-game">
         <span class="inc-cat-pill">${esc(b.category||'ARCADE GAME')}</span>
         ${imgTag(b.img,b.title,'',false)}
@@ -2867,7 +2961,7 @@ function renderDashboard(){
                     <div class="tier-body">
                       <div class="tier-head">
                         <span class="tier-name"><img src="${info.emblem}" alt="${esc(t[0])} icon" referrerpolicy="no-referrer">${esc(t[0])}</span>
-                        <span class="meta mono">${t[1]} pts · ${sp.remaining!==null?sp.remaining.toLocaleString()+' left':sp.total.toLocaleString()}</span>
+                        <span class="meta mono">${t[1]} pts · ${esc(sp.shortLabel)}</span>
                       </div>
                       <div class="prog-bar ${done?'green':up?'amber':''}"><i style="width:${done||up?100:pct}%"></i></div>
                       <div class="tier-meta">
@@ -2960,7 +3054,7 @@ function renderDashboard(){
                 <img src="${tInfo.swag}" alt="${esc(targetTier[0])} swag bundle" style="max-height:86px;max-width:100%;object-fit:contain" referrerpolicy="no-referrer">
               </div>
               <div style="min-width:0;flex:1;display:flex;flex-direction:column;gap:6px">
-                <div class="meta mono" style="color:var(--accent);font-weight:700">${targetTier[1]}+ pts · ${tsp.remaining!==null?tsp.remaining.toLocaleString()+' left':tsp.total.toLocaleString()}</div>
+                <div class="meta mono" style="color:var(--accent);font-weight:700">${targetTier[1]}+ pts · ${esc(tsp.shortLabel)}</div>
                 <p style="font-size:12.5px;color:var(--ink-2);line-height:1.45">${esc(tInfo.items)}</p>
                 <p style="font-size:12.5px;font-weight:700;color:${nx?'var(--ink)':'var(--green)'}">${nx?`${need} pts to go`:'All rewards unlocked'}</p>
               </div>
@@ -3015,9 +3109,14 @@ function renderDashboard(){
         </div>
         <ul class="badge-grid" id="badgeGrid">
           ${all.map(([b,i])=>{
+            const fbHTML=b.type==='skill'
+              ?`<span class="badge-fallback" style="background:linear-gradient(155deg,#2A3340,#1E2530);color:#F3F6FA;border-bottom:3px solid #F5BE00;font-size:9px;letter-spacing:.04em">SKILL</span>`
+              :b.type==='game'||b.type==='wmp'
+                ?`<span class="badge-fallback" style="background:#182232;color:#EDF0F5;border-bottom:3px solid #4285F4;font-size:9px;letter-spacing:.04em">GAME</span>`
+                :`<span class="badge-fallback">${esc(initials(b.title))}</span>`;
             const art=/^https:\/\//.test(b.img||'')
-              ?`<img src="${esc(b.img)}" alt="${esc(b.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=&quot;badge-fallback&quot;>${esc(initials(b.title))}</span>'">`
-              :`<span class="badge-fallback">${esc(initials(b.title))}</span>`;
+              ?`<img src="${esc(b.img)}" alt="${esc(b.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='${fbHTML.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,"\\'")}'">`
+              :fbHTML;
             return `<li class="b badge-card" data-btype="${esc(b.type)}">
               <div class="badge-art">${art}</div>
               <div class="badge-info">
@@ -3038,7 +3137,7 @@ function renderDashboard(){
           const unlocked=c.total>=t[1]||c.up===t[0];
           const info=GOOGLE_MEDIA.tiers[t[0]];
           const sp=tierSpots(t[0],t[2]);
-          const low=sp.remaining!==null&&sp.pct<25;
+          const barCls=sp.mode==='final'?(sp.pct>=85?'amber':''):(sp.remaining!==null&&sp.pct<25?'':'green');
           return `<div class="swag-card ${unlocked?'is-unlocked':''}">
             <div class="swag-art">
               <img class="swag-emblem" src="${info.emblem}" alt="${esc(t[0])} emblem" referrerpolicy="no-referrer">
@@ -3052,10 +3151,10 @@ function renderDashboard(){
               </div>
               <div class="swag-spots">
                 <div class="swag-spots-row">
-                  <span>Spots left</span>
-                  <b>${sp.remaining!==null?sp.remaining.toLocaleString()+' / '+sp.total.toLocaleString():sp.total.toLocaleString()}</b>
+                  <span>${esc(sp.label)}</span>
+                  <b>${esc(sp.subLabel)}</b>
                 </div>
-                <div class="prog-bar ${low?'':'green'}"><i style="width:${sp.pct}%"></i></div>
+                <div class="prog-bar ${barCls}"><i style="width:${sp.widthPct}%"></i></div>
               </div>
               <p style="font-size:12px;font-weight:700;color:${unlocked?'var(--green)':'var(--mute)'}">${unlocked?'Eligible at current score':`${fmtPts(t[1]-c.total)} pts needed`}</p>
               <p class="swag-items">${esc(info.items)}</p>
@@ -3183,6 +3282,7 @@ function renderSwagTiers(){
         const unlocked=c&&(c.total>=t[1]||c.up===t[0]);
         const info=GOOGLE_MEDIA.tiers[t[0]];
         const sp=tierSpots(t[0],t[2]);
+        const barCls=sp.mode==='final'?(sp.pct>=85?'amber':''):(sp.remaining!==null&&sp.pct<25?'':'green');
         return `<div class="swag-card ${unlocked?'is-unlocked':''}">
           <div class="swag-art" style="height:178px">
             <img class="swag-emblem" src="${info.emblem}" alt="${esc(t[0])} emblem" referrerpolicy="no-referrer">
@@ -3196,10 +3296,10 @@ function renderSwagTiers(){
             </div>
             <div class="swag-spots">
               <div class="swag-spots-row">
-                <span>Spots left</span>
-                <b>${sp.remaining!==null?sp.remaining.toLocaleString()+' / '+sp.total.toLocaleString():sp.total.toLocaleString()}</b>
+                <span>${esc(sp.label)}</span>
+                <b>${esc(sp.subLabel)}</b>
               </div>
-              <div class="prog-bar ${sp.pct<25?'':'green'}"><i style="width:${sp.pct}%"></i></div>
+              <div class="prog-bar ${barCls}"><i style="width:${sp.widthPct}%"></i></div>
             </div>
             <p class="swag-items">${esc(info.items)}</p>
             ${c?`<p style="color:${unlocked?'var(--green)':'var(--accent)'};font-weight:700;font-size:12px">${unlocked?'Eligible at current score':`${fmtPts(t[1]-c.total)} pts needed`}</p>`:''}
@@ -3263,20 +3363,20 @@ function renderPrizeRedemption(){
     </div>
     <section class="panel">
       <div class="panel-head">
-        <span class="panel-title">Live Waterfall Tier Capacities</span>
-        <span class="meta mono">Updated ${esc(liveArcade.refreshedAt)}</span>
+        <span class="panel-title">${liveArcade.tiersBlocked?'Final Waterfall Tier Results':'Live Waterfall Tier Capacities'}</span>
+        <span class="meta mono">${liveArcade.tiersBlocked?'Final update ':'Updated '}${esc(liveArcade.refreshedAt)}</span>
       </div>
       <div class="grid-4">
         ${[...RULES.tiers].reverse().map(t=>{
           const info=GOOGLE_MEDIA.tiers[t[0]];
           const sp=tierSpots(t[0],t[2]);
-          const pct=sp.remaining!==null?Math.max(4,Math.round((sp.remaining/sp.total)*100)):100;
+          const barCls=sp.mode==='final'?(sp.pct>=85?'amber':''):(sp.pct<25?'':'green');
           return `<div style="display:flex;align-items:center;gap:12px">
             <img src="${info.emblem}" alt="${esc(t[0])}" style="width:36px;height:36px;object-fit:contain;flex:none" referrerpolicy="no-referrer">
             <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:5px">
               <strong style="font-size:13.5px">${t[0]} · ${t[1]}+ pts</strong>
-              <div class="prog-bar ${pct<25?'':'green'}" style="height:6px"><i style="width:${pct}%"></i></div>
-              <span class="meta mono">${sp.remaining!==null?sp.remaining.toLocaleString()+' / '+sp.total.toLocaleString()+' left':sp.total.toLocaleString()+' spots'}</span>
+              <div class="prog-bar ${barCls}" style="height:6px"><i style="width:${sp.widthPct}%"></i></div>
+              <span class="meta mono">${esc(sp.mode==='final'?sp.shortLabel:sp.subLabel)}</span>
             </div>
           </div>`;
         }).join('')}
@@ -3548,35 +3648,35 @@ function drawCertificate(){
   const W=1200,H=675;
   ctx.clearRect(0,0,W,H);
 
-  ctx.fillStyle='#F7F7F4';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#F4F3EF';ctx.fillRect(0,0,W,H);
   ctx.save();
   ctx.beginPath();ctx.roundRect(30,30,W-60,H-60,16);ctx.clip();
   ctx.fillStyle='#FFFFFF';ctx.fillRect(30,30,W-60,H-60);
-  ctx.fillStyle='#D1381F';ctx.fillRect(30,30,W-60,10);
+  ctx.fillStyle='#2B5FE0';ctx.fillRect(30,30,W-60,10);
   ctx.restore();
   ctx.beginPath();ctx.roundRect(30,30,W-60,H-60,16);
-  ctx.strokeStyle='#C2C2BA';ctx.lineWidth=2;ctx.stroke();
+  ctx.strokeStyle='#C6CBD6';ctx.lineWidth=2;ctx.stroke();
 
-  ctx.fillStyle='#111110';ctx.font='800 32px "Bricolage Grotesque","DM Sans",sans-serif';
+  ctx.fillStyle='#171B24';ctx.font='800 32px "Bricolage Grotesque","DM Sans",sans-serif';
   ctx.fillText('Arcade Tally',84,112);
-  ctx.fillStyle='#D1381F';ctx.fillText('.',84+ctx.measureText('Arcade Tally').width+1,112);
-  ctx.fillStyle='#62625B';ctx.font='600 14px "IBM Plex Mono",monospace';
+  ctx.fillStyle='#2B5FE0';ctx.fillText('.',84+ctx.measureText('Arcade Tally').width+1,112);
+  ctx.fillStyle='#646D7E';ctx.font='600 14px "IBM Plex Mono",monospace';
   ctx.fillText('GOOGLE CLOUD ARCADE · 2026 ACHIEVEMENT LEDGER',84,146);
 
-  ctx.fillStyle='#D1381F';ctx.font='700 14px "IBM Plex Mono",monospace';
+  ctx.fillStyle='#2B5FE0';ctx.font='700 14px "IBM Plex Mono",monospace';
   ctx.fillText('OFFICIAL SUMMARY',84,224);
-  ctx.fillStyle='#111110';ctx.font='800 58px "Bricolage Grotesque","DM Sans",sans-serif';
+  ctx.fillStyle='#171B24';ctx.font='800 58px "Bricolage Grotesque","DM Sans",sans-serif';
   const nm=p.name.length>22?p.name.slice(0,22)+'…':p.name;
   ctx.fillText(nm,84,292);
 
   const tier=currentTier(c);
-  ctx.fillStyle='#373733';ctx.font='500 22px "DM Sans",sans-serif';
+  ctx.fillStyle='#3D4554';ctx.font='500 22px "DM Sans",sans-serif';
   ctx.fillText(`Current Eligibility: ${tier}`,84,340);
 
   const stats=[
-    ['TOTAL POINTS',`${fmtPts(c.total)} Pts`,'#D1381F'],
-    ['BADGES COUNTED',`${c.counted}`,'#111110'],
-    ['BONUS POINTS',`+${fmtPts(c.bonus+c.bpts)} Pts`,'#166534']
+    ['TOTAL POINTS',`${fmtPts(c.total)} Pts`,'#2B5FE0'],
+    ['BADGES COUNTED',`${c.counted}`,'#171B24'],
+    ['BONUS POINTS',`+${fmtPts(c.bonus+c.bpts)} Pts`,'#166B44']
   ];
   stats.forEach((st,i)=>{
     const x=84+i*344,y=402,w=318,h=136;
@@ -3694,7 +3794,7 @@ document.addEventListener('click',e=>{
     renderChrome();
     return;
   }
-  if(!e.target.closest('#profileMenuWrap'))$('profileDropdown').hidden=true;
+  if(!e.target.closest('#profileMenuWrap')&&!e.target.closest('#profileDropdown'))$('profileDropdown').hidden=true;
   if(!e.target.closest('#notifPanel')&&!e.target.closest('#notifBtn'))$('notifPanel').hidden=true;
 });
 

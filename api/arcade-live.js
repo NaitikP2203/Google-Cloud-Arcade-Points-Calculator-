@@ -122,11 +122,13 @@ function extractFirstContentImage(cooked, fallbackImageUrl) {
   return '';
 }
 
-function computeVersion(tiers, refreshedAt, statusNotice, forumTopics, gameCount) {
+function computeVersion(tiers, refreshedAt, statusNotice, tiersBlocked, tierBanner, forumTopics, gameCount) {
   const sig = JSON.stringify({
     tiers,
     refreshedAt,
     statusNotice,
+    tiersBlocked: Boolean(tiersBlocked),
+    tierBanner: tierBanner || '',
     gameCount: gameCount || 0,
     topics: forumTopics.map(t => [t.id, t.createdAt, t.title, t.img || '', (t.excerpt || '').slice(0, 60)])
   });
@@ -213,6 +215,8 @@ async function runFetch() {
   const tiers = {};
   let refreshedAt = '';
   let statusNotice = '';
+  let tiersBlocked = false;
+  let tierBanner = '';
   let arcadePortalOk = false;
   let gameBadges = [];
 
@@ -221,19 +225,60 @@ async function runFetch() {
     const raw = await arcadeRes.value.text();
     const unesc = unescapeHtml(raw);
 
+    const fallbackTotals = {
+      Trooper: 6000,
+      Ranger: 4000,
+      Champion: 3000,
+      Legend: 2500
+    };
+
     const tierNames = ['Trooper', 'Ranger', 'Champion', 'Legend'];
     for (const name of tierNames) {
-      const re = new RegExp(`Arcade\\s+${name}[\\s\\S]{0,2400}?(\\d[\\d,]*)\\s*/\\s*(\\d[\\d,]*)\\s*spots\\s*left`, 'i');
-      const m = unesc.match(re);
-      if (m) {
-        const remaining = parseInt(m[1].replace(/,/g, ''), 10);
-        const total = parseInt(m[2].replace(/,/g, ''), 10);
-        tiers[name] = { remaining, total };
+      const openRe = new RegExp(`Arcade\\s+${name}[\\s\\S]{0,2400}?(\\d[\\d,]*)\\s*/\\s*(\\d[\\d,]*)\\s*spots\\s*left`, 'i');
+      const openM = unesc.match(openRe);
+      if (openM) {
+        const remaining = parseInt(openM[1].replace(/,/g, ''), 10);
+        const total = parseInt(openM[2].replace(/,/g, ''), 10);
+        tiers[name] = { mode: 'open', remaining, total };
+        continue;
+      }
+
+      const cardSliceMatch = unesc.match(new RegExp(`tier-card-title">\\s*Arcade\\s+${name}\\s*<[\\s\\S]{0,1800}?tier-points">\\s*([\\d,]+)\\s+${name}s`, 'i'));
+      const winM = cardSliceMatch || unesc.match(new RegExp(`Arcade\\s+${name}[\\s\\S]{0,1800}?tier-points">\\s*([\\d,]+)\\s+${name}s`, 'i'));
+      const slice = winM ? winM[0] : '';
+      const pctM = slice.match(/tier-percent-text">\s*(\d+)\s*%/i);
+      const widthM = slice.match(/width:\s*([\d.]+)\s*%/i);
+
+      if (winM) {
+        const winners = parseInt(winM[1].replace(/,/g, ''), 10);
+        const pct = pctM ? parseInt(pctM[1], 10) : Math.round((winners / fallbackTotals[name]) * 100);
+        const widthPct = widthM ? parseFloat(widthM[1]) : pct;
+        tiers[name] = {
+          mode: 'final',
+          winners,
+          pct,
+          widthPct,
+          total: fallbackTotals[name]
+        };
       }
     }
 
+    tiersBlocked = /Final\s+tiers\s+are\s+now\s+blocked/i.test(unesc)
+      || Object.values(tiers).some(t => t && t.mode === 'final');
+    if (tiersBlocked) {
+      const banMatch = unesc.match(/Final\s+tiers\s+are\s+now\s+blocked[\s\S]{0,180}?winners!/i);
+      tierBanner = banMatch
+        ? stripTags(banMatch[0]).replace(/\s+/g, ' ').trim()
+        : 'Final tiers are now blocked — congratulations to all the winners!';
+    }
+
+    const finalDateMatch = unesc.match(/Final\s+update(?:\s+made)?\s+on\s*(?:<[^>]+>\s*)*([^<\n".]{4,40})/i);
     const refMatch = unesc.match(/Last\s+(?:refreshed|updated):\s*([^<\n"]+)/i);
-    if (refMatch) refreshedAt = stripTags(refMatch[1]);
+    if (finalDateMatch) {
+      refreshedAt = stripTags(finalDateMatch[1]).replace(/\.\s*$/, '').trim();
+    } else if (refMatch) {
+      refreshedAt = stripTags(refMatch[1]);
+    }
 
     const wrapMatch = unesc.match(/GG,\s*everyone![\s\S]{0,900}?invit(?:e|ation)\.?/i)
       || unesc.match(/Fade\s+to\s+Black[\s\S]{0,600}?\./i);
@@ -285,12 +330,14 @@ async function runFetch() {
     skills: skillBadges,
     total: gameBadges.length + skillBadges.length
   };
-  const version = computeVersion(tiers, refreshedAt, statusNotice, forumTopics, gameBadges.length);
+  const version = computeVersion(tiers, refreshedAt, statusNotice, tiersBlocked, tierBanner, forumTopics, gameBadges.length);
   const payload = {
     source: ARCADE_URL,
     fetchedAt: new Date().toISOString(),
     refreshedAt,
     statusNotice,
+    tiersBlocked,
+    tierBanner,
     tiers,
     forumTopics,
     catalog,
